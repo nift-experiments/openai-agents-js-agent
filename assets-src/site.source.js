@@ -104,6 +104,9 @@
         b.setAttribute('aria-selected', on ? 'true' : 'false');
       });
       panels.forEach(function (p, i) { p.classList.toggle('active', i === idx); });
+      var hero = tabs.closest('.hero');
+      var cta = hero && hero.querySelector('.hero-cta');
+      if (cta && buttons[idx] && buttons[idx].dataset.href) cta.href = buttons[idx].dataset.href;
     }
     buttons.forEach(function (b, i) {
       b.addEventListener('click', function () { select(i); });
@@ -213,4 +216,12 @@
     timer = setTimeout(function () { renderSearch(input.value); }, 70);
   });
   loadIndex().then(function () { renderSearch(input.value); }).catch(function () {});
+
+function makeScrollableFocusable() {
+  document.querySelectorAll('.prose pre').forEach(function (pre) {
+    if (!pre.hasAttribute('tabindex')) pre.setAttribute('tabindex', '0');
+  });
+}
+makeScrollableFocusable();
+
 })();

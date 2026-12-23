@@ -17,3 +17,6 @@ __pycache__/
 /public/llms.txt
 /public/llms-full.txt
 /public/assets/images/
+/.nift/generated/
+/.nift/content/
+/.nift/templates/

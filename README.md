@@ -62,7 +62,8 @@ NIFT_SKIP_PREPARE=0 nift build
 # Functional verification (route parity, metadata, headings, links/anchors, API, search, exports)
 .venv/bin/python scripts/verify.py
 
-# Reproduce warm/incremental/mode benchmarks (temporarily edits and restores inputs)
+# Reproduce warm/incremental/mode benchmarks (temporarily edits and restores inputs; repeats 3)
+.venv/bin/python scripts/dev.py                # dev server + automatic live reload (not HMR)
 .venv/bin/python scripts/benchmark.py
 ```
 
@@ -79,8 +80,8 @@ Host: Linode `g6-standard-6` — 6 shared vCPU (AMD EPYC 7713), 16 GiB RAM, 320 
 | Upstream generator | Astro Starlight 0.43.2 + starlight-typedoc 0.22.0 + Astro 7.4.13 |
 | Pinned commit | `61d98448a633532b1f3b70665a189895bec49e0c` |
 | Published HTML routes | 5,153 |
-| First documented production build | 221.14 s / 3345 MiB peak RSS |
-| Warm repeated production build | 216.91 s / 3490.8 MiB peak RSS |
+| First documented production build | 271.348 s / 3295.9 MiB peak RSS |
+| Warm repeated production build | 211.97 s / 3139.85 MiB peak RSS |
 | Published output | 1.7 GiB |
 
 - Fresh dependency install: `pnpm install --frozen-lockfile` — **10.61 s**, peak RSS **1472.5 MiB**, 2.2G node_modules.
@@ -92,29 +93,29 @@ Full upstream reproduction commands: `pnpm install --frozen-lockfile && pnpm bui
 
 | Scenario (complete source-to-publication wall time unless noted) | Agent Nift result |
 |---|---:|
-| Cold clean build (`scripts/build.py --cold`) | 69.56 s / 953.38 MiB |
-| Warm full build (`--full`), 3 runs | median **6.0 s** (5.81–6.19), RSS 62.92 MiB |
-| No-change incremental build, 3 runs | median **4.34 s** (4.23–4.47), RSS 62.84 MiB |
-| Single Markdown edit | 4.43 s, 1 page rebuilt |
-| Single translation edit | 4.59 s, 1 page rebuilt |
-| Shared template edit | 6.34 s, 5153 pages rebuilt |
-| Shared CSS edit | 6.73 s, 5153 pages rebuilt |
-| Shared navigation edit | 4.89 s, 1289 pages rebuilt |
-| SDK docstring edit → API reference | 12.79 s, 4 HTML pages changed |
-| SDK signature/interface edit → API reference | 14.28 s, 4 HTML pages changed |
-| Add public API (then remove) | 12.29 s; route delta 4; restored routes 5153 |
-| Interrupted `nift build --all` recovery | repair 3.57 s + recovery build 4.44 s; marker verified=True |
+| Cold clean build (`scripts/build.py --cold`) | 41.15 s / 2082.81 MiB |
+| Warm full build (`--full`), 3 runs | median **3.56 s** (3.49–3.80), RSS 34.21 MiB |
+| No-change incremental build, 3 runs | median **0.76 s** (0.73–0.77), RSS 39.2 MiB |
+| Single Markdown edit | 1.53 s, 1 page rebuilt |
+| Single translation edit | 1.46 s, 1 page rebuilt |
+| Shared template edit | 3.18 s, 5153 pages rebuilt |
+| Shared CSS edit | 3.45 s, 5153 pages rebuilt |
+| Shared navigation edit | 1.74 s, 1289 pages rebuilt |
+| SDK docstring edit → API reference | 5.94 s, 4 HTML pages changed |
+| SDK signature/interface edit → API reference | 5.67 s, 4 HTML pages changed |
+| Add public API (then remove) | 7.93 s; route delta 4; restored routes 5153 |
+| Interrupted `nift build --all` recovery | repair 2.9 s + recovery build 0.71 s; marker verified=True |
 
 
 Incremental mode comparison (complete build.py wall time; all outputs verified):
 
 | Mode | Doc edit (s) | Translation edit (s) | Rebuilt pages |
 |---|---:|---:|---:|
-| modified | 4.36 | 4.39 | 1 / 1 |
-| hash | 4.53 | 4.48 | 1 / 1 |
-| hybrid | 4.66 | 4.85 | 1 / 1 |
+| modified | 1.33 | 1.33 | 1 / 1 |
+| hash | 1.57 | 1.44 | 1 / 1 |
+| hybrid | 1.52 | 1.41 | 1 / 1 |
 
-Nift `hash` mode is the recommended production configuration and is committed in `.nift/config.json`: content-hash invalidation is deterministic under same-second edits and checkout/cache restoration, with a small measured overhead over `modified`. All three modes produced correct outputs and rebuilt the expected single page in these tests. A relocated-copy test (copying `.nift` and `generated` state to a new root path and running `nift build` with preparation skipped) produced all 5,153 HTML files with 0.50 s no-op wall time, confirming cache portability across roots on the same host. Full cross-host/OS cache portability was not tested.
+Nift `hash` mode is the recommended production configuration and is committed in `.nift/config.json`: content-hash invalidation is deterministic under same-second edits and checkout/cache restoration, with a small measured overhead over `modified`. All three modes produced correct outputs and rebuilt the expected single page in these tests. A relocated-copy test (copying `.nift` and `generated` state to a new root path and running `nift build` with preparation skipped) produced all 5,153 HTML files with 0.50 s no-op wall time, confirming cache portability across roots on the same host. Cross-host cache portability was also tested: the prepared repositories were copied to a second isolated Linode (g6-standard-2) at a different root path; relocated no-op completed in 1.41 s with 0 changed HTML files and a one-page edit rebuilt one page in 1.75 s (marker verified, restore clean).
 
 ### Footprint
 
@@ -122,12 +123,12 @@ Nift `hash` mode is the recommended production configuration and is committed in
 |---|---:|
 | Nift dependency install (Node `node_modules`) | 80.4 MB apparent / ~100 MB disk |
 | Nift Python virtualenv (render helpers) | 52.9 MB apparent |
-| Prepared contexts (`generated/data/routes`) | 73.57 MB |
+| Prepared contexts (`generated/data/routes`) | 73.64 MB |
 | API cache (`generated/api` / `generated/typedoc`) | 17.60 MB |
-| Browser search indexes | 4.89 MB total |
-| Published output | 94.14 MB |
-| Stylesheet / JavaScript delivered | 11.8 KB / 7.1 KB |
-| Intermediate files | 7,679 |
+| Browser search indexes | 4.88 MB total |
+| Published output | 94.59 MB |
+| Stylesheet / JavaScript delivered | 12.3 KB / 7.4 KB |
+| Intermediate files | 8,967 |
 
 
 The Nift footprint is ~80 MB apparent (~100 MB disk) of Node modules + ~53 MB of Python render helpers vs 2.2 GiB upstream node_modules and a 1.7 GiB Astro output; the remaining TypeScript toolchain is necessary for TypeDoc extraction. Neither migration claims to eliminate the SDK's own development dependencies.
@@ -149,9 +150,9 @@ Residual warnings are recorded, not hidden: 1 translated TS page has a canonical
 
 - This is an independent evaluation, not an official OpenAI documentation deployment. It uses an origin under `nift-experiments.github.io` for canonical URLs while preserving the upstream base path; it does not claim ownership of OpenAI trademarks or documentation.
 - The visual design is intentionally distinct from Astro Starlight; component behaviour (tabs, code copy, accessible search dialog, theme toggle, language switching, responsive navigation, previous/next, heading anchors, admonitions/details, tables, code highlighting) is preserved.
-- Hero composition is simplified compared with the custom Astro Hero component; the same quickstart examples are present in the Hello World tabs section. API sidebar navigation exposes package API indexes rather than every one of the 1,253 individual API symbols; API index pages list all symbols and internal API links are complete.
-- Search uses a lightweight static JSON index and deterministic scoring rather than Pagefind; relevance/ranking is not identical. API reference formatting is distinct from Astro Starlight, though public symbol coverage, ids, signatures, annotations, docstrings and inherited members are verified.
-- Benchmarks are sequential measurements on one shared-CPU Linode; upstream baselines have two docs-build runs each, Nift warm/no-op scenarios have three runs, and destructive incremental scenarios are single measured runs with restored inputs. No statistical generalisation beyond this host/cohort is claimed.
+- Hero composition includes interactive topline code tabs with CTA link switching; Steps normalise to one ordered list. API sidebar navigation exposes package API indexes rather than every one of the 1,253 individual API symbols; API index pages list all symbols and internal API links are complete.
+- Search uses a lightweight static JSON index and deterministic scoring rather than Pagefind; relevance/ranking is not identical. API reference formatting is distinct from the upstream generator style, though public symbol coverage, ids, signatures, annotations, docstrings and inherited members are verified.
+- Production benchmarks are sequential on one shared-CPU Linode with three repeats for upstream warm builds and Nift warm/no-op/doc/translation/API edits, plus process-tree/cgroup memory sampling. Browser Playwright/axe checks (0 axe violations), dev-server timing, nginx wrk/Lighthouse and cross-machine portability evidence are retained in `evidence/benchmarks/round2-suite.json`; destructive add/remove/mode scenarios remain single final observations. No statistical generalisation beyond this host/cohort is claimed.
 - `upstream/` is a pinned source snapshot for reproducible extraction and incremental experiments; upstream's own workflow documents (`AGENTS.md`, `CLAUDE.md`, etc.) remain reference material only and do not govern this experiment.
 
 ## Agent maintenance
@@ -161,3 +162,13 @@ See `investigation/AGENT-MAINTENANCE.md` for controlled maintenance tasks (docum
 ## Licence and attribution
 
 See `LICENSE`, `ATTRIBUTION.md` and `NOTICE.md`. Upstream source and documentation are MIT-licensed, Copyright © 2025 OpenAI; original notices are preserved in `LICENSE`, `upstream/LICENSE` and upstream source files. This repository's migration scripts, templates, styles, controller and reports are provided under the same MIT licence for the experiment; Nift itself is a separate project and is not vendored here. No OpenAI endorsement is implied.
+
+## Round-two optimisations and evidence
+
+Round-two reduces the complete production and incremental pipelines while retaining exact route parity (5,153 HTML pages):
+
+- **Build pipeline:** preparation runs in-process (no phase subprocesses); TypeDoc declaration emit / Griffe extraction and page rendering are incremental and parallelised; search/exports/plaintext caches update only changed locales/pages; Nift skips unchanged output via a fingerprinted skip marker. Recommended incremental mode remains `hash`.
+- **Measured (same Linode, repeated):** cold 41.15 s / 2082.8 MiB max RSS; warm full median 3.56 s (3.80, 3.56, 3.49) / 34.2 MiB; no-change median 0.76 s; one-guide edit median 1.53 s (1 page); translation 1.46 s; SDK docstring/signature edit 5.94 / 5.67 s (4 HTML pages); upstream warm median 211.97 s / 3140 MiB.
+- **Functional parity/browser:** Playwright desktop/tablet/mobile checks, 0 console errors, 0 page-width overflow, 0 axe-core violations on sampled pages; Lighthouse home/guide scores 100/97/100/100 / 100/100/100/100 (performance/accessibility/best-practices/SEO).
+- **Dev/serving/portability:** `scripts/dev.py` starts in 1.07 s and delivers edits in 2.08 s via automatic full-page live reload (not HMR); nginx wrk home throughput 55607 req/s vs upstream 10499; relocated cross-machine no-op 1.41 s with 0 changed HTML.
+- **Evidence:** `evidence/benchmarks/nift-v420.json`, `evidence/benchmarks/round2-suite.json`, `evidence/benchmarks/logs/`, `investigation/verification-report.json`, `investigation/OPTIMISATION.md`.

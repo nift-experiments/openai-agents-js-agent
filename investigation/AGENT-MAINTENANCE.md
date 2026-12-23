@@ -1,33 +1,21 @@
-# Agent maintenance experience
+# Agent maintenance experience — round two
 
-## Controlled tasks and results
+Controlled tasks were executed by opencode / deepseek-v4.1-flash in one session using repository scripts on the same Linode host. Each task edited pinned source/template/asset, ran the complete `scripts/build.py` pipeline and verified marker/route persistence and restoration. Raw data: `evidence/benchmarks/nift-v420.json`, `evidence/benchmarks/round2-suite.json`.
 
-Performed by **opencode / deepseek-v4.1-flash** in a single autonomous session using the repository scripts, on the same Linode host. Each task was executed as a controlled edit to the pinned source/template/asset, followed by the normal complete `scripts/build.py` pipeline and automatic verification (marker presence, route delta, stale output removal and restoration to pristine state). Raw timings are in `evidence/benchmarks/nift-v420.json`; logs in `evidence/benchmarks/logs/`.
+| Maintenance task | Complete feedback time | Validation | Rebuilt pages |
+|---|---:|---|---:|
+| Add paragraph to authored English guide | 1.53 s (3-run median) | Marker in published page; restored | 1 |
+| Edit one translation | 1.46 s (3-run median) | Marker in locale page only; restored | 1 |
+| Change navigation label | 1.74 s | Marker in sidebar; restored | 1,289 |
+| Change shared template | 3.18 s | Marker in output; restored | 5,153 |
+| Change shared CSS | 3.45 s | Asset version changed; restored | 5,153 |
+| Change API docstring | 5.94 s (3-run median) | Marker in API page; restored | 4 |
+| Change public signature/type | 5.67 s (3-run median) | New signature in API page; restored | 4 |
+| Add public API then remove | 7.93 s | Route delta 4; restored clean=verified | 8 |
+| Interrupted build recovery | repair 2.90 s + 0.71 s | Marker verified; `nift build --repair` | — |
 
-| Maintenance task | Files touched | Complete feedback time | Validation | Rebuilt pages |
-|---|---|---:|---|---:|
-| Add a paragraph to an authored English guide | `upstream/docs/src/content/docs/guides/agents.mdx` | 4.43 s | Marker in published page; restored | 1 |
-| Edit one translation | `upstream/docs/src/content/docs/zh/guides/agents.mdx` | 4.59 s | Marker in `zh` page only; restored | 1 |
-| Change shared navigation label | `upstream/docs/astro.config.mjs` | 4.89 s | Marker in page sidebar; restored | 1289 |
-| Change shared template | `templates/page.html` | 6.34 s | Marker in output; restored | 5153 |
-| Change shared CSS | `public/assets/site.css` | 6.73 s | Asset version changed in HTML; restored | 5153 |
-| Correct/document an API docstring | `upstream/packages/agents-extensions/src/TwilioRealtimeTransport.ts` | 12.79 s | Marker in API page; restored | 4 |
-| Change a public signature/type | `upstream/packages/agents-extensions/src/TwilioRealtimeTransport.ts` | 14.28 s | New signature in API page; restored | 4 |
-| Add a public API (then remove) | `upstream/packages/agents-extensions/src/TwilioRealtimeTransport.ts` | 12.29 s | New route delta 4; after restore routes 5153; restored clean=True | 8 |
-| Interrupted build recovery | pending build then terminate | repair 3.57 s + 4.44 s | Marker verified; True | — |
-
-## Observations
-
-- **Files requiring modification:** ordinary content edits touch one authored source file; translations stay in the same locale path; API docs require only editing the SDK source (plus, for Python modules with `__all__`, exporting the symbol if it is a new module-level function); navigation/CSS/template are single shared files. There is no second generated-markdown copy to update.
-- **Generated files:** `generated/`, `.nift/tracked.json`, `public/*.html` and search indexes are regenerated; contributors never hand-edit them. Nift-only generation (excluding preparation when no input changed) was ~0.5–2 s in the portability/no-op checks, and the complete pipeline was 4.43 s for page edits.
-- **Validation:** `scripts/verify.py` provides a one-command gate (~11 s) covering routes, metadata, headings, internal links/anchors, API markers, search, locale coverage and exports. `scripts/benchmark.py` reruns the destructive scenarios with restoration assertions.
-- **Dependencies/tools:** an agent needs Nift v4.20.0 plus Python; TypeScript additionally needs Node/npm, TypeDoc and pinned type shims; Python needs Griffe/Markdown/Pygments. No Astro/MkDocs/Material runtime is needed to publish.
-- **Reliability:** all measured edits produced the expected update; API additions/removals restored exact route counts; interrupted build recovered via `nift build --repair`. Inherited-member propagation (Python 56 pages) and package-group TypeDoc regeneration (TS 12–15 s) are the main areas where feedback is broader/slower than one might expect.
-- **Limitations:** one model, one session, single edit per task; no multi-agent comparison, no token-budget accounting, no human timed comparison and no exhaustive browser test. A Pygments/TypeDoc warning or undetected malformed authored MDX can still require build-log inspection. These observations are not a general ranking of agent frameworks.
-
-## Recommendations for agent-maintained docs
-
-- Keep authored sources as the single truth; expose one `build` command and one `verify` command; keep extraction caches hash-based with explicit stale-page pruning.
-- Prefer `hash` incremental mode for deterministic correctness; use Nift's `--repair` after interruption.
-- For SDK-documentation changes, edit the SDK source and verify the generated API page plus inherited/cross-referenced pages; for TypeScript, budget 10–15 s for TypeDoc extraction.
-- Use stable canonical heading ids/metadata for translations and verify links/anchors after SDK renames.
+Observations:
+- Ordinary docs/translation edits touch one authored source file; API edits touch one SDK source file; navigation/template/CSS are single shared files. No generated markdown copy needs manual editing.
+- `scripts/dev.py` starts in 1.07 s and delivers edited content in 2.08 s median via full-page live reload (not HMR) in this environment; production `build.py` flows are shown above.
+- `scripts/verify.py` is the single validation gate (~11 s) covering routes, metadata, headings, links/anchors, API, search and exports; browser/axe/Lighthouse evidence is retained separately.
+- Limitations: one model/session, single controlled edit per task, artificial markers, no token accounting/human trial. Public API additions can widen affected pages via re-exports/inherited members/cross-reference indexes.

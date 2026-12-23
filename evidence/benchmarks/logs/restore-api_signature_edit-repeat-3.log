@@ -1,0 +1,102 @@
++ /usr/local/bin/nift build
+Documentation preparation already completed.
+built ja/openai/agents-extensions/classes/twiliorealtimetransportlayer/index
+    ↳ dependency changed: generated/data/routes/ja/openai/agents-extensions/classes/twiliorealtimetransportlayer/index.json
+built ko/openai/agents-extensions/classes/twiliorealtimetransportlayer/index
+    ↳ dependency changed: generated/data/routes/ko/openai/agents-extensions/classes/twiliorealtimetransportlayer/index.json
+built openai/agents-extensions/classes/twiliorealtimetransportlayer/index
+    ↳ dependency changed: generated/data/routes/openai/agents-extensions/classes/twiliorealtimetransportlayer/index.json
+built zh/openai/agents-extensions/classes/twiliorealtimetransportlayer/index
+    ↳ dependency changed: generated/data/routes/zh/openai/agents-extensions/classes/twiliorealtimetransportlayer/index.json
+📦 4 files rebuilt successfully
+time taken: 0.536656 seconds
+{
+  "pipeline": "agent",
+  "project": "openai-agents-js",
+  "nift_manifest": "r2",
+  "assets": {
+    "seconds": 0.001,
+    "copied": 0
+  },
+  "api_extract_seconds": 4.291,
+  "api": {
+    "changed_groups": [
+      "extensions"
+    ],
+    "api_files": 1253,
+    "timings": {
+      "extract_api": 4.059
+    }
+  },
+  "prepare_seconds": 0.689,
+  "prepare": {
+    "pages": 5153,
+    "rendered": 4,
+    "skipped": 5149,
+    "api_files": 1253,
+    "api_rendered": 1,
+    "route_set_changed": false,
+    "english_changed": true,
+    "manifest_changed": true,
+    "search_locales": [
+      "en",
+      "ja",
+      "ko",
+      "zh"
+    ],
+    "timings": {
+      "nav": 0.0002,
+      "docs": 0.173,
+      "api_render": 0.117,
+      "search_records": 0.1155,
+      "total": 0.6857
+    }
+  },
+  "prune": {
+    "seconds": 0.0,
+    "removed": 0,
+    "skipped": true
+  },
+  "nift_build_seconds": 0.542,
+  "search": {
+    "seconds": 0.121,
+    "records": {
+      "en": 1288,
+      "ja": 1288,
+      "ko": 1288,
+      "zh": 1288
+    },
+    "bytes": 4881606,
+    "changed": true,
+    "skipped": false
+  },
+  "exports": {
+    "seconds": 0.106,
+    "urls": 5152,
+    "skipped": false
+  },
+  "total_seconds": 5.826
+}
+	Command being timed: "/root/campaign/repos/openai-agents-js-agent/.venv/bin/python scripts/build.py"
+	User time (seconds): 7.99
+	System time (seconds): 1.85
+	Percent of CPU this job got: 166%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:05.92
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 696380
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 193413
+	Voluntary context switches: 14071
+	Involuntary context switches: 60
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 33176
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

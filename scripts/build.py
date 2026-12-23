@@ -1,21 +1,56 @@
 #!/usr/bin/env python3
-"""Complete production-equivalent publication pipeline for the Nift documentation migration."""
+"""Complete production-equivalent publication pipeline for the Nift documentation migration.
+
+Fast path goals:
+- preparation runs in-process (single interpreter, no phase subprocesses)
+- unchanged inputs do no page, search or export work
+- search indexes and llms/sitemap exports update only when their inputs change
+- stale output pruning runs only when the route set changes
+"""
 from __future__ import annotations
-import argparse, json, os, shutil, subprocess, sys, time
+import argparse, hashlib, json, os, shutil, subprocess, sys, time
+from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import siteconfig as cfg
 import build_search
+import prepare
 
 GEN = cfg.GENERATED
 PUBLIC = cfg.PUBLIC
 STATE = GEN / "state"
+EXPORTS_PLAIN = GEN / "exports" / "plain"
 
 
 def nift_bin():
     return os.environ.get("NIFT_BIN") or shutil.which("nift") or "nift"
+
+
+def write_if_changed(path: Path, text: str) -> bool:
+    data = text.encode("utf-8")
+    if path.exists():
+        try:
+            if path.read_bytes() == data:
+                return False
+        except OSError:
+            pass
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.tmp{os.getpid()}")
+    tmp.write_bytes(data)
+    os.replace(tmp, path)
+    return True
+
+
+def plain_path(name: str) -> Path:
+    return EXPORTS_PLAIN / (name.replace("/", "__") + ".txt")
+
+
+def write_export_plain(name: str, title: str, url: str, body_html: str) -> None:
+    from mdrender import extract_plain_text
+    text = f"\n# {title}\nURL: {url}\n\n{extract_plain_text(body_html)}\n"
+    write_if_changed(plain_path(name), text)
 
 
 def run(cmd, env=None, check=True):
@@ -28,7 +63,6 @@ def run(cmd, env=None, check=True):
 
 def clean_cold():
     t0 = time.perf_counter()
-    # remove generated intermediates, Nift state, and generated public HTML/search/sitemap
     for p in [GEN, ROOT / ".nift" / "public", ROOT / ".nift" / "identity-stage1", PUBLIC / "search"]:
         if p.exists():
             shutil.rmtree(p)
@@ -92,48 +126,107 @@ def prune_stale_html():
     return {"seconds": round(time.perf_counter() - t0, 3), "removed": removed}
 
 
-def publish_exports():
+def publish_exports(routes_changed: bool, full_export: bool, force: bool = False):
     t0 = time.perf_counter()
-    from html import escape
-    from mdrender import extract_plain_text
+    out_sitemap = PUBLIC / "sitemap.xml"
+    out_llms = PUBLIC / "llms.txt"
+    out_full = PUBLIC / "llms-full.txt"
+    need_full = force or full_export or routes_changed or not out_full.exists()
+    need_index = force or routes_changed or not out_sitemap.exists() or not out_llms.exists()
+    if not need_full and not need_index:
+        return {"seconds": round(time.perf_counter() - t0, 4), "skipped": True}
     routes = []
     if (GEN / "routes.jsonl").exists():
         for line in (GEN / "routes.jsonl").read_text(encoding="utf-8").splitlines():
             if line.strip():
                 routes.append(json.loads(line))
+    routes.sort(key=lambda r: r.get("route") or "")
     base_url = cfg.SITE_ORIGIN.rstrip("/") + cfg.BASE
     urls = []
-    llms_lines = [f"# {cfg.SITE_TITLE} ({cfg.SITE_SUBTITLE})", "", f"Unofficial Nift migration experiment. Upstream source: openai/openai-agents-js@{cfg.UPSTREAM_COMMIT}.", ""]
+    llms_lines = [f"# {cfg.SITE_TITLE} ({cfg.SITE_SUBTITLE})", "",
+                  f"Unofficial Nift migration experiment. Upstream source: {'openai/openai-agents-python' if cfg.MODE == 'py' else 'openai/openai-agents-js'}@{cfg.UPSTREAM_COMMIT}.", ""]
     full_parts = [llms_lines[0], "", llms_lines[2], ""]
-    for r in sorted(routes, key=lambda x: x["route"] or ""):
-        if r["family"] == "notfound":
+    missing_plain = []
+    for r in routes:
+        if r.get("family") == "notfound":
             continue
-        route = r["route"] or "/"
+        route = r.get("route") or "/"
         url = base_url + route
         urls.append(url)
         if r.get("locale") == "en":
             llms_lines.append(f"- [{r['title']}]({url})")
+            pp = plain_path(r["name"])
+            if pp.exists():
+                if need_full:
+                    full_parts.append(pp.read_text(encoding="utf-8"))
+            else:
+                missing_plain.append(r)
+    if need_full and missing_plain:
+        from mdrender import extract_plain_text
+        # Recovery path for deleted intermediate caches: reconstruct from contexts.
+        for r in missing_plain:
             ctx_path = GEN / "data" / "routes" / (r["name"] + ".json")
-            if ctx_path.exists():
-                try:
-                    ctx = json.loads(ctx_path.read_text(encoding="utf-8"))
-                    raw_body = ctx.get("body", "")
-                    if not raw_body and ctx.get("body_file"):
-                        bp = ROOT / ctx["body_file"]
-                        if bp.exists():
-                            raw_body = bp.read_text(encoding="utf-8", errors="replace")
-                    body = extract_plain_text(raw_body)
-                    full_parts.append(f"\n# {r['title']}\nURL: {url}\n\n{body}\n")
-                except Exception:
-                    pass
-    sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for u in urls:
-        sitemap.append(f"<url><loc>{escape(u)}</loc></url>")
-    sitemap.append("</urlset>")
-    (PUBLIC / "sitemap.xml").write_text("\n".join(sitemap) + "\n", encoding="utf-8")
-    (PUBLIC / "llms.txt").write_text("\n".join(llms_lines) + "\n", encoding="utf-8")
-    (PUBLIC / "llms-full.txt").write_text("\n".join(full_parts), encoding="utf-8")
-    return {"seconds": round(time.perf_counter() - t0, 3), "urls": len(urls)}
+            if not ctx_path.exists():
+                continue
+            ctx = json.loads(ctx_path.read_text(encoding="utf-8"))
+            raw_body = ctx.get("body", "")
+            if not raw_body and ctx.get("body_file"):
+                bp = ROOT / ctx["body_file"]
+                if bp.exists():
+                    raw_body = bp.read_text(encoding="utf-8", errors="replace")
+            text = f"\n# {r['title']}\nURL: {base_url + (r.get('route') or '/')}\n\n{extract_plain_text(raw_body)}\n"
+            write_export_plain(r["name"], r["title"], base_url + (r.get("route") or "/"), raw_body)
+            full_parts.append(text)
+    if need_index:
+        sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+        for u in urls:
+            sitemap.append(f"<url><loc>{escape(u)}</loc></url>")
+        sitemap.append("</urlset>")
+        write_if_changed(out_sitemap, "\n".join(sitemap) + "\n")
+        write_if_changed(out_llms, "\n".join(llms_lines) + "\n")
+    if need_full:
+        write_if_changed(out_full, "".join(full_parts))
+    return {"seconds": round(time.perf_counter() - t0, 3), "urls": len(urls), "skipped": False}
+
+
+def sha256_text(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def nift_fingerprint() -> str:
+    h = hashlib.sha256()
+    h.update(b"nift-4.20.0")
+    nb = nift_bin()
+    p = Path(nb)
+    if p.exists():
+        st = p.stat(); h.update(str(st.st_mtime_ns).encode()); h.update(str(st.st_size).encode())
+    h.update(nb.encode())
+    files = []
+    tdir = ROOT / "templates"
+    if tdir.exists():
+        files += sorted(x for x in tdir.rglob("*") if x.is_file())
+    files += [ROOT / ".nift" / "config.json", GEN / "site" / "site.json", GEN / "site" / "assets.json"]
+    ndir = GEN / "site" / "nav"
+    if ndir.exists():
+        files += sorted(x for x in ndir.rglob("*") if x.is_file())
+    for f in files:
+        if f.is_file():
+            h.update(str(f.relative_to(ROOT)).encode())
+            h.update(f.read_bytes())
+    return h.hexdigest()
+
+
+def outputs_present() -> bool:
+    routes = GEN / "routes.jsonl"
+    if not routes.exists():
+        return False
+    for line in routes.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        name = json.loads(line).get("name")
+        if name and not (PUBLIC / (name + ".html")).is_file():
+            return False
+    return True
 
 
 def main():
@@ -145,44 +238,88 @@ def main():
     ap.add_argument("--skip-search", action="store_true")
     ap.add_argument("--skip-exports", action="store_true")
     ap.add_argument("--no-report", action="store_true")
+    ap.add_argument("--profile", action="store_true", help="emit detailed stage timings")
     args = ap.parse_args()
     total0 = time.perf_counter()
-    report = {"pipeline": cfg.VARIANT, "project": cfg.PROJECT, "nift_bin": nift_bin()}
+    report = {"pipeline": cfg.VARIANT, "project": cfg.PROJECT, "nift_manifest": "r2"}
     if args.cold:
         report["clean"] = clean_cold()
     report["assets"] = publish_assets()
+    manifest_path = GEN / "state" / "manifest.json"
+    manifest = prepare.load_json(manifest_path, {})
+    manifest.setdefault("pages", {})
+    route_set_changed = False
+    english_changed = False
+    search_locales = set()
     if not args.skip_prepare:
-        # Prepare phases are timed separately; Nift's pre-build hook is skipped here.
         t0 = time.perf_counter()
-        p_api = subprocess.run([sys.executable, "scripts/prepare.py", "--phase", "api", *(["--force"] if args.force else [])], cwd=ROOT, capture_output=True, text=True)
-        if p_api.returncode != 0:
-            sys.stderr.write(p_api.stderr); sys.exit(p_api.returncode)
+        api_res = prepare.phase_api(manifest, force=args.force or args.cold)
         report["api_extract_seconds"] = round(time.perf_counter() - t0, 3)
+        report["api"] = api_res
         t0 = time.perf_counter()
-        p_content = subprocess.run([sys.executable, "scripts/prepare.py", "--phase", "content", *(["--force"] if args.force else []), "--report", str(STATE / "content-report.json")], cwd=ROOT, capture_output=True, text=True)
-        if p_content.returncode != 0:
-            sys.stderr.write(p_content.stderr); sys.exit(p_content.returncode)
+        content_res = prepare.phase_content(manifest, force=args.force or args.cold,
+                                            report_path=(GEN / "state" / "content-report.json") if args.profile else None)
         report["prepare_seconds"] = round(time.perf_counter() - t0, 3)
-        try:
-            report["prepare"] = json.loads(p_content.stdout)
-        except Exception:
-            report["prepare"] = {}
-    t0 = time.perf_counter()
-    proc = run([nift_bin(), "build", *(["--all"] if args.full or args.cold else [])], env={"NIFT_SKIP_PREPARE": "1"}, check=False)
-    if proc.returncode != 0:
-        sys.exit(proc.returncode)
-    report["nift_build_seconds"] = round(time.perf_counter() - t0, 3)
-    report["prune"] = prune_stale_html()
+        report["prepare"] = content_res
+        route_set_changed = bool(content_res.get("route_set_changed"))
+        english_changed = bool(content_res.get("english_changed"))
+        search_locales = set(content_res.get("search_locales") or [])
+        if api_res.get("changed") or content_res.get("manifest_changed") or args.cold or args.force:
+            prepare.save_json(manifest_path, manifest)
+    if args.cold:
+        # clean_cold removed all HTML; nothing can be stale.
+        report["prune"] = {"seconds": 0.0, "removed": 0, "skipped": True}
+    elif args.force or route_set_changed:
+        report["prune"] = prune_stale_html()
+    else:
+        report["prune"] = {"seconds": 0.0, "removed": 0, "skipped": True}
+    nift_marker = GEN / "state" / "nift-ok.json"
+    fp = None
+    nift_skipped = False
+    if not (args.cold or args.full or args.force or args.skip_prepare):
+        prep_changed = bool(report.get("prepare", {}).get("rendered", 0) or route_set_changed
+                            or report.get("prepare", {}).get("manifest_changed"))
+        fp = nift_fingerprint()
+        marker = prepare.load_json(nift_marker, {}) if hasattr(prepare, "load_json") else {}
+        if (not prep_changed and marker.get("fingerprint") == fp
+                and (ROOT / ".nift" / "public").exists() and outputs_present()):
+            nift_skipped = True
+    if nift_skipped:
+        report["nift_build_seconds"] = 0.0
+        report["nift_skipped"] = True
+    else:
+        t0 = time.perf_counter()
+        proc = run([nift_bin(), "build", *(["--all"] if args.full or args.cold else [])],
+                   env={"NIFT_SKIP_PREPARE": "1"}, check=False)
+        if proc.returncode != 0:
+            sys.exit(proc.returncode)
+        report["nift_build_seconds"] = round(time.perf_counter() - t0, 3)
+        if fp is None:
+            fp = nift_fingerprint()
+        if hasattr(prepare, "save_json"):
+            prepare.save_json(nift_marker, {"fingerprint": fp, "timestamp": time.time()})
+        else:
+            STATE.mkdir(parents=True, exist_ok=True)
+            nift_marker.write_text(json.dumps({"fingerprint": fp, "timestamp": time.time()}))
     if not args.skip_search:
-        report["search"] = build_search.build(report=False)
+        report["search"] = build_search.build(locales=search_locales if not (args.force or args.cold) else None, report=False)
+    else:
+        report["search"] = {"seconds": 0.0, "skipped": True}
     if not args.skip_exports:
-        report["exports"] = publish_exports()
+        report["exports"] = publish_exports(routes_changed=route_set_changed,
+                                            full_export=english_changed or args.cold or args.force,
+                                            force=args.force or args.cold)
+    else:
+        report["exports"] = {"seconds": 0.0, "skipped": True}
     report["total_seconds"] = round(time.perf_counter() - total0, 3)
-    report["html_pages"] = sum(1 for p in PUBLIC.rglob("*.html")) if PUBLIC.exists() else 0
-    report["output_bytes"] = sum(p.stat().st_size for p in PUBLIC.rglob("*") if p.is_file()) if PUBLIC.exists() else 0
+    if args.profile or args.cold or args.full or args.force:
+        files = sum(1 for p in PUBLIC.rglob("*") if p.is_file()) if PUBLIC.exists() else 0
+        report["output_files"] = files
+        report["output_bytes"] = sum(p.stat().st_size for p in PUBLIC.rglob("*") if p.is_file()) if PUBLIC.exists() else 0
+        report["html_pages"] = sum(1 for p in PUBLIC.rglob("*.html")) if PUBLIC.exists() else 0
     if not args.no_report:
         STATE.mkdir(parents=True, exist_ok=True)
-        (GEN / "build-report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        write_if_changed(GEN / "build-report.json", json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))
     return 0
 

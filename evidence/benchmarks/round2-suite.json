@@ -1,0 +1,330 @@
+{
+  "campaign": "round-two",
+  "date": "2026-12-24",
+  "nift": "v4.20.0",
+  "nift_binary_sha256": "5ad21fd3eb4346be7e91ab160e75ee284c76de317036e3c7f96da50ee91a0d31",
+  "upstream": {
+    "first": 271.348,
+    "first_rss": 3295.9,
+    "warm": [
+      210.386,
+      213.554
+    ],
+    "warm_med": 211.97,
+    "warm_rss": [
+      3167.0,
+      3112.7
+    ],
+    "warm_rss_med": 3139.85
+  },
+  "nift_repeats": {
+    "openai-agents-js": {
+      "project": "openai-agents-js",
+      "variant": "faithful",
+      "nift": "Nift v4.20.0",
+      "host": "Linux localhost 6.8.0-155-generic #155-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 12:32:28 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+      "nproc": 6,
+      "cold": 36.96,
+      "cold_rss": 930.94,
+      "cold_tree_rss": 2492.56,
+      "cold_cgroup_delta": 2304.86,
+      "warm": [
+        3.39,
+        3.22,
+        3.22
+      ],
+      "warm_med": 3.22,
+      "warm_rss": 35.24,
+      "warm_tree_rss": 65.35,
+      "warm_cgroup_delta": 47.72,
+      "noop": [
+        0.57,
+        0.57,
+        0.54
+      ],
+      "noop_med": 0.57,
+      "noop_rss": 40.24,
+      "noop_tree_rss": 41.49,
+      "noop_cgroup_delta": 30.07,
+      "doc": 1.51,
+      "doc_runs": [
+        1.51,
+        1.52,
+        1.43
+      ],
+      "doc_rss": 63.73,
+      "doc_tree_rss": 72.1,
+      "doc_cgroup_delta": 53.15,
+      "trans": 1.38,
+      "trans_runs": [
+        1.36,
+        1.38,
+        1.39
+      ],
+      "trans_rss": 55.75,
+      "template": 3.29,
+      "template_rebuilt": 5153,
+      "template_rss": 37.96,
+      "css": 3.53,
+      "css_rebuilt": 5153,
+      "css_rss": 46.98,
+      "nav": 1.74,
+      "nav_rebuilt": 1289,
+      "nav_rss": 49.7,
+      "docstring": 5.92,
+      "docstring_runs": [
+        6.13,
+        5.86,
+        5.92
+      ],
+      "docstring_rebuilt": 4,
+      "docstring_rss": 676.89,
+      "docstring_tree_rss": 708.75,
+      "docstring_cgroup_delta": 666.26,
+      "signature": 5.71,
+      "signature_runs": [
+        5.71,
+        5.72,
+        5.54
+      ],
+      "signature_rebuilt": 4,
+      "signature_rss": 677.36,
+      "add": 6.31,
+      "add_routes": 4,
+      "add_rebuilt": 8,
+      "add_rss": 673.92,
+      "recovery": 0.56,
+      "repair": 2.82,
+      "modes": {
+        "modified": {
+          "doc": 1.25,
+          "trans": 1.08
+        },
+        "hash": {
+          "doc": 1.42,
+          "trans": 1.37
+        },
+        "hybrid": {
+          "doc": 1.37,
+          "trans": 1.23
+        }
+      },
+      "sizes": {
+        "node_modules_bytes": 80361405,
+        "venv_bytes": 52890653,
+        "generated_bytes": 106206883,
+        "contexts_bytes": 74789998,
+        "api_cache_bytes": 14333703,
+        "bodies_bytes": 0,
+        "typedoc_bytes": 3264546,
+        "search_bytes": 5414901,
+        "public_bytes": 95614632,
+        "html_pages": 5153,
+        "intermediate_files": 8971,
+        "css_bytes": 15295,
+        "js_bytes": 9556
+      },
+      "uname": "Linux localhost 6.8.0-155-generic #155-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 12:32:28 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+      "started": "2026-12-23T19:31:30Z",
+      "finished": "2026-12-23T19:35:50Z",
+      "verified": true
+    },
+    "openai-agents-js-agent": {
+      "project": "openai-agents-js",
+      "variant": "agent",
+      "nift": "Nift v4.20.0",
+      "host": "Linux localhost 6.8.0-155-generic #155-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 12:32:28 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+      "nproc": 6,
+      "cold": 41.15,
+      "cold_rss": 2082.81,
+      "cold_tree_rss": 2105.81,
+      "cold_cgroup_delta": 2114.2,
+      "warm": [
+        3.8,
+        3.56,
+        3.49
+      ],
+      "warm_med": 3.56,
+      "warm_rss": 34.21,
+      "warm_tree_rss": 65.45,
+      "warm_cgroup_delta": 47.72,
+      "noop": [
+        0.73,
+        0.76,
+        0.77
+      ],
+      "noop_med": 0.76,
+      "noop_rss": 39.2,
+      "noop_tree_rss": 40.45,
+      "noop_cgroup_delta": 29.3,
+      "doc": 1.53,
+      "doc_runs": [
+        2.2,
+        1.53,
+        1.5
+      ],
+      "doc_rss": 63.29,
+      "doc_tree_rss": 71.8,
+      "doc_cgroup_delta": 53.65,
+      "trans": 1.46,
+      "trans_runs": [
+        1.49,
+        1.45,
+        1.46
+      ],
+      "trans_rss": 55.07,
+      "template": 3.18,
+      "template_rebuilt": 5153,
+      "template_rss": 35.45,
+      "css": 3.45,
+      "css_rebuilt": 5153,
+      "css_rss": 45.83,
+      "nav": 1.74,
+      "nav_rebuilt": 1289,
+      "nav_rss": 49.69,
+      "docstring": 5.94,
+      "docstring_runs": [
+        5.72,
+        5.94,
+        5.96
+      ],
+      "docstring_rebuilt": 4,
+      "docstring_rss": 679.95,
+      "docstring_tree_rss": 710.64,
+      "docstring_cgroup_delta": 667.86,
+      "signature": 5.67,
+      "signature_runs": [
+        5.67,
+        5.54,
+        5.87
+      ],
+      "signature_rebuilt": 4,
+      "signature_rss": 680.0,
+      "add": 7.93,
+      "add_routes": 4,
+      "add_rebuilt": 8,
+      "add_rss": 678.68,
+      "recovery": 0.71,
+      "repair": 2.9,
+      "modes": {
+        "modified": {
+          "doc": 1.33,
+          "trans": 1.33
+        },
+        "hash": {
+          "doc": 1.57,
+          "trans": 1.44
+        },
+        "hybrid": {
+          "doc": 1.52,
+          "trans": 1.41
+        }
+      },
+      "sizes": {
+        "node_modules_bytes": 80361411,
+        "venv_bytes": 52896317,
+        "generated_bytes": 104056410,
+        "contexts_bytes": 73642974,
+        "api_cache_bytes": 14333703,
+        "bodies_bytes": 0,
+        "typedoc_bytes": 3264546,
+        "search_bytes": 4881606,
+        "public_bytes": 94588720,
+        "html_pages": 5153,
+        "intermediate_files": 8967,
+        "css_bytes": 12629,
+        "js_bytes": 7621
+      },
+      "uname": "Linux localhost 6.8.0-155-generic #155-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 12:32:28 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+      "started": "2026-12-23T19:35:50Z",
+      "finished": "2026-12-23T19:40:22Z",
+      "verified": true
+    }
+  },
+  "dev_hmr": [],
+  "serving": {},
+  "browser": {},
+  "portability": {
+    "openai-agents-js": {
+      "root": "/root/ported/repos/openai-agents-js",
+      "noop": {
+        "label": "noop",
+        "exit": 0,
+        "wall_seconds": 1.6,
+        "peak_rss_mib": 35.0,
+        "log": "/root/portability-logs/openai-agents-js-noop.log",
+        "diff": {
+          "changed": 0,
+          "added": 0,
+          "removed": 0,
+          "sample": []
+        }
+      },
+      "doc_edit": {
+        "label": "doc-edit",
+        "exit": 0,
+        "wall_seconds": 2.22,
+        "peak_rss_mib": 63.6,
+        "log": "/root/portability-logs/openai-agents-js-doc-edit.log",
+        "diff": {
+          "changed": 1,
+          "added": 0,
+          "removed": 0,
+          "sample": [
+            "guides/agents/index.html"
+          ]
+        },
+        "verified": true
+      },
+      "restore": {
+        "label": "restore",
+        "exit": 0,
+        "wall_seconds": 1.88,
+        "peak_rss_mib": 63.3,
+        "log": "/root/portability-logs/openai-agents-js-restore.log",
+        "verified_marker_removed": true
+      }
+    },
+    "openai-agents-js-agent": {
+      "root": "/root/ported/repos/openai-agents-js-agent",
+      "noop": {
+        "label": "noop",
+        "exit": 0,
+        "wall_seconds": 1.41,
+        "peak_rss_mib": 34.2,
+        "log": "/root/portability-logs/openai-agents-js-agent-noop.log",
+        "diff": {
+          "changed": 0,
+          "added": 0,
+          "removed": 0,
+          "sample": []
+        }
+      },
+      "doc_edit": {
+        "label": "doc-edit",
+        "exit": 0,
+        "wall_seconds": 1.75,
+        "peak_rss_mib": 62.8,
+        "log": "/root/portability-logs/openai-agents-js-agent-doc-edit.log",
+        "diff": {
+          "changed": 1,
+          "added": 0,
+          "removed": 0,
+          "sample": [
+            "guides/agents/index.html"
+          ]
+        },
+        "verified": true
+      },
+      "restore": {
+        "label": "restore",
+        "exit": 0,
+        "wall_seconds": 1.48,
+        "peak_rss_mib": 63.8,
+        "log": "/root/portability-logs/openai-agents-js-agent-restore.log",
+        "verified_marker_removed": true
+      }
+    }
+  },
+  "memory_methodology": "per-scenario GNU time -v max RSS (single-process, comparable to upstream) plus 50ms process-tree RSS and cgroup memory.current sampling; warm/no-op/edit repeats 3 runs; dev measured with Playwright; serving with wrk and Lighthouse; portability on isolated second Linode at a different root path"
+}

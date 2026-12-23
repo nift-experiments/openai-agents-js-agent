@@ -4,74 +4,76 @@ rebuild causes:
   ↳ dependency changed: templates/page.html → 5153 files
 affected files: 404, extensions/a2a/client/index, extensions/a2a/executor/index, extensions/a2a/index, extensions/ai-sdk/index  +5148 more
 📦 5153 files rebuilt successfully
-time taken: 2.413274 seconds
+time taken: 2.52043 seconds
 {
   "pipeline": "agent",
   "project": "openai-agents-js",
-  "nift_bin": "/usr/local/bin/nift",
+  "nift_manifest": "r2",
   "assets": {
-    "seconds": 0.0,
+    "seconds": 0.001,
     "copied": 0
   },
-  "api_extract_seconds": 0.606,
-  "prepare_seconds": 1.593,
+  "api_extract_seconds": 0.215,
+  "api": {
+    "changed_groups": [],
+    "api_files": 1253,
+    "timings": {}
+  },
+  "prepare_seconds": 0.343,
   "prepare": {
-    "phase": "content",
-    "content": {
-      "pages": 5153,
-      "rendered": 1,
-      "skipped": 5152,
-      "api_files": 1253,
-      "api_rendered": 0,
-      "timings": {
-        "nav": 0.049,
-        "search_records": 0.045,
-        "render": 1.341,
-        "total": 1.345
-      }
+    "pages": 5153,
+    "rendered": 0,
+    "skipped": 5153,
+    "api_files": 1253,
+    "api_rendered": 0,
+    "route_set_changed": false,
+    "english_changed": false,
+    "manifest_changed": false,
+    "search_locales": [],
+    "timings": {
+      "nav": 0.0002,
+      "docs": 0.172,
+      "api_render": 0.121,
+      "search_records": 0.0,
+      "total": 0.341
     }
   },
-  "nift_build_seconds": 2.424,
   "prune": {
-    "seconds": 0.505,
-    "removed": 0
+    "seconds": 0.0,
+    "removed": 0,
+    "skipped": true
   },
+  "nift_build_seconds": 2.529,
   "search": {
-    "seconds": 0.105,
-    "records": {
-      "en": 1288,
-      "ja": 1288,
-      "ko": 1288,
-      "zh": 1288
-    },
-    "bytes": 4886752
+    "seconds": 0.0001,
+    "skipped": true,
+    "records": {},
+    "bytes": 0
   },
   "exports": {
-    "seconds": 0.571,
-    "urls": 5152
+    "seconds": 0.0001,
+    "skipped": true
   },
-  "total_seconds": 5.809,
-  "html_pages": 5153,
-  "output_bytes": 94316438
+  "total_seconds": 3.128
 }
 	Command being timed: "/root/campaign/repos/openai-agents-js-agent/.venv/bin/python scripts/build.py"
-	User time (seconds): 11.34
-	System time (seconds): 4.31
-	Percent of CPU this job got: 246%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.34
+	User time (seconds): 9.02
+	System time (seconds): 3.81
+	Percent of CPU this job got: 402%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.18
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 64344
+	Maximum resident set size (kbytes): 36300
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 0
-	Minor (reclaiming a frame) page faults: 67888
-	Voluntary context switches: 11324
-	Involuntary context switches: 8613
+	Minor (reclaiming a frame) page faults: 23865
+	Voluntary context switches: 12599
+	Involuntary context switches: 10185
 	Swaps: 0
 	File system inputs: 0
-	File system outputs: 275496
+	File system outputs: 268760
 	Socket messages sent: 0
 	Socket messages received: 0
 	Signals delivered: 0

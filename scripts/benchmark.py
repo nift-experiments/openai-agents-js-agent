@@ -46,13 +46,78 @@ def file_count(path: Path, pattern="*") -> int:
     return sum(1 for p in path.rglob(pattern) if p.is_file())
 
 
+
+def _read_cgroup_current():
+    try:
+        suffix = Path("/proc/self/cgroup").read_text().strip().split(":", 2)[2]
+        p = Path("/sys/fs/cgroup" + suffix) / "memory.current"
+        return int(p.read_text()) if p.exists() else None
+    except Exception:
+        return None
+
+
+def _tree_rss_kb(root_pid):
+    procs = {}
+    try:
+        names = os.listdir("/proc")
+    except Exception:
+        return 0
+    for name in names:
+        if not name.isdigit():
+            continue
+        try:
+            parts = Path(f"/proc/{name}/stat").read_text().rsplit(")", 1)[1].split()
+            procs[int(name)] = (int(parts[1]), int(parts[21]) * (os.sysconf("SC_PAGE_SIZE") // 1024))
+        except Exception:
+            pass
+    total = 0
+    stack = [root_pid]
+    seen = set()
+    while stack:
+        pid = stack.pop()
+        if pid in seen:
+            continue
+        seen.add(pid)
+        ent = procs.get(pid)
+        if not ent:
+            continue
+        total += ent[1]
+        for child, (ppid, _) in procs.items():
+            if ppid == pid:
+                stack.append(child)
+    return total
+
+
 def timed(cmd, label: str, env: dict | None = None, timeout: int = 1200):
     LOGS.mkdir(parents=True, exist_ok=True)
     log_path = LOGS / f"{label}.log"
+    cg0 = _read_cgroup_current()
     t0 = time.perf_counter()
+    peak_tree = 0
+    peak_cg_delta = 0
+    peak_cg_abs = 0
+    samples = 0
     with log_path.open("w", encoding="utf-8") as f:
-        proc = subprocess.run(["/usr/bin/time", "-v", *cmd], cwd=ROOT, env={**os.environ, **(env or {})},
-                              stdout=f, stderr=subprocess.STDOUT, timeout=timeout)
+        proc = subprocess.Popen(["/usr/bin/time", "-v", *cmd], cwd=ROOT, env={**os.environ, **(env or {})},
+                                stdout=f, stderr=subprocess.STDOUT)
+        deadline = time.monotonic() + timeout
+        while proc.poll() is None:
+            if time.monotonic() > deadline:
+                proc.kill()
+                proc.wait()
+                raise subprocess.TimeoutExpired(cmd, timeout)
+            time.sleep(0.05)
+            tree = _tree_rss_kb(proc.pid)
+            if tree > peak_tree:
+                peak_tree = tree
+            cur = _read_cgroup_current()
+            if cur is not None:
+                samples += 1
+                if cg0 is not None and cur - cg0 > peak_cg_delta:
+                    peak_cg_delta = cur - cg0
+                if cur > peak_cg_abs:
+                    peak_cg_abs = cur
+        proc.wait()
     elapsed = round(time.perf_counter() - t0, 3)
     text = log_path.read_text(encoding="utf-8", errors="replace")
     m = TIME_RE.search(text)
@@ -60,7 +125,12 @@ def timed(cmd, label: str, env: dict | None = None, timeout: int = 1200):
     elsec = parse_time_line(m.group(1)) if m else elapsed
     rss_mb = round(int(r.group(1)) / 1024.0, 2) if r else None
     return {"label": label, "exit": proc.returncode, "wall_seconds": round(elsec, 3),
-            "wall_measured_seconds": elapsed, "peak_rss_mb": rss_mb, "log": str(log_path.relative_to(ROOT))}
+            "wall_measured_seconds": elapsed, "peak_rss_mb": rss_mb,
+            "peak_tree_rss_mb": round(peak_tree / 1024.0, 2),
+            "cgroup_delta_mb": round(peak_cg_delta / 1024.0 / 1024.0, 2),
+            "cgroup_peak_mb": round(peak_cg_abs / 1024.0 / 1024.0, 2),
+            "memory_samples": samples,
+            "log": str(log_path.relative_to(ROOT))}
 
 
 def build(label: str, args: list[str] | None = None):
@@ -122,6 +192,7 @@ def main():
         "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "uname": subprocess.run(["uname", "-a"], capture_output=True, text=True).stdout.strip(),
         "nproc": os.cpu_count(),
+        "memory_methodology": "per-scenario /usr/bin/time -v max RSS plus 50ms process-tree RSS and cgroup memory.current sampling",
         "scenarios": {},
         "sizes": {},
     }
@@ -259,6 +330,37 @@ def main():
     r["stale_output_removed"] = not add_verify.exists()
     r["restored_output_clean"] = not has_text(add_verify, add_marker)
     result["scenarios"]["api_add_public"] = r
+
+    # Repeated incremental edits for variance estimates
+    for name, target, prod in [
+        ("doc_edit", doc, cfg.PUBLIC / ("guides/agents/index.html" if cfg.MODE == "js" else "agents/index.html")),
+        ("translation_edit", trans, cfg.PUBLIC / ("zh/guides/agents/index.html" if cfg.MODE == "js" else "zh/agents/index.html")),
+    ]:
+        runs = []
+        for i in range(args.repeats):
+            before = html_mtimes()
+            with edited(target, None, f"\n\n{doc_marker}\n"):
+                rr = build(f"{name}-repeat-{i + 1}")
+                rr["rebuilt"] = changed_html(before)
+                rr["verified"] = has_text(prod, doc_marker)
+            rr["restore"] = restore_build(f"{name}-repeat-{i + 1}")
+            runs.append(rr)
+        result["scenarios"][name + "_repeats"] = runs
+
+    for name, path, old, new, marker, verify in [
+        ("api_docstring_edit", jsdoc, jsdoc_old, jsdoc_new, jsdoc_marker, jsdoc_verify),
+        ("api_signature_edit", sig, sig_old, sig_new, sig_marker, sig_verify),
+    ]:
+        runs = []
+        for i in range(args.repeats):
+            before = html_mtimes()
+            with edited(path, old, new):
+                rr = build(f"{name}-repeat-{i + 1}")
+                rr["rebuilt"] = changed_html(before)
+                rr["verified"] = has_text(verify, marker)
+            rr["restore"] = restore_build(f"{name}-repeat-{i + 1}")
+            runs.append(rr)
+        result["scenarios"][name + "_repeats"] = runs
 
     # Interrupted build recovery
     before = html_mtimes()

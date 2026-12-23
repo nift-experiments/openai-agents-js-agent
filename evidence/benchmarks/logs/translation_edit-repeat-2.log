@@ -1,0 +1,88 @@
++ /usr/local/bin/nift build
+Documentation preparation already completed.
+built zh/guides/agents/index
+    ↳ dependency changed: generated/data/routes/zh/guides/agents/index.json
+📦 1 file rebuilt successfully
+time taken: 0.48554 seconds
+{
+  "pipeline": "agent",
+  "project": "openai-agents-js",
+  "nift_manifest": "r2",
+  "assets": {
+    "seconds": 0.001,
+    "copied": 0
+  },
+  "api_extract_seconds": 0.232,
+  "api": {
+    "changed_groups": [],
+    "api_files": 1253,
+    "timings": {}
+  },
+  "prepare_seconds": 0.559,
+  "prepare": {
+    "pages": 5153,
+    "rendered": 1,
+    "skipped": 5152,
+    "api_files": 1253,
+    "api_rendered": 0,
+    "route_set_changed": false,
+    "english_changed": false,
+    "manifest_changed": true,
+    "search_locales": [
+      "zh"
+    ],
+    "timings": {
+      "nav": 0.0003,
+      "docs": 0.336,
+      "api_render": 0.096,
+      "search_records": 0.0245,
+      "total": 0.5559
+    }
+  },
+  "prune": {
+    "seconds": 0.0,
+    "removed": 0,
+    "skipped": true
+  },
+  "nift_build_seconds": 0.491,
+  "search": {
+    "seconds": 0.025,
+    "records": {
+      "en": null,
+      "ja": null,
+      "ko": null,
+      "zh": 1288
+    },
+    "bytes": 4881606,
+    "changed": false,
+    "skipped": false
+  },
+  "exports": {
+    "seconds": 0.0001,
+    "skipped": true
+  },
+  "total_seconds": 1.38
+}
+	Command being timed: "/root/campaign/repos/openai-agents-js-agent/.venv/bin/python scripts/build.py"
+	User time (seconds): 1.31
+	System time (seconds): 0.61
+	Percent of CPU this job got: 132%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.45
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 56388
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 19406
+	Voluntary context switches: 9175
+	Involuntary context switches: 7
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 5456
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

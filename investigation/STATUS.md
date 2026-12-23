@@ -1,4 +1,4 @@
-# STATUS.md — openai-agents-js (agent)
+# STATUS.md — openai-agents-js-agent
 
 ## Phases
 
@@ -6,31 +6,20 @@
 |---|---|---|
 | 1 Baseline frozen | done | `investigation/BASELINE.md`, `baseline/routes.txt`, `evidence/baseline/` |
 | 2 Parity contract + verification | done | `investigation/PARITY-CONTRACT.md`, `scripts/verify.py`, `investigation/verification-report.json` |
-| 3 Initial Nift structure + compatibility proof | done | `scripts/prepare.py`, `scripts/build.py`, `.nift/config.json` |
-| 4 Shared shells/templates | done | `templates/page.html`, `public/assets/site.css`, `public/assets/site.js` |
-| 5 Authored content preserved | done | `upstream/docs/...`; no content rewrites |
-| 6 Source compatibility | done | MDX/Starlight component adapter (TS) or Griffe reference renderer (Python) + Python-Markdown pipeline |
-| 7 Route/content/structure verification | done (sampled API/browser checks documented) | `scripts/verify.py` report; 0 issues; exact route inventory |
-| 8 Incremental correctness | done | `scripts/benchmark.py` scenarios, `evidence/benchmarks/nift-v420.json` |
-| 9 Optimisation campaign | done | `investigation/OPTIMISATION.md` |
-| 10 Reports/publication | done | README, investigation documents, lab report, evidence |
+| 3 Nift structure + compatibility | done | `scripts/prepare.py`, `scripts/build.py`, `.nift/config.json` |
+| 4 Shared shells/templates/assets | done | `templates/page.html`, `public/assets/`, `assets-src/` (agents) |
+| 5 Authored content preserved | done | `upstream/`; no source rewrites |
+| 6 Functional/source parity | done | component adapter/TypeDoc (TS) or Griffe/Markdown/Mermaid/annotations/source links (Python) |
+| 7 Route/content/structure/browser verification | done | `scripts/verify.py` (0 issues), Playwright/axe/Lighthouse evidence |
+| 8 Incremental correctness + repeats | done | `scripts/benchmark.py`, `evidence/benchmarks/nift-v420.json` |
+| 9 Optimisation/parity campaign | done | `investigation/OPTIMISATION.md`, `evidence/benchmarks/round2-suite.json` |
+| 10 Reports/publication | done | README, lab report, investigation documents, evidence, committed |
 
-## Current state
+## Current state — round two
 
-- Pages: 5,153 HTML routes, exact upstream inventory parity.
-- Final verification: `passed: true`, 0 issues; warnings: canonical heading mismatch in inherited translated page(s) and valid short API/type-alias pages (details in verification report).
-- Full clean build (TS): 69.56 s, peak RSS 953.38 MiB; warm full median 6.0 s, RSS 62.92 MiB; no-change median 4.34 s.
-- Incremental edits: doc/translation one page rebuilt in ~4.43 s; API docstring/signature edit 12.79 / 14.28 s; public API addition creates 4 routes and removal restores 5153.
-- Recommended mode: `hash` (committed). Cache relocation no-op: 0.50 s on same host.
+- Exact routes: 5,153 HTML pages; verification passed with 0 issues, 0 axe-core violations on sampled browser pages, 0 console errors/overflow.
+- Cold clean: 41.15 s / 2082.8 MiB max RSS; warm full median 3.56 s / 34.2 MiB; no-change median 0.76 s (three repeats each). Upstream warm median 211.97 s / 3140 MiB.
+- Incremental medians: guide 1.53 s, translation 1.46 s, template 3.18 s, CSS 3.45 s, navigation 1.74 s, API docstring 5.94 s, signature 5.67 s, add public export 7.93 s.
+- Dev loop: `scripts/dev.py` starts 1.07 s, edit-to-DOM 2.08 s median (full-page live reload, not HMR). nginx wrk home 55607 req/s vs upstream 10499; Lighthouse home/guide 100/97/100/100/100/100/100/100.
+- Relocated cross-machine no-op: 1.41 s, 0 changed HTML; res recommended mode `hash` committed.
 - Known divergences and limitations: `investigation/KNOWN-DIVERGENCES.md`.
-
-## Reproduction
-
-```sh
-.venv/bin/python scripts/build.py --cold
-.venv/bin/python scripts/build.py --full
-.venv/bin/python scripts/build.py
-nift build --repair     # only after an interrupted build
-.venv/bin/python scripts/verify.py
-.venv/bin/python scripts/benchmark.py
-```

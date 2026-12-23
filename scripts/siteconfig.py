@@ -25,16 +25,42 @@ COMPACT_SEARCH = True
 MODE = "js"
 
 API_GROUPS = {
-    "core": {"packages": ["agents-core"], "outputs": ["openai/agents-core"]},
-    "openai": {"packages": ["agents-core", "agents-openai"], "outputs": ["openai/agents-openai"]},
-    "realtime": {"packages": ["agents-core", "agents-realtime"], "outputs": ["openai/agents-realtime"]},
+    "core": {
+        "packages": ["agents-core"],
+        "outputs": ["openai/agents-core"],
+        "configs": [
+            {"out": "openai/agents-core", "pkg": "agents-core", "entry": "packages/agents-core/src/index.ts"},
+        ],
+    },
+    "openai": {
+        "packages": ["agents-core", "agents-openai"],
+        "outputs": ["openai/agents-openai"],
+        "configs": [
+            {"out": "openai/agents-openai", "pkg": "agents-openai", "entry": "packages/agents-openai/src/index.ts"},
+        ],
+    },
+    "realtime": {
+        "packages": ["agents-core", "agents-realtime"],
+        "outputs": ["openai/agents-realtime"],
+        "configs": [
+            {"out": "openai/agents-realtime", "pkg": "agents-realtime", "entry": "packages/agents-realtime/src/index.ts"},
+        ],
+    },
     "agents": {
         "packages": ["agents-core", "agents-openai", "agents-realtime", "agents"],
         "outputs": ["openai/agents", "openai/agents/realtime"],
+        "configs": [
+            {"out": "openai/agents", "pkg": "agents", "entry": "packages/agents/src/index.ts"},
+            {"out": "openai/agents/realtime", "pkg": "agents", "entry": "packages/agents/src/realtime/index.ts"},
+        ],
     },
     "extensions": {
         "packages": ["agents-core", "agents", "agents-extensions"],
         "outputs": ["openai/agents-extensions", "openai/agents-extensions/a2a"],
+        "configs": [
+            {"out": "openai/agents-extensions", "pkg": "agents-extensions", "entry": "packages/agents-extensions/src/index.ts"},
+            {"out": "openai/agents-extensions/a2a", "pkg": "agents-extensions", "entry": "packages/agents-extensions/src/a2a/index.ts"},
+        ],
     },
 }
 

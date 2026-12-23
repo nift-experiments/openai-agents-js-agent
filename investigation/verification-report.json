@@ -74,12 +74,12 @@
     "exports": {
       "sitemap.xml": 665562,
       "llms.txt": 167946,
-      "llms-full.txt": 2973692,
+      "llms-full.txt": 2929940,
       "sitemap_urls": 5152
     },
     "links": {
       "pages_checked": 5153,
-      "links_checked": 70089,
+      "links_checked": 54649,
       "missing_targets": 0,
       "missing_anchors": 0,
       "missing_target_sample": [],
@@ -92,6 +92,6 @@
     "canonical heading id mismatches in 1 translated pages",
     "472 API pages have short text; first: ['/ja/openai/agents/functions/resetcurrentspan/', '/ja/openai/agents/interfaces/mcpcalltooloptions/', '/ja/openai/agents/openai/namespaces/protocol/variables/assistantcontent/', '/ja/openai/agents/openai/namespaces/protocol/variables/audiocontent/', '/ja/openai/agents/openai/namespaces/protocol/variables/compactionitem/']"
   ],
-  "seconds": 11.084,
+  "seconds": 10.84,
   "passed": true
 }

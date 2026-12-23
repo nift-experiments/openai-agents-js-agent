@@ -13,3 +13,10 @@ During the ACL Anthology experiment, larger instances could not be provisioned. 
 - Allowed 16 GiB probe: `g6-standard-6` (6 vCPU, 16 GiB, 320 GB SSD) succeeded; `g7-highmem-1` (24 GiB, 2 vCPU, 20 GB disk) also succeeded but was unsuitable for build storage; `g7-highmem-4` was denied. Earlier 8 GiB experiments therefore used `g6-dedicated-4`, the largest permitted dedicated plan under this account entitlement; the 16 GiB limit was not permanent but an account plan restriction on the larger dedicated/high-memory classes.
 - Selected final instance: `g6-standard-6` in `ap-southeast` (Sydney), 6 shared vCPU, 16 GiB RAM, 320 GB SSD, Ubuntu 24.04.5 LTS; price $0.144/hour ($96/month list). Shared CPU rather than dedicated is the documented deviation required by the account plan limit; all benchmarks were sequential on this single identical host. No artificially memory-constrained build was run.
 - Created: 2026-12-23T14:29:02Z; deleted after evidence retention (see final campaign report). All probe instances and the campaign instance were deleted; the final campaign report records the deletion timestamp and cost estimate.
+
+## Round-two hosts
+
+- `nift-openai-docs-r2`: Linode g6-standard-6, Sydney (`ap-southeast`), created 2026-12-23T17:03:29Z, used for baseline rebuilds, repeated benchmarks, browser/axe, dev/HMR, nginx/wrk/Lighthouse and evidence retention; deleted after retrieval (see campaign report for deletion timestamp and cost).
+- `nift-openai-docs-r2b`: Linode g6-standard-2 (2 vCPU, 4 GiB), created 2026-12-23T18:17:09Z, isolated cross-machine portability target at `/root/ported/repos`; deleted after result retrieval. No account-plan failures occurred for the selected sizes; Nift v4.20.0 binary copied unmodified and verified (`nift --version`).
+- All measurements sequential on one host at a time; no Nift core changes; credentials never exposed.
+

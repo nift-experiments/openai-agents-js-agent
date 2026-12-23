@@ -6,7 +6,7 @@ $[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]$[site :=
 <title>$[html_escape(d.title)] · $[html_escape(site.title)]</title>
 <meta name="description" content="$[attr_escape(d.description)]">
 <link rel="canonical" href="$[attr_escape(d.canonical)]">
-@for(a : d.alternates){<link rel="alternate" hreflang="$[a.lang]" href="$[attr_escape(a.href)]">}
+@for(a : d.alternates){<link rel="alternate" hreflang="$[a.lang]" href="$[attr_escape(site.origin)]$[attr_escape(a.href)]">}
 <meta property="og:type" content="article">
 <meta property="og:title" content="$[attr_escape(d.title)]">
 <meta property="og:description" content="$[attr_escape(d.description)]">
@@ -20,7 +20,7 @@ $[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]$[site :=
 <a class="skip-link" href="#main">$[html_escape(d.ui.skip)]</a>
 <header class="site-header">
   <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false">$[html_escape(d.ui.menu)]</button>
-  <a class="brand" href="$[site.base]$[d.home_href]"><span class="brand-mark" aria-hidden="true">TS</span><span class="brand-text"><strong>$[html_escape(site.title)]</strong><small>$[html_escape(site.subtitle)] · agent build</small></span></a>
+  <a class="brand" href="$[site.base]$[d.home_href]"><span class="brand-mark">TS</span><span class="brand-text"><strong>$[html_escape(site.title)]</strong><small>$[html_escape(site.subtitle)] · agent build</small></span></a>
   <div class="header-actions">
     <button class="search-open" type="button" aria-haspopup="dialog">$[html_escape(d.ui.search)] <kbd>/</kbd></button>
     <details class="language-menu">

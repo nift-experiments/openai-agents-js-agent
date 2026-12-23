@@ -44,8 +44,8 @@
 | Upstream generator | Astro Starlight 0.43.2 + starlight-typedoc 0.22.0 + Astro 7.4.13 |
 | Pinned commit | `61d98448a633532b1f3b70665a189895bec49e0c` |
 | Published HTML routes | 5,153 |
-| First documented production build | 221.14 s / 3345 MiB peak RSS |
-| Warm repeated production build | 216.91 s / 3490.8 MiB peak RSS |
+| First documented production build | 271.348 s / 3295.9 MiB peak RSS |
+| Warm repeated production build | 211.97 s / 3139.85 MiB peak RSS |
 | Published output | 1.7 GiB |
 
 - Fresh dependency install: `pnpm install --frozen-lockfile` — **10.61 s**, peak RSS **1472.5 MiB**, 2.2G node_modules.

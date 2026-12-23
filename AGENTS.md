@@ -34,3 +34,9 @@ Do not declare completion without clean-checkout verification.
 - Use `nift build --repair` once after an interrupted Nift build.
 - Record any divergence in `investigation/KNOWN-DIVERGENCES.md`; keep `HANDOVER.md`, `investigation/STATUS.md` and evidence current. Preserve exact upstream commit pins and report independence.
 <!-- /project-specific:migration -->
+
+### Round-two commands and evidence
+
+- `python scripts/dev.py --port 8090` (TS) / `--port 8092` (Python): local static server + watch + automatic full-page live reload (SSE), not HMR.
+- Use `scripts/benchmark.py --repeats 3` for repeated warm/no-op/doc/translation/API scenarios; do not run benchmarks concurrently on the same host.
+- New evidence lives in `evidence/benchmarks/nift-v420.json`, `evidence/benchmarks/round2-suite.json`, `evidence/benchmarks/logs/` and `investigation/verification-report.json`.

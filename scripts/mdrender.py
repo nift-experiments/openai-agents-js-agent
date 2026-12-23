@@ -203,6 +203,17 @@ def parse_imports(text: str) -> tuple[dict[str, str], dict[str, str], str]:
     return defaults, named, text2
 
 
+def normalize_steps_markdown(text: str) -> str:
+    lines = text.splitlines()
+    out = []
+    for line in lines:
+        if line.startswith("   ") and not line.startswith("    "):
+            out.append(" " + line)
+        else:
+            out.append(line)
+    return "\n".join(out)
+
+
 class MDXRenderer:
     COMPONENTS = ("Hero", "Tabs", "TabItem", "Aside", "Steps", "LinkCard", "Code", "Fragment")
 
@@ -274,12 +285,34 @@ class MDXRenderer:
         desc_md = slot("description")
         cta = slot("cta") or "Let's build"
         desc_html = self.render_inline_fragment(desc_md)
-        return f'''<section class="hero">
+        toppage = self.upstream_root / "examples" / "docs" / "toppage"
+        tabs = [
+            ("Text Agent", toppage / "textAgent.ts", "/guides/quickstart/"),
+            ("Sandbox Agent", toppage / "sandboxAgent.ts", "/guides/sandbox-agents/"),
+            ("Realtime Agent", toppage / "voiceAgent.ts", "/guides/voice-agents/quickstart/"),
+        ]
+        tab_html = ['<div class="hero-code"><div class="tabs hero-tabs" data-tabs><div class="tab-list" role="tablist">']
+        for idx, (label, path, _href) in enumerate(tabs):
+            sel = "true" if idx == 0 else "false"
+            active = " active" if idx == 0 else ""
+            tab_html.append(f'<button type="button" class="tab-button{active}" role="tab" aria-selected="{sel}" data-tab="{idx}" data-href="{self.local_path(_href)}">{html.escape(label)}</button>')
+        tab_html.append('</div><div class="tab-panels">')
+        for idx, (label, path, _href) in enumerate(tabs):
+            active = " active" if idx == 0 else ""
+            try:
+                code = path.read_text(encoding="utf-8")
+            except Exception:
+                code = ""
+            tab_html.append(f'<div class="tab-panel{active}" role="tabpanel" data-panel="{idx}">{highlight_code(code, "typescript", None)}</div>')
+        tab_html.append('</div></div></div>')
+        cta_href = self.local_path(tabs[0][2])
+        return f'''<section class="hero hero-split">
   <div class="hero-copy"><p class="eyebrow">Unofficial Nift documentation experiment</p>
     <h1>{title}</h1><div class="hero-desc">{desc_html}</div>
-    <a class="hero-cta" href="{self.local_path('/guides/quickstart/')}">{html.escape(cta)} →</a>
+    <a class="hero-cta" href="{cta_href}" data-href="{cta_href}">{html.escape(cta)} →</a>
     <p class="hero-note">An independent migration experiment. Not affiliated with or endorsed by OpenAI.</p>
   </div>
+  {''.join(tab_html)}
 </section>'''
 
     def local_path(self, path: str) -> str:
@@ -288,12 +321,14 @@ class MDXRenderer:
                 return "/" + self.locale + path
         return path
 
-    def render_children(self, inner: str) -> str:
+    def render_children(self, inner: str, normalize_steps: bool = False) -> str:
         # Render inner Markdown containing nested components.
         blocks_before = dict(self.blocks)
         transformed = self.transform(inner)
         fence_tokens = getattr(self, "_current_fences", {})
         restored = _restore_fences(transformed, fence_tokens)
+        if normalize_steps:
+            restored = normalize_steps_markdown(restored)
         html_text = markdown_to_html(restored)
         for token, block in self.blocks.items():
             if token in blocks_before:
@@ -432,7 +467,7 @@ class MDXRenderer:
                 tabs_html.append("</div></div>")
                 block = "".join(tabs_html)
             elif name == "Steps":
-                block = f'<div class="steps">{self.render_children(inner)}</div>'
+                block = f'<div class="steps">{self.render_children(inner, normalize_steps=True)}</div>'
             elif name == "Hero":
                 block = self.render_hero(inner)
             else:

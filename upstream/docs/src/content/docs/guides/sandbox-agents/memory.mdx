@@ -1,0 +1,117 @@
+---
+title: Agent memory
+description: Preserve and reuse lessons from previous sandbox-agent runs.
+---
+
+import { Code } from '@astrojs/starlight/components';
+import conversationIdentityExample from '../../../../../../examples/docs/sandbox-agents/conversation-identity.ts?raw';
+import enableMemoryExample from '../../../../../../examples/docs/sandbox-agents/enable-memory.ts?raw';
+import generateMemoryExample from '../../../../../../examples/docs/sandbox-agents/generate-memory.ts?raw';
+import memoryLayoutsExample from '../../../../../../examples/docs/sandbox-agents/memory-layouts.ts?raw';
+import readOnlyMemoryExample from '../../../../../../examples/docs/sandbox-agents/read-only-memory.ts?raw';
+
+Memory lets future sandbox-agent runs learn from prior runs. It is separate from the SDK's conversational [Session](/openai-agents-js/guides/sessions) memory, which stores message history. Memory distills lessons from prior runs into files in the sandbox workspace, so treat generated memory artifacts as retained data and apply the same sensitivity and retention policy you use for the workspace.
+
+Memory can reduce three kinds of cost for future runs:
+
+1. Agent cost: If the agent took a long time to complete a workflow, the next run should need less exploration. This can reduce token usage and time to completion.
+2. User cost: If the user corrected the agent or expressed a preference, future runs can remember that feedback. This can reduce human intervention.
+3. Context cost: If the agent completed a task before, and the user wants to build on that task, the user should not need to find the previous thread or re-type all the context. This makes task descriptions shorter.
+
+## Enable memory
+
+Add `memory()` as a capability to the sandbox agent.
+
+<Code lang="typescript" code={enableMemoryExample} title="Enable memory" />
+
+If read is enabled, `memory()` requires `shell()`, which lets the agent read and search memory files when the injected summary is not enough. When live memory update is enabled by default, it also requires `filesystem()`, which lets the agent update `memories/MEMORY.md` if the agent discovers stale memory or the user asks it to update memory.
+
+By default, memory artifacts are stored in the sandbox workspace under `memories/`. To reuse them in a later run, preserve and reuse the whole configured memories directory by keeping the same live sandbox session or resuming from a persisted session state or snapshot; a fresh empty sandbox starts with empty memory.
+
+`memory()` enables both reading and generating memories. Use `memory({ generate: false })` for agents that should read memory but should not generate new memories: for example, an internal agent, subagent, checker, or one-off tool agent whose run does not add much signal. Use `memory({ read: null })` when the run should generate memory for later, but the user does not want the run to be influenced by existing memory.
+
+<Code
+  lang="typescript"
+  code={readOnlyMemoryExample}
+  title="Configure read-only memory"
+/>
+
+## Read memory
+
+Memory reads use progressive disclosure. At the start of a run, the SDK injects a small summary (`memory_summary.md`) of generally useful tips, user preferences, and available memories into the agent's developer prompt. This gives the agent enough context to decide whether prior work may be relevant.
+
+When prior work looks relevant, the agent searches the configured memory index (`MEMORY.md` under `memoriesDir`) for keywords from the current task. It opens the corresponding prior rollout summaries under the configured `rollout_summaries/` directory only when the task needs more detail.
+
+Memory can become stale. Agents are instructed to treat memories as guidance only and trust the current environment. By default, memory reads have `liveUpdate` enabled, so if the agent discovers stale memory, it can update the configured `MEMORY.md` in the same run. Disable live updates when the agent should read memory but not modify it during the run, for example if the run is latency sensitive.
+
+## Generate memory
+
+With memory generation enabled, the sandbox runtime appends each run segment to a conversation file. The SDK processes these files during sandbox cleanup, which can happen before the session closes. These files can include user input, assistant and tool items, interruptions, and final outputs, so use an appropriate memory store and retention policy for sensitive workloads.
+
+Memory generation has two phases:
+
+1. Phase 1: conversation extraction. A memory-generating model processes one accumulated conversation file and generates a conversation summary. System, developer, and reasoning content are omitted. If the conversation is too long, it is truncated to fit within the context window, with the beginning and end preserved. It also generates a raw memory extract: compact notes from the conversation that Phase 2 can consolidate.
+2. Phase 2: layout consolidation. A consolidation agent reads raw memories for one memory layout, opens conversation summaries when more evidence is needed, and extracts patterns into `MEMORY.md` and `memory_summary.md`.
+
+The default workspace layout is:
+
+```text
+workspace/
+├── sessions/
+│   └── <rollout-id>.jsonl
+└── memories/
+    ├── memory_summary.md
+    ├── MEMORY.md
+    ├── raw_memories.md
+    ├── raw_memories/
+    └── rollout_summaries/
+```
+
+You can configure memory generation with `memory({ generate: ... })`:
+
+<Code
+  lang="typescript"
+  code={generateMemoryExample}
+  title="Configure memory generation"
+/>
+
+Use `extraPrompt` to tell the memory generator which signals matter most for your use case, such as customer and company details for a GTM agent.
+
+For each memory layout, Phase 2 selects raw memories from the most recently updated conversations. `maxRawMemoriesForConsolidation` limits how many raw memories Phase 2 includes in `raw_memories.md`. The default is 256. This limit does not delete individual raw memory files or conversation summaries.
+
+## Multi-turn conversations
+
+For multi-turn sandbox chats, use the normal SDK `Session` together with the same live sandbox session:
+
+<Code
+  lang="typescript"
+  code={conversationIdentityExample}
+  title="Use one SDK session with one sandbox session"
+/>
+
+In this example, both runs use the same SDK session ID and append to `sessions/workspace-review.jsonl`. The sandbox session identifies the workspace. During cleanup of the second run, Phase 1 can extract memory from both turns.
+
+Runs with the same rollout ID share a transcript within a memory layout. The SDK selects the ID for `<rollout-id>.jsonl` in the following order, skipping only `null` and `undefined`.
+
+1. The run's `conversationId`.
+2. The SDK session ID returned by `session.getSessionId()`.
+3. The `groupId` configured on the `Runner`.
+4. A UUID generated for this run.
+
+The SDK trims surrounding whitespace from the selected ID. The result must be 1 to 128 ASCII characters long, start with a letter or digit, and contain only letters, digits, `.`, `_`, and `-`.
+
+If the selected ID is invalid, the SDK logs a warning and skips saving that run for memory generation. The run itself can still succeed. For example, if the SDK selects a session ID containing only spaces, it does not fall back to `groupId`.
+
+On case-insensitive storage, IDs such as `team-A` and `team-a` can lead to mixed transcripts in `sessionsDir` or overwritten raw memories in `memoriesDir`. Give each new conversation a unique ID, such as a lowercase UUID, and reuse it across turns.
+
+## Use different layouts to isolate memory for different agents
+
+Phase 2 can combine lessons from separate transcripts in the same layout, even when agents have different names. To keep memory separate in a shared sandbox, use `MemoryLayoutConfig` to give each group of agents its own physical directories for both `sessionsDir` and `memoriesDir`.
+
+<Code
+  lang="typescript"
+  code={memoryLayoutsExample}
+  title="Use separate memory layouts"
+/>
+
+Set workspace permissions separately to control who can read or write the files.

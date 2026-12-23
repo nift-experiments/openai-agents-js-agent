@@ -1,0 +1,289 @@
+---
+title: エージェントの実行結果
+description: Learn how to access the results and output from your agent run
+canonicalHeadingIds:
+  - depth: 2
+    id: 'choose-the-right-result-surface'
+    aliases:
+      - '適切な実行結果サーフェスの選択'
+      - '適切な実行結果プロパティの選択'
+      - '用途に応じた実行結果のプロパティの選択'
+      - '用途に応じた実行結果の参照先'
+  - depth: 2
+    id: 'final-output'
+    aliases:
+      - '最終出力'
+  - depth: 2
+    id: 'choose-which-messages-to-show-in-chat'
+    aliases:
+      - 'チャットに表示するメッセージの選択'
+  - depth: 2
+    id: 'input-and-output-surfaces'
+    aliases:
+      - '入出力サーフェス'
+      - '入力と出力のプロパティ'
+      - '入出力のプロパティ'
+      - '入力と出力の参照先'
+  - depth: 2
+    id: 'new-items'
+    aliases:
+      - '新しい項目'
+      - '新規項目'
+  - depth: 2
+    id: 'continue-or-resume-the-conversation'
+    aliases:
+      - '会話の継続と再開'
+  - depth: 3
+    id: 'active-agent'
+    aliases:
+      - 'アクティブなエージェント'
+  - depth: 3
+    id: 'interruptions-and-resumable-state'
+    aliases:
+      - '割り込みと再開可能な状態'
+      - '中断と再開可能な状態'
+  - depth: 3
+    id: 'server-managed-continuation'
+    aliases:
+      - 'サーバー管理による継続'
+      - 'サーバー管理の会話の継続'
+      - 'サーバー管理による会話の継続'
+  - depth: 2
+    id: 'nested-agent-tool-metadata'
+    aliases:
+      - 'ネストされたエージェントツールのメタデータ'
+  - depth: 2
+    id: 'streamed-results'
+    aliases:
+      - 'ストリーミング実行結果'
+      - 'ストリーミングの実行結果'
+  - depth: 2
+    id: 'diagnostics-and-advanced-fields'
+    aliases:
+      - '診断と高度なフィールド'
+      - '診断情報と高度なフィールド'
+  - depth: 3
+    id: 'run-context'
+    aliases:
+      - '実行コンテキスト'
+  - depth: 3
+    id: 'raw-responses'
+    aliases:
+      - '元のレスポンス'
+      - '元の応答'
+  - depth: 3
+    id: 'guardrail-results'
+    aliases:
+      - 'ガードレールの実行結果'
+      - 'ガードレールの結果'
+  - depth: 3
+    id: 'usage'
+    aliases:
+      - '使用量'
+---
+
+import { Code } from '@astrojs/starlight/components';
+import handoffFinalOutputTypes from '../../../../../../examples/docs/results/handoffFinalOutputTypes.ts?raw';
+import historyLoop from '../../../../../../examples/docs/results/historyLoop.ts?raw';
+import usageExample from '../../../../../../examples/docs/results/usage.ts?raw';
+import visibleChat from '../../../../../../examples/docs/results/visibleChat.ts?raw';
+
+[エージェントを実行](/openai-agents-js/ja/guides/running-agents)すると、次のいずれかの実行結果が返ります。
+
+- `stream: true` を指定せずに `run` を呼び出した場合は、[`RunResult`](/openai-agents-js/openai/agents/classes/runresult)
+- `stream: true` を指定して `run` を呼び出した場合は、[`StreamedRunResult`](/openai-agents-js/openai/agents/classes/streamedrunresult)。ストリーミングの詳細は、[ストリーミング](/openai-agents-js/ja/guides/streaming)も参照してください。
+
+どちらの型でも、`finalOutput`、`newItems`、`interruptions`、`state` など、実行結果を参照するための主要なプロパティを利用できます。`StreamedRunResult` には、`completed`、`toStream()`、`toTextStream()`、`currentAgent` など、ストリーミング用の機能が追加されています。
+
+## 用途に応じた実行結果の参照先
+
+ほとんどのアプリケーションでは、いくつかのプロパティだけで十分です。
+
+| 必要なもの | 使用するプロパティ |
+| --- | --- |
+| 1 回の実行の最終出力 | `finalOutput` |
+| ローカルの会話記録全体を含み、そのまま次のターンに渡せる入力 | `history` |
+| 今回の実行で新たに生成された、モデルが扱う形式の項目のみ | `output` |
+| エージェント、ツール、ハンドオフのメタデータを含む詳細な実行項目 | `newItems` |
+| 通常、ユーザーの次のターンを担当するエージェント | `lastAgent` または `activeAgent` |
+| `previousResponseId` を使った OpenAI Responses API での応答の連鎖 | `lastResponseId` |
+| 承認待ちの項目と、再開可能なスナップショット | `interruptions` と `state` |
+| アプリのコンテキスト、承認、使用量、ネストされたエージェントツールへの入力 | `runContext` |
+| `customOutputExtractor` 内などで参照する、現在のネストされた `Agent.asTool()` 呼び出しのメタデータ | `agentToolInvocation` |
+| 元のモデル呼び出しやガードレールの診断情報 | `rawResponses` とガードレール結果の配列 |
+
+## 最終出力
+
+`finalOutput` プロパティには、最後に実行されたエージェントの最終出力が格納されます。結果は次のいずれかになります。
+
+- `string` — `outputType` が定義されていないエージェントのデフォルト
+- `unknown` — エージェントの出力型に JSON スキーマが定義されている場合。JSON はパース済みですが、型は手動で確認する必要があります。
+- `z.infer<outputType>` — エージェントの出力型に Zod スキーマが定義されている場合。出力はこのスキーマに従って自動的にパースされます。
+- 推論された検証後の出力型 — エージェントの出力型に、サポート対象の Standard Schema 値が定義されている場合。出力はこのスキーマに従って同期的にパース・検証されます。
+- `undefined` — エージェントが出力を生成しなかった場合（出力を生成する前に停止した場合など）
+
+デフォルトでは、SDK は関数ツールの結果をモデルに返し、次のターンを実行します。[`toolUseBehavior`](/openai-agents-js/ja/guides/agents#forcing-tool-use) の設定によって実行がその場で終了する場合、SDK はそのターンをスキップします。`'stop_on_first_tool'` では、最初のツール結果を文字列に変換します。`stopAtToolNames` では、指定したツール名に最初に一致した結果を文字列に変換します。たとえば、電卓ツールが `42` を返した場合、デフォルトのテキスト出力は `"42"` です。
+
+SDK は `finalOutput` を読み取るときにも `outputType` を適用します。構造化出力を使う場合は、ツール結果をスキーマに適合する JSON に変換できることを確認してください。ツールがプレーンテキストのエラーを返すと、実行が完了した後でも、`finalOutput` の読み取り時に例外が発生することがあります。
+
+[出力ガードレール](/openai-agents-js/ja/guides/guardrails#output-guardrails)を設定した場合も、SDK はガードレールを呼び出す前に `outputType` を適用します。パースや検証でエラーが発生すると、ガードレールが実行される前に実行が失敗することがあります。
+
+[ストリーミング実行](#streamed-results)では、`stream.completed` を `await` し、キャンセルや承認待ちがないか確認してから、`finalOutput` を読み取ってください。承認のために一時停止した実行は、最終出力がないまま終了することがあります。
+
+出力型が異なるエージェント間でハンドオフを行う場合は、`new Agent()` コンストラクターではなく、`Agent.create()` メソッドでエージェントを作成してください。
+
+これにより、SDK はすべてのハンドオフ先の出力型を推論し、`finalOutput` プロパティにユニオン型を提供できます。
+
+例:
+
+<Code
+  lang="typescript"
+  code={handoffFinalOutputTypes}
+  title="ハンドオフ時の最終出力の型"
+/>
+
+## チャットに表示するメッセージの選択
+
+ユーザーからの 1 つの質問をきっかけに、複数の実行が始まることがあります。たとえば、ルーターが `math` を返してチューターを選び、2 回目の実行でそのチューターが質問に回答します。各実行にはそれぞれの `finalOutput` があります。`assistant` ロールやメッセージの `phase` だけでは、どの出力をチャットに表示すべきか判断できません。
+
+ユーザーに表示するチャットは、アプリ側で管理してください。この例では、2 つの実行が[サーバー管理の会話](/openai-agents-js/ja/guides/running-agents#server-managed-conversations)を共有します。チューターの履歴には質問とルーティングの判断がすでに含まれているため、2 回目の実行では新しい指示だけを送信します。
+
+<Code lang="typescript" code={visibleChat} title="チューターの回答だけを表示" />
+
+`visibleChat` に含まれる質問とチューターの回答をアプリに保存します。ユーザーがチャットを開き直したときは、それらのメッセージを読み込みます。次のターンでは、同じ会話 ID を再利用し、新しい質問だけを送信してください。`history` を送信すると、サーバーがすでに保持している項目が重複します。
+
+## 入力と出力の参照先
+
+各プロパティで確認できる内容は異なります。
+
+| プロパティ | 含まれる内容 | 主な用途 |
+| --- | --- | --- |
+| `input` | 今回の実行の基礎となる入力。ハンドオフの入力フィルターが履歴を書き換えた場合は、その後の実行に使われたフィルター適用後の入力を反映します。 | 今回の実行で実際に使用された入力の監査 |
+| `output` | 今回の実行で生成された、モデルが扱う形式の項目のみ。エージェントのメタデータは含みません。 | モデルが新たに生成した差分だけの保存や再利用 |
+| `newItems` | エージェント、ツール、ハンドオフのメタデータを含む詳細な [`RunItem`](/openai-agents-js/openai/agents/type-aliases/runitem) ラッパー | ログ、UI、監査、デバッグ |
+| `history` | `input + newItems` をもとに構成され、そのまま次のターンに渡せる入力 | 手動のチャットループとクライアント管理の会話状態 |
+
+使い分けは次のとおりです。
+
+- アプリケーションで会話全体を手動で引き継ぐ場合は、`history` を使用します。
+- 以前の履歴を別の場所に保存しており、今回の実行で新たに生成された項目だけが必要な場合は、`output` を使用します。
+- 各項目に関連付けられたエージェント、ツール出力、ハンドオフの境界、承認項目が必要な場合は、`newItems` を使用します。
+- `conversationId` や `previousResponseId` を使用している場合は、通常、`history` を `run()` に渡し直す必要はありません。代わりに、新しいユーザー入力だけを渡し、サーバー管理の ID を再利用します。各方式の詳しい比較は、[エージェントの実行](/openai-agents-js/ja/guides/running-agents#state-and-conversation-management)を参照してください。
+
+`history` を使うと、チャットのようなユースケースで会話履歴全体を簡単に維持できます。
+
+<Code lang="typescript" code={historyLoop} title="履歴を引き継ぐループ" />
+
+## 新規項目
+
+`newItems` を使うと、実行中に起きたことを最も詳しく確認できます。主な項目の型は次のとおりです。
+
+- アシスタントメッセージを表す [`RunMessageOutputItem`](/openai-agents-js/openai/agents/classes/runmessageoutputitem)
+- 実行の再開時に `RunState.pendingInput` から受け入れられた入力を表す [`RunInputItem`](/openai-agents-js/openai/agents/classes/runinputitem)
+- 推論項目を表す [`RunReasoningItem`](/openai-agents-js/openai/agents/classes/runreasoningitem)
+- Responses のツール検索リクエストと、それによって読み込まれたツール定義をそれぞれ表す [`RunToolSearchCallItem`](/openai-agents-js/openai/agents/classes/runtoolsearchcallitem) と [`RunToolSearchOutputItem`](/openai-agents-js/openai/agents/classes/runtoolsearchoutputitem)
+- ツール呼び出しとその結果をそれぞれ表す [`RunToolCallItem`](/openai-agents-js/openai/agents/classes/runtoolcallitem) と [`RunToolCallOutputItem`](/openai-agents-js/openai/agents/classes/runtoolcalloutputitem)
+- 承認のために一時停止したツール呼び出しを表す [`RunToolApprovalItem`](/openai-agents-js/openai/agents/classes/runtoolapprovalitem)
+- ハンドオフの要求と完了した引き継ぎをそれぞれ表す [`RunHandoffCallItem`](/openai-agents-js/openai/agents/classes/runhandoffcallitem) と [`RunHandoffOutputItem`](/openai-agents-js/openai/agents/classes/runhandoffoutputitem)
+
+項目を生成したエージェントや、その項目がツール、ツール検索、ハンドオフ、承認の区切りを示しているかを確認したい場合は、`output` ではなく `newItems` を使用します。`toolSearchTool()` を使う場合、通常のツール呼び出しの前に、読み込みが遅延されていたツールや名前空間のうちどれが読み込まれたかを確認するには、これらのツール検索項目を調べるのが最も簡単です。
+
+ローカルツールまたは MCP サーバーが `customDataExtractor` を定義している場合、対応する `RunToolCallOutputItem.customData` に、返された SDK 専用のメタデータが含まれます。このデータは、レンダラーへのヒントや内部 ID など、アプリケーションの UI 状態の管理に役立ちます。`RunState` をシリアライズしても保持されますが、`history` には含まれず、モデルにも送信されません。
+
+`RunToolCallOutputItem.output` は、SDK 側のツールの戻り値です。JSON 互換のプリミティブ値、配列、プレーンオブジェクトは、`RunState` をシリアライズしても構造が保持されます。それ以外の実行時の値には、引き続き文字列へのフォールバックが適用されます。ラッパー内のこの値は、モデルに提示され、`history` や再実行に使用されるツール出力 `rawItem.output` とは別に保持されます。
+
+## 会話の継続と再開
+
+### アクティブなエージェント
+
+`lastAgent` プロパティには、最後に実行されたエージェントが格納されます。ハンドオフ後は、多くの場合、このエージェントがユーザーの次のターンを担当するのに適しています。`activeAgent` は同じ値を参照するエイリアスです。
+
+ストリーミングモードでは、実行中にどのエージェントがアクティブかを `currentAgent` で確認できます。
+
+### 中断と再開可能な状態
+
+ツールに承認が必要な場合、実行が一時停止し、`interruptions` に承認待ちの [`RunToolApprovalItem`](/openai-agents-js/openai/agents/classes/runtoolapprovalitem) が格納されます。これには、直接呼び出されたツール、ハンドオフ後に呼び出されたツール、ネストされた `agent.asTool()` の実行で要求された承認が含まれる場合があります。
+
+`result.state.approve(...)` / `result.state.reject(...)` で承認または拒否し、同じ `state` を `run()` に再度渡して実行を再開します。すべての中断項目に一度に対応する必要はありません。一部の項目だけに対応して再実行すると、対応済みの呼び出しは続行でき、未対応の呼び出しは保留されたまま、実行が再び一時停止します。
+
+`state` プロパティは、実行結果の基になるシリアライズ可能なスナップショットです。[人間の介入（HITL）](/openai-agents-js/ja/guides/human-in-the-loop)、再試行フロー、一時停止した実行を後で再開する必要がある場合などに使用します。
+
+### サーバー管理による会話の継続
+
+OpenAI Responses API で応答を連鎖させる場合は、次のターンで `lastResponseId` の値を `previousResponseId` として渡します。
+
+すでに `history`、`session`、`conversationId` のいずれかを使用して会話を継続している場合は、通常、`lastResponseId` は不要です。複数ステップの実行でモデルから返された元の応答をすべて確認するには、代わりに `rawResponses` を参照してください。
+
+## ネストされたエージェントツールのメタデータ
+
+`agentToolInvocation` は、ネストされた `Agent.asTool()` の実行結果に使用します。特に `customOutputExtractor` 内で、現在のツール呼び出しのメタデータが必要な場合に役立ちます。「実行全体が完了した」ことを示す汎用の集約フィールドではありません。
+
+このネストされたコンテキストでは、`agentToolInvocation` から次の情報を参照できます。
+
+- `toolName`
+- `toolCallId`
+- `toolArguments`
+
+ネストされたエージェントツールの実行に渡された構造化入力も必要な場合は、`result.runContext.toolInput` と併用してください。
+
+通常、トップレベルの `run()` の実行結果では、この値は `undefined` です。このメタデータは実行時のみ利用でき、`RunState` にはシリアライズされません。この使い方の全体像については、[Agents as tools](/openai-agents-js/ja/guides/tools#4-agents-as-tools)を参照してください。
+
+## ストリーミングの実行結果
+
+`StreamedRunResult` は上記と同じ実行結果のプロパティを継承し、さらにストリーミング専用の機能を提供します。
+
+- [`toTextStream()`](/openai-agents-js/ja/guides/streaming#get-the-text-output): 途中のメッセージを含め、実行全体のアシスタントのテキストを取得
+- `toStream()` または `for await ... of stream`: イベントストリーム全体を取得
+- `completed`: 実行とすべての後処理コールバックの完了を待機
+- `error` と `cancelled`: ストリーミング終了時の状態を確認
+- `currentAgent`: 実行中にアクティブなエージェントを追跡
+- `currentTurn`: 実際にモデルへのリクエストが許可されたターン数を確認
+- `maxTurns`: このストリーミング実行に適用されたターン数の上限を確認（`null` は上限なし）
+
+`currentTurn` は、モデルへのリクエストが許可されたときにのみ増加します。ターン数の上限チェックや、リクエストをブロックする入力ガードレールによってリクエストが阻止された場合は増加しません。実行を再開した場合は、`RunState` に保持されたカウントから始まります。
+
+ストリーミング実行の確定した最終状態が必要な場合は、`completed` の完了を待ってから、`finalOutput`、`history`、`interruptions` などの要約プロパティを読み取ってください。イベントごとの処理については、[ストリーミング](/openai-agents-js/ja/guides/streaming)を参照してください。
+
+`cancelled` が `true` の場合、`finalOutput` は `undefined` になることがあります。最初のモデルイベントが発生する前に OpenAI へのリクエストを中断すると、`completed` が `APIUserAbortError` で拒否されることがあります。[キャンセルの処理と同じターンからの実行再開](/openai-agents-js/ja/guides/streaming#stop-a-stream-and-continue-the-same-turn)を参照してください。
+
+## 診断情報と高度なフィールド
+
+### 実行コンテキスト
+
+`runContext` プロパティは、実行結果から実行コンテキストを参照するための正式な公開インターフェースです。`result.runContext.context` はアプリのコンテキストです。同じ `runContext` オブジェクトには、承認、使用量、ネストされた `toolInput` など、SDK が管理する実行時メタデータも含まれます。オブジェクトの構造全体については、[コンテキスト管理](/openai-agents-js/ja/guides/context)を参照してください。
+
+### 元の応答
+
+`rawResponses` には、実行中に収集された元のモデル応答が格納されます。複数ステップの実行では、ハンドオフやツールとモデルのやり取りの繰り返しなどにより、複数の応答が生成されることがあります。
+
+実行を終了させる関数ツールの結果を出力ガードレールが拒否した場合、SDK は、`rawResponses` 内の現在の応答を、SDK が管理する他の再実行用データとともにサニタイズします。拒否された終了時のツール出力を、このプロパティから引き続き確認できることを前提にしないでください。情報が伏せられる範囲と制約については、[拒否された終了時のツール出力](/openai-agents-js/ja/guides/guardrails#rejected-terminal-tool-outputs)を参照してください。
+
+プロバイダーのリクエスト識別子を取得できる場合は、各応答に `requestId` が含まれることもあります。OpenAI Responses と Chat Completions のモデルでは、ストリーミングと非ストリーミングの両方の HTTP リクエストでこの値が設定されます。ただし、この識別子を提供しないプロバイダーやトランスポートもあるため、オプションとして扱ってください。
+
+Chat Completions のテキスト出力で URL の引用情報を読み取るには、正規化された `output_text` パートの `providerData.annotations` を参照します。非ストリーミングの応答では、プロバイダーのメッセージに付与されたアノテーションが保持されます。ストリーミングの応答では、テキストとともに受信した有効な `url_citation` アノテーションを保持し、重複する引用を除外し、形式が不正なアノテーションやサポートされていない形式のアノテーションを無視します。
+
+Chat Completions の音声出力では、正規化されたモデル応答は、`audio` コンテンツパートを持つ音声のみのアシスタントメッセージとして表されます。そのメッセージが実行項目になったら、同じパートを `RunMessageOutputItem.rawItem` で確認できます。非ストリーミングの応答に音声とテキスト、または音声と拒否応答が含まれる場合、正規化されたアシスタントメッセージにはテキストまたは拒否応答が保持され、プロバイダーの完全な応答は引き続き `rawResponses[].providerData` で参照できます。ストリーミングで出力が混在する場合、プロバイダーから届く音声チャンクを受信と同時に利用するには、元のモデルストリームイベントを確認してください。完了後の `rawResponses` の項目には、正規化されたテキストまたは拒否応答は含まれますが、再構成された音声は含まれません。ストリーミング用の `toTextStream()` ヘルパーが出力するのはテキストのみです。
+
+`modelSettings.preserveRawUsage` が `true` の場合、完了した各応答では `rawUsage` も参照できることがあります。これは、SDK が正規化する前に取得した、元のデータから切り離された JSON 互換のスナップショットです。正規化された `Usage` は引き続き `response.usage` で参照できます。`rawUsage` では、プロバイダーから提供されたデータについて、プロバイダー固有のフィールド名と、値が省略された場合と明示された場合の違いが保持されます。プロバイダーが使用量を省略した場合や、ペイロードを安全にコピーできない場合は、`undefined` になることがあります。`rawUsage` は実行時のみ利用でき、シリアライズされた `RunState` には意図的に含めていません。そのため、実行を保存して後で再開する場合は、必要なフィールドをあらかじめコピーしてください。
+
+### ガードレールの結果
+
+`inputGuardrailResults` と `outputGuardrailResults` プロパティには、エージェントレベルのガードレールの結果が格納されます。ツールのガードレールの結果は、`toolInputGuardrailResults` と `toolOutputGuardrailResults` から個別に参照できます。
+
+ガードレールの判定をログに記録したり、ガードレール関数が返した追加のメタデータを調べたり、実行がブロックされた理由をデバッグしたりする場合は、これらの配列を使用します。
+
+実行を終了させる関数ツールの結果が拒否された場合、SDK は現在の応答に関するガードレールのメタデータを意図的にサニタイズします。`outputGuardrailResults` では、`agentOutput` が `Output withheld by an output guardrail.` に置き換わり、`outputInfo` が削除されます。現在の `toolOutputGuardrailResults` では、判定は保持されますが、`outputInfo` は省略され、`rejectContent` の結果のメッセージには同じプレースホルダーが使われます。それ以前に受理された結果は変更されません。
+
+いずれかのガードレールの実行に失敗しても、正常に完了した他のガードレールの結果は実行状態に残ります。ストリーミング実行では、`completed` が拒否された後に結果の配列を確認してください。非ストリーミング実行では、`GuardrailExecutionError` に同じ確定済みの `state` が含まれます。
+
+### 使用量
+
+`result.state.usage` は、実行中のリクエスト数とトークン総数を追跡します。`result.runContext.usage` からも同じオブジェクトを参照できます。リクエストごとの内訳が利用可能な場合は、`usage.requestUsageEntries` を使用してください。
+
+ストリーミング中、SDK は各 `response_done` イベントを処理するたびに使用量を更新します。そのイベントより前にストリームが切断され、失敗したリクエストの使用量がモデルから報告されなかった場合、そのリクエストが合計値にも `requestUsageEntries` にも反映されないことがあります。SDK がイベントを処理した後に読み取りが失敗した場合は、`result.completed` が拒否されても、記録済みの使用量は引き続き参照できます。
+
+再試行が成功し、ランナーが使用量を記録すると、`usage.requests` にはそれ以前に失敗した試行も含まれます。使用量が報告されなかった過去の試行については、`requestUsageEntries` のトークン数が 0 と表示されます。この場合、実際のトークン数は不明です。
+
+Chat Completions の呼び出しが完了した場合は、ストリーミングかどうかにかかわらず、プロバイダーが使用量オブジェクトを省略しても 1 リクエストとしてカウントされます。この場合、プロバイダーから報告されないため、トークン総数は 0 のままです。
+
+<Code lang="typescript" code={usageExample} title="RunState から使用量を取得" />

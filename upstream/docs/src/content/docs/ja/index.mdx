@@ -1,0 +1,169 @@
+---
+title: OpenAI Agents SDK TypeScript
+description: The OpenAI Agents SDK for TypeScript enables you to build agentic AI apps in a lightweight, easy-to-use package with very few abstractions.
+canonicalHeadingIds:
+  - depth: 2
+    id: 'overview'
+    aliases:
+      - '概要'
+  - depth: 2
+    id: 'why-use-the-agents-sdk'
+    aliases:
+      - 'agents-sdk-の利用理由'
+      - 'agents-sdk-を使う理由'
+      - 'agents-sdk-を選ぶ理由'
+  - depth: 2
+    id: 'installation'
+    aliases:
+      - 'インストール'
+  - depth: 2
+    id: 'choose-your-starting-point'
+    aliases:
+      - '開始地点の選択'
+      - '最初に使うパッケージの選択'
+      - '開始方法の選択'
+  - depth: 2
+    id: 'hello-world-examples'
+    aliases:
+      - 'hello-world-のコード例'
+  - depth: 2
+    id: 'start-here'
+    aliases:
+      - '開始地点'
+      - 'はじめの一歩'
+  - depth: 2
+    id: 'choose-your-path'
+    aliases:
+      - 'パスの選択'
+      - '目的に応じたガイドの選択'
+---
+
+import { LinkCard } from '@astrojs/starlight/components';
+import { Code, TabItem, Tabs } from '@astrojs/starlight/components';
+import Hero from '../../../components/Hero.astro';
+
+import helloWorldExample from '../../../../../examples/docs/hello-world.ts?raw';
+import helloWorldSandboxExample from '../../../../../examples/docs/toppage/sandboxAgent.ts?raw';
+
+<Hero>
+  <Fragment slot="title">OpenAI Agents SDK</Fragment>
+  <Fragment slot="description">
+    少数の基本コンポーネントを使って、テキスト、サンドボックス、音声のエージェントを構築できます。
+  </Fragment>
+  <Fragment slot="cta">はじめる</Fragment>
+</Hero>
+
+## 概要
+
+[TypeScript 向け OpenAI Agents SDK](https://github.com/openai/openai-agents-js) は、抽象化を少数に抑えた軽量で使いやすいパッケージで、エージェント型 AI アプリを構築できます。以前のエージェント実験用フレームワークである [Swarm](https://github.com/openai/swarm/tree/main) を本番環境向けに発展させたもので、[Python 版も利用できます](https://github.com/openai/openai-agents-python)。Agents SDK の基本コンポーネントは、ごく少数です。
+
+- **エージェント** : 指示とツールを備えた LLM
+- **サンドボックスエージェント** : エージェントに、隔離されたファイルシステムのワークスペース、シェルコマンド、ファイル編集、スナップショット、サンドボックスのセッション状態を組み合わせたもの
+- **音声エージェント** : ツール、ガードレール、ハンドオフ、会話履歴を活用した低レイテンシーの音声対話をサポートするエージェント
+- **Agents as tools とハンドオフ** : 特定のタスクをほかのエージェントに委任するための仕組み
+- **ガードレール** : エージェントへの入力を検証するための仕組み
+
+これらの基本コンポーネントを TypeScript と組み合わせることで、ツールとエージェントの複雑な関係を表現し、必要に応じてエージェントに実際のワークスペースを提供し、大きな学習負担なく実用的なアプリケーションを構築できます。組み込みの [トレーシング](/openai-agents-js/ja/guides/tracing) を使って個々の実行での失敗を診断し、繰り返し実行できる [評価](https://developers.openai.com/api/docs/guides/agent-evals) に変換できます。
+
+## Agents SDK を選ぶ理由
+
+この SDK には、設計の指針となる 2 つの原則があります。
+
+1. 使う価値のある十分な機能を備えつつ、基本コンポーネントを少数に抑えて短時間で習得できること。
+2. そのままでも十分に機能し、動作を細かくカスタマイズできること。
+
+SDK の主な機能は次のとおりです。
+
+- **エージェントループ** : ツールの呼び出しを処理し、結果を LLM に返し、タスクが完了するまで続行する組み込みのエージェントループです。
+- **サンドボックス実行** : 作業にワークスペースが必要な場合、隔離されたファイルシステムのワークスペース、シェルコマンド、ファイル編集、スナップショット、サンドボックスのセッション状態を使ってエージェントを実行できます。
+- **音声エージェント** : 自動割り込み検出、コンテキスト管理、ガードレールなどの機能を使って、低レイテンシーの音声対話を構築できます。
+- **TypeScript ファースト** : 新しい抽象化を学ぶことなく、TypeScript 標準の言語機能を使ってエージェントをオーケストレーションし、連鎖させることができます。
+- **Agents as tools とハンドオフ** : 複数のエージェント間で作業を調整し、委任するための強力な仕組みです。
+- **ガードレール** : エージェントの実行と並行して入力検証と安全性チェックを実行し、チェックに合格しない場合はすぐに処理を停止します。
+- **関数ツール** : スキーマの自動生成とスキーマに基づく検証により、任意の TypeScript 関数をツールに変換できます。
+- **MCP サーバーのツール呼び出し** : 関数ツールとともに MCP サーバーのツールをエージェントに公開する、組み込みの連携機能です。
+- **セッション** : エージェントループ内で作業コンテキストを維持するための永続的なメモリ層です。
+- **Human in the loop (人間の介入)** : エージェントの実行全体を通じて人間が関与できる組み込みの仕組みです。
+- **トレーシング** は、モデル呼び出し、ツール呼び出し、ガードレール、ハンドオフを記録し、ワークフローの各ステップを確認できるようにします。
+
+## インストール
+
+```bash
+npm install @openai/agents zod
+```
+
+SDK には Zod v4 が必要です。npm で `zod` をインストールすると、最新の v4 リリースが取得されます。
+
+## 開始方法の選択
+
+初めて使う場合、ほとんどのユーザーは次のいずれか 1 つのエントリーポイントだけで十分です。
+
+| 使用するパッケージ | 適した用途 | 補足 |
+| --- | --- | --- |
+| `@openai/agents` | テキスト、サンドボックス、リアルタイムのアプリケーション全般を構築する場合。 | 標準として推奨される選択肢です。OpenAI プロバイダーの設定、`@openai/agents/sandbox` 配下のサンドボックスエージェント API、`@openai/agents/realtime` 配下のリアルタイム API が含まれます。 |
+| `@openai/agents-realtime` | スタンドアロンの Realtime パッケージだけが必要な場合。 | ブラウザーのみで動作するリアルタイムアプリや、パッケージの範囲を絞りたい場合に便利です。 |
+| 低レベルのパッケージ（`@openai/agents-core`、`@openai/agents-openai`、`@openai/agents-extensions`） | 低レベルの構成、カスタムのプロバイダー接続、特定の連携が必要な場合。 | ほとんどの新規ユーザーは、具体的な必要性が生じるまでこれらを考慮する必要はありません。 |
+
+## Hello world のコード例
+
+テキストのワークフローには、通常の `Agent` から始めてください。エージェントがファイルシステム内で作業する必要がある場合や、長時間のタスクにわたってワークスペースの状態を引き継ぐ必要がある場合は、サンドボックスエージェントを使用してください。
+
+<Tabs>
+  <TabItem label="テキストエージェント">
+    <Code
+      lang="typescript"
+      code={helloWorldExample}
+      title="テキストエージェントでの Hello World"
+    />
+  </TabItem>
+  <TabItem label="サンドボックスエージェント">
+    <Code
+      lang="typescript"
+      code={helloWorldSandboxExample}
+      title="サンドボックスでの Hello World"
+    />
+  </TabItem>
+</Tabs>
+
+( _実行する場合は、必ず `OPENAI_API_KEY` 環境変数を設定してください_ )
+
+```bash
+export OPENAI_API_KEY=sk-...
+```
+
+## はじめの一歩
+
+まずは 1 つを選び、一通り動作させてから、より詳しいガイドに進んでください。
+
+<LinkCard
+  title="クイックスタート"
+  href="/openai-agents-js/ja/guides/quickstart"
+  description="初めてのテキストベースのエージェントを構築し、SDK の基本的なワークフローを学びます。"
+/>
+
+<LinkCard
+  title="クイックスタート"
+  href="/openai-agents-js/ja/guides/sandbox-agents"
+  description="エージェントにファイル、シェルコマンド、パッチ、再開可能なサンドボックスの状態が必要な場合は、サンドボックスエージェントから始めてください。"
+/>
+
+<LinkCard
+  title="クイックスタート"
+  href="/openai-agents-js/ja/guides/voice-agents/quickstart"
+  description="音声対話を構築する場合は、音声エージェントから始めてください。"
+/>
+
+## 目的に応じたガイドの選択
+
+実現したいことは決まっていても、どのページに説明があるかわからない場合は、次の表を使ってください。
+
+| 目的 | 最初に読むページ |
+| --- | --- |
+| 初めてのテキストエージェントを構築し、1 回の実行を最後まで確認する | [クイックスタート](/openai-agents-js/ja/guides/quickstart) |
+| 関数ツール、組み込みツール（Hosted）、agents as tools を追加する | [ツール](/openai-agents-js/ja/guides/tools) |
+| エージェントに隔離されたファイルシステムとシェルのワークスペースを提供する | [クイックスタート](/openai-agents-js/ja/guides/sandbox-agents) |
+| ハンドオフとマネージャー型オーケストレーションのどちらを使うか決める | [エージェントオーケストレーション](/openai-agents-js/ja/guides/multi-agent) |
+| ターンをまたいでメモリを保持する | [エージェントの実行](/openai-agents-js/ja/guides/running-agents) と [セッション](/openai-agents-js/ja/guides/sessions) |
+| OpenAI のモデル、WebSocket トランスポート、OpenAI 以外のプロバイダーを使用する | [モデル](/openai-agents-js/ja/guides/models) |
+| 出力、実行アイテム、中断、再開状態を確認する | [エージェントの実行結果](/openai-agents-js/ja/guides/results) |
+| 低レイテンシーの音声エージェントを構築する | [クイックスタート](/openai-agents-js/ja/guides/voice-agents/quickstart) |

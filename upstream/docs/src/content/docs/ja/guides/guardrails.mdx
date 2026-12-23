@@ -1,0 +1,162 @@
+---
+title: ガードレール
+description: Validate or transform agent input and output
+canonicalHeadingIds:
+  - depth: 2
+    id: 'workflow-boundaries'
+    aliases:
+      - 'ワークフローの境界'
+      - 'ワークフロー内の適用範囲'
+      - 'ワークフローでの適用範囲'
+  - depth: 2
+    id: 'input-guardrails'
+    aliases:
+      - '入力ガードレール'
+  - depth: 3
+    id: 'execution-modes'
+    aliases:
+      - '実行モード'
+  - depth: 2
+    id: 'output-guardrails'
+    aliases:
+      - '出力ガードレール'
+  - depth: 3
+    id: 'rejected-terminal-tool-outputs'
+    aliases:
+      - '拒否された終端ツール出力'
+      - '最終出力として拒否されたツール出力'
+      - '拒否された最終ツール出力'
+      - '最終出力となるツール結果の拒否'
+  - depth: 2
+    id: 'tool-guardrails'
+    aliases:
+      - 'ツールガードレール'
+  - depth: 2
+    id: 'tripwires'
+    aliases:
+      - 'トリップワイヤー'
+  - depth: 2
+    id: 'implementing-a-guardrail'
+    aliases:
+      - 'ガードレールの実装'
+---
+
+import { Code } from '@astrojs/starlight/components';
+import inputGuardrailExample from '../../../../../../examples/docs/guardrails/guardrails-input.ts?raw';
+import outputGuardrailExample from '../../../../../../examples/docs/guardrails/guardrails-output.ts?raw';
+import toolGuardrailsExample from '../../../../../../examples/docs/guardrails/toolGuardrails.ts?raw';
+
+ガードレールをエージェントと並行して実行することも、ガードレールの処理が完了するまでエージェントの実行を待機させることもできます。これにより、ユーザー入力やエージェント出力をチェックし、検証できます。たとえば、高コストなモデルを呼び出す前に、軽量モデルをガードレールとして実行できます。ガードレールが悪意のある利用を検知した場合は、エラーを発生させ、高コストなモデルが実行されないようにできます。
+
+ガードレールには次の 3 種類があります。
+
+1. **入力ガードレール** は、最初のユーザー入力を対象に実行されます。
+2. **出力ガードレール** は、エージェントの最終出力を対象に実行されます。
+3. **ツールガードレール** は、カスタム関数ツールが呼び出されるたびに、その実行の前後に動作します。
+
+## ワークフローでの適用範囲
+
+ガードレールはエージェントに設定しますが、ワークフロー内のすべてのエージェントで実行されるとは限りません。
+
+- **入力ガードレール** は、チェーンの最初のエージェントでのみ実行されます。
+- **出力ガードレール** は、最終出力を生成するエージェントでのみ実行されます。
+- **ツールガードレール** は、関数ツールの呼び出しごとに実行されます。実行前には入力ガードレールが、実行後には出力ガードレールが動作します。
+
+マネージャーやハンドオフを含むワークフローで、カスタム関数ツールの呼び出しごとに実行の前後をチェックする必要がある場合は、エージェントレベルの入力ガードレールや出力ガードレールではなく、**ツールガードレール** を使用してください。
+
+## 入力ガードレール
+
+入力ガードレールは、次の 3 ステップで動作します。
+
+1. ガードレールは、エージェントに渡されたものと同じ入力を受け取ります。
+2. ガードレール関数が実行され、[`GuardrailFunctionOutput`](/openai-agents-js/openai/agents/interfaces/guardrailfunctionoutput) を [`InputGuardrailResult`](/openai-agents-js/openai/agents/interfaces/inputguardrailresult) でラップして返します。
+3. `tripwireTriggered` が `true` の場合、[`InputGuardrailTripwireTriggered`](/openai-agents-js/openai/agents/classes/inputguardrailtripwiretriggered) エラーがスローされます。
+
+> **注記** 入力ガードレールはユーザー入力を対象とするため、ワークフローの _最初_ のエージェントでのみ実行されます。エージェントごとに必要なガードレールが異なることが多いため、ガードレールはエージェント自体に設定します。
+
+### 実行モード
+
+- `runInParallel: true`（デフォルト）では、入力ガードレールの実行中にエージェントの実行を開始できます。これによりレイテンシーを短縮できますが、チェックが終わる時点では、モデルへのリクエストですでにコストが発生していたり、ツールが呼び出されていたりする可能性があります。ストリーミング実行では、ガードレールが入力を拒否したり、処理を完了できずに失敗したりする前に、アプリがテキストを受け取ることがあります。
+- 入力ガードレールのチェックに合格してからランナーがエージェントのモデルを呼び出す必要がある場合は、`runInParallel: false` を設定してください。この場合でも、ガードレール自体の実行が失敗することはあります。
+
+## 出力ガードレール
+
+出力ガードレールは、次の 3 ステップで動作します。
+
+1. ガードレールは、エージェントが生成した出力を受け取ります。
+2. ガードレール関数が実行され、[`GuardrailFunctionOutput`](/openai-agents-js/openai/agents/interfaces/guardrailfunctionoutput) を [`OutputGuardrailResult`](/openai-agents-js/openai/agents/interfaces/outputguardrailresult) でラップして返します。
+3. `tripwireTriggered` が `true` の場合、[`OutputGuardrailTripwireTriggered`](/openai-agents-js/openai/agents/classes/outputguardrailtripwiretriggered) エラーがスローされます。
+
+> **注記** 出力ガードレールは、ワークフローの _最後_ のエージェントでのみ実行されます。リアルタイムの音声対話については、[音声エージェントの構築](/openai-agents-js/ja/guides/voice-agents/build#guardrails) を参照してください。
+
+出力ガードレール関数は、元の `modelResponse` と、そのターンで生成された出力項目を含む、オプションの `details` オブジェクトも受け取ります。最終出力だけでは応答を通過させるか判断できない場合に使用します。たとえば、ガードレールのトリップワイヤーを作動させる前に、生成された項目の一覧全体や、プロバイダーの応答メタデータを確認できます。
+
+### 最終出力となるツール結果の拒否
+
+`toolUseBehavior` の設定により、実行済みの関数ツールの結果がその実行の最終出力になる場合、出力ガードレールは、SDK がその結果を再生可能な最終データとして扱う前に評価します。ガードレールは、置き換え前の出力候補を受け取ります。トリップワイヤーが作動すると、SDK は、SDK が管理する実行状態、再生用データ、セッション履歴、および公開されるトリップワイヤーエラー内の拒否された最終結果を `Output withheld by an output guardrail.` に置き換えます。
+
+SDK は、拒否された出力を別の形で保持している可能性があるメタデータもサニタイズします。現在の応答では、`OutputGuardrailResult.agentOutput` が同じプレースホルダーに置き換えられ、`OutputGuardrailResult.outputInfo` は削除されます。現在のツール出力ガードレールの結果には判定が残りますが、`outputInfo` は含まれません。`rejectContent` の結果では、メッセージにプレースホルダーが使われます。以前に受理されたターンの結果と履歴は変更されません。
+
+関数呼び出しとその結果の対応を識別できる場合、SDK は、再生時に安全な識別情報とステータスのフィールドを保持し、結果の内容を置き換えます。現在の応答のどの項目が拒否された最終出力に属するかを SDK が確実に特定できない場合は、曖昧な項目を含む現在の応答の末尾部分を破棄するか、再生せずにフェイルクローズします。
+
+この保護は、ツールが外部に及ぼした副作用を取り消したり、アプリケーションコードにすでに渡された出力を撤回したり、SDK の管理外にすでに保存されたデータを消去したり、プロバイダーの元データを指すアプリケーション側の参照を変更したりするものではありません。
+
+アプリケーションで拒否されたデータを含まない別のプレースホルダーが必要な場合は、`Runner` または個々の `run()` 呼び出しのオプションで `outputGuardrailBlockedMessage` を設定してください。実行ごとの値は `Runner` の値より優先されます。空でない文字列、または `defaultMessage`、`guardrailName`、`agent`、`runContext` を受け取るフォーマッターを指定できます。フォーマッターは非同期にできますが、拒否された出力は受け取りません。フォーマッターが例外をスローした場合、返した Promise が拒否された場合、または戻り値が空文字列もしくは文字列以外の場合、SDK はフォーマッターの失敗を外部に公開せず、デフォルトのプレースホルダーを使ってフェイルクローズします。
+
+## ツールガードレール
+
+ツールガードレールは **関数ツール** をラップし、実行の前後にツール呼び出しを検証またはブロックできるようにします。`tool()` のオプションで個々のツールに設定することも、ローカル MCP サーバーに設定して、SDK がそのサーバーから変換したすべてのツールで実行することもできます。
+
+カスタム関数ツールの場合は、`tool({...})` に `inputGuardrails`、`outputGuardrails`、またはその両方を設定します。`MCPServerStreamableHttp`、`MCPServerStdio`、`MCPServerSSE` の場合は、サーバーのコンストラクターオプションに `toolInputGuardrails`、`toolOutputGuardrails`、またはその両方を設定します。MCP サーバー全体に設定したガードレールは、同じローカル関数ツールの実行パイプラインを使用し、そのサーバーから変換されたすべてのツールに適用されます。
+
+- **ツール入力ガードレール** は、ツールの実行前に動作し、メッセージを返して呼び出しを拒否するか、トリップワイヤーエラーをスローできます。
+- **ツール出力ガードレール** は、ツールの実行後に動作し、出力を拒否メッセージに置き換えるか、トリップワイヤーエラーをスローできます。
+
+ローカル関数ツールに人間の承認も必要な場合、ツール入力ガードレールは通常、承認後、ツールの実行直前に動作します。承認リクエストを出す前にもツール入力ガードレールを実行するには、`run()` または `Runner` に `toolExecution: { preApprovalInputGuardrails: true }` を設定してください。ガードレールは、承認後にもツールの実行前に再度動作します。
+
+ツールガードレールは `behavior` を返します。
+
+- `allow` — 次のガードレールまたはツールの実行に進む
+- `rejectContent` — メッセージを返して処理を打ち切る（ツール呼び出しをスキップするか、出力を置き換える）
+- `throwException` — 直ちにトリップワイヤーエラーをスローする
+
+ツールガードレールは、`tool()` で定義した関数ツールと、ガードレールを設定したローカル MCP サーバーから変換されたツールに適用されます。ハンドオフは関数のようなツールとしてモデルに提示されますが、通常の関数ツールのパイプラインではなく、SDK のハンドオフ専用の経路で処理されるため、ハンドオフ呼び出し自体にツールガードレールは適用されません。リモート MCP ツール、その他の組み込みツール（Hosted）、および組み込みの実行ツール（`computerTool`、`shellTool`、`applyPatchTool`）も、このガードレールのパイプラインを使用しません。また、`agent.asTool()` では、現時点でツールガードレールのオプションを直接指定できません。
+
+## トリップワイヤー
+
+入力ガードレールまたは出力ガードレールが `tripwireTriggered: true` を返すと、トリップワイヤーが作動します。ガードレールは、判定を返す前に失敗することもあります。たとえば、入力ガードレールがサービスを呼び出した際に、タイムアウトエラーをスローする場合があります。ランナーは、タイムアウトエラーを [`GuardrailExecutionError`](/openai-agents-js/ja/guides/running-agents#exceptions) でラップします。`InputGuardrailTripwireTriggered` だけをキャッチしても、このエラーは捕捉できません。
+
+どちらの場合も、ランナーは同じバッチ内の他のガードレールの処理がすべて終了するまで待機し、[完了した処理の結果](/openai-agents-js/ja/guides/results#guardrail-results) を記録してからエラーをスローします。
+
+ストリーミング実行では、`run()` がストリームを返した後にガードレールが失敗することがあります。`for await` ループと `await stream.completed` の両方でエラーを処理してください。
+
+## ガードレールの実装
+
+ガードレールは、`GuardrailFunctionOutput` を返す関数です。以下は、内部で別のエージェントを実行し、ユーザーが数学の宿題について助けを求めているかどうかを確認する最小限の例です。
+
+<Code
+  lang="typescript"
+  code={inputGuardrailExample}
+  title="入力ガードレールの例"
+/>
+
+出力ガードレールも同じように動作します。
+
+<Code
+  lang="typescript"
+  code={outputGuardrailExample}
+  title="出力ガードレールの例"
+/>
+
+ツール入力ガードレールとツール出力ガードレールの例は次のとおりです。
+
+<Code
+  lang="typescript"
+  code={toolGuardrailsExample}
+  title="ツールガードレール"
+/>
+
+1. `guardrailAgent` は、ガードレール関数の内部で使用されます。
+2. ガードレール関数は、エージェントの入力または出力を受け取り、結果を返します。
+3. ガードレールの結果には、追加情報を含めることができます。
+4. `agent` は、ガードレールを適用する実際のワークフローを定義します。

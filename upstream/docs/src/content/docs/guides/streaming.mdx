@@ -1,0 +1,212 @@
+---
+title: Streaming
+description: Stream agent output in real time using the Runner
+---
+
+import { Code } from '@astrojs/starlight/components';
+import basicStreamingExample from '../../../../../examples/docs/streaming/basicStreaming.ts?raw';
+import nodeTextStreamExample from '../../../../../examples/docs/streaming/nodeTextStream.ts?raw';
+import handleAllEventsExample from '../../../../../examples/docs/streaming/handleAllEvents.ts?raw';
+import streamedHITLExample from '../../../../../examples/docs/streaming/streamedHITL.ts?raw';
+import runRawModelStreamEventExample from '../../../../../examples/docs/streaming/runRawModelStreamEvent.ts?raw';
+import openaiResponsesRawModelStreamEventExample from '../../../../../examples/docs/streaming/openaiResponsesRawModelStreamEvent.ts?raw';
+import runItemStreamEventExample from '../../../../../examples/docs/streaming/runItemStreamEvent.ts?raw';
+import runAgentUpdatedStreamEventExample from '../../../../../examples/docs/streaming/runAgentUpdatedStreamEvent.ts?raw';
+
+The Agents SDK can deliver output from the model and other execution steps incrementally. Streaming keeps your UI responsive and avoids waiting for the entire final result before updating the user.
+
+## Enabling streaming
+
+Pass `{ stream: true }` to `run()` or `Runner.run()`. The returned `stream` implements `AsyncIterable`. Each event describes a step in the run. You can read all events, stream just the text, or wait for the final answer.
+
+### Choose what to show users
+
+A single run can produce several assistant messages. For example, an agent might write a message before handing off to a specialist. The stream can include text from both agents. A `message_output_created` event marks one message, and the run can continue.
+
+If your chat needs only the final answer, await `stream.completed`. Check `stream.cancelled` and `stream.interruptions` before displaying `stream.finalOutput`.
+
+<Code
+  lang="typescript"
+  code={basicStreamingExample}
+  title="Print only the final answer"
+/>
+
+For structured output, choose the fields to show from the validated result. If your app starts separate runs for routing and answering, [save only the messages you choose for chat](/openai-agents-js/guides/results#choose-which-messages-to-show-in-chat).
+
+Keep raw events on the server. They can contain tool arguments and results, and even assistant text can repeat private data. For progress updates, send a status your app has approved for the current user, such as “Checking your order.”
+
+### Get the text output
+
+`stream.toTextStream()` emits assistant text as it arrives, including intermediate messages. It omits tool calls, handoff events and approvals. Set `compatibleWithNodeStreams` to `true` to get a Node.js `Readable`. This example prints every text fragment to a local terminal.
+
+<Code
+  lang="typescript"
+  code={nodeTextStreamExample}
+  title="Print text as it arrives"
+  meta={`{13-18}`}
+/>
+
+Always await `stream.completed`, even after the last token arrives. The SDK may still be saving the session or compacting its history. If either step fails, `stream.completed` can reject.
+
+### Listen to all events
+
+Use a `for await` loop to inspect model events, agent switches and run items locally.
+
+<Code
+  lang="typescript"
+  code={handleAllEventsExample}
+  title="Listening to all events"
+/>
+
+See [the streamed example](https://github.com/openai/openai-agents-js/tree/main/examples/agent-patterns/streamed.ts) for a fully worked script that prints both the plain text stream and the raw event stream.
+
+### Responses WebSocket transport (optional)
+
+The streaming APIs on this page also work with the OpenAI Responses WebSocket transport.
+
+Enable it globally with `setOpenAIResponsesTransport('websocket')`, or use your own `OpenAIProvider` with `useResponsesWebSocket: true`.
+
+You do not need `withResponsesWebSocketSession(...)` or a custom `OpenAIProvider` just to stream over WebSocket. If reconnecting between runs is acceptable, `run()` / `Runner.run(..., { stream: true })` still works after enabling the transport.
+
+Use `withResponsesWebSocketSession(...)` or a custom `OpenAIProvider` / `Runner` when you want connection reuse and more explicit provider lifecycle control.
+
+Continuation with `previousResponseId` uses the same semantics as the HTTP transport. The difference is just the transport and connection lifecycle.
+
+If you build the provider yourself, remember to call `await provider.close()` when shutting down. Websocket-backed model wrappers are cached for reuse by default, and closing the provider releases those connections. `withResponsesWebSocketSession(...)` gives you the same reuse but scopes cleanup to a single callback automatically.
+
+See [`examples/basic/stream-ws.ts`](https://github.com/openai/openai-agents-js/tree/main/examples/basic/stream-ws.ts) for a complete example with streaming, tool calls, approvals, and `previousResponseId`.
+
+## Event types
+
+The stream yields three different event types:
+
+### raw_model_stream_event
+
+<Code
+  lang="typescript"
+  code={runRawModelStreamEventExample}
+  title="RunRawModelStreamEvent"
+/>
+
+Example:
+
+```json
+{
+  "type": "raw_model_stream_event",
+  "data": {
+    "type": "output_text_delta",
+    "delta": "Hello"
+  }
+}
+```
+
+If you are using the OpenAI provider, `@openai/agents-openai` and `@openai/agents` both export helpers that narrow raw OpenAI payloads without changing the generic `RunRawModelStreamEvent` contract in `agents-core`.
+
+<Code
+  lang="typescript"
+  code={openaiResponsesRawModelStreamEventExample}
+  title="Narrow OpenAI raw model events"
+/>
+
+When you only need transport-agnostic streaming code, checking `event.type === 'raw_model_stream_event'` is still enough.
+
+If you are using OpenAI models and want to inspect provider-specific payloads without manual casts, the SDK also exports narrowing helpers:
+
+- `isOpenAIResponsesRawModelStreamEvent(event)` for Responses raw events.
+- `isOpenAIChatCompletionsRawModelStreamEvent(event)` for Chat Completions chunks.
+
+For these OpenAI model events, `RunRawModelStreamEvent.source` is also populated with either `'openai-responses'` or `'openai-chat-completions'`.
+
+This is especially useful when you want to inspect Responses-only events such as `response.reasoning_summary_text.delta`, `response.output_item.done`, or MCP argument deltas while keeping TypeScript aware of the underlying event shape.
+
+See [`examples/basic/stream-ws.ts`](https://github.com/openai/openai-agents-js/tree/main/examples/basic/stream-ws.ts), [`examples/tools/code-interpreter.ts`](https://github.com/openai/openai-agents-js/tree/main/examples/tools/code-interpreter.ts), and [`examples/connectors/index.ts`](https://github.com/openai/openai-agents-js/tree/main/examples/connectors) for fuller OpenAI-specific streaming patterns.
+
+### run_item_stream_event
+
+<Code
+  lang="typescript"
+  code={runItemStreamEventExample}
+  title="RunItemStreamEvent"
+/>
+
+`name` identifies which kind of item was produced:
+
+| `name` | Meaning |
+| --- | --- |
+| `message_output_created` | A message output item was created. |
+| `handoff_requested` | The model requested a handoff. |
+| `handoff_occurred` | The runtime completed a handoff to another agent. |
+| `tool_search_called` | A `tool_search_call` item was emitted. |
+| `tool_search_output_created` | A `tool_search_output` item with loaded tool definitions was emitted. |
+| `tool_called` | A tool call item was emitted. |
+| `tool_output` | A tool result item was emitted. |
+| `reasoning_item_created` | A reasoning item was emitted. |
+| `tool_approval_requested` | A tool call paused for human approval. |
+
+The `tool_search_*` events only appear on Responses runs that use `toolSearchTool()` to load deferred tools during the run.
+
+Example handoff payload:
+
+```json
+{
+  "type": "run_item_stream_event",
+  "name": "handoff_occurred",
+  "item": {
+    "type": "handoff_call",
+    "id": "h1",
+    "status": "completed",
+    "name": "transfer_to_refund_agent"
+  }
+}
+```
+
+### agent_updated_stream_event
+
+<Code
+  lang="typescript"
+  code={runAgentUpdatedStreamEventExample}
+  title="RunAgentUpdatedStreamEvent"
+/>
+
+Example:
+
+```json
+{
+  "type": "agent_updated_stream_event",
+  "agent": {
+    "name": "Refund Agent"
+  }
+}
+```
+
+## Human in the loop while streaming
+
+Streaming is compatible with handoffs that pause execution (for example when a tool requires approval). The `interruptions` field on the stream object exposes the pending approvals, and you can continue execution by calling `state.approve()` or `state.reject()` for each of them. After the stream pauses, `stream.completed` resolves and `stream.interruptions` contains the approvals to handle. Executing again with `{ stream: true }` resumes streaming output.
+
+<Code
+  lang="typescript"
+  code={streamedHITLExample}
+  title="Handling human approval while streaming"
+/>
+
+A fuller example that interacts with the user is [`human-in-the-loop-stream.ts`](https://github.com/openai/openai-agents-js/tree/main/examples/agent-patterns/human-in-the-loop-stream.ts).
+
+## Stop a stream and continue the same turn
+
+To stop a run, abort the `signal` you passed to `run()` or cancel the reader you got from `stream.toStream()`. Await `stream.completed` so the SDK can finish cleanup. After cancellation, `stream.cancelled` is `true` and `stream.finalOutput` may be `undefined`.
+
+If you abort an OpenAI request before the first model event, `stream.completed` can reject with `APIUserAbortError` from the `openai` package. This can also happen if the signal was already aborted when you called `run()`. A timeout can trigger the same error. If your app has a Stop button, check that the button triggered the abort before you handle it as a user cancellation. Rethrow other errors.
+
+If `stream.completed` resolves after cancellation, you can continue the unfinished turn. After an early `APIUserAbortError`, resuming can count as another turn. With `maxTurns: 1`, the runner can throw `MaxTurnsExceededError` before sending another request.
+
+Before you resume, check for side effects. The server may have received the first request, and resuming can send another one.
+
+To resume, pass `stream.state` to `run()` with the same agent and, if you use one, the same `session`. Don't append the user message again. The state retains any `conversationId` or `previousResponseId`.
+
+## Tips
+
+- Await `stream.completed` before exiting so the SDK can finish processing the run.
+- The initial `{ stream: true }` option only applies to the call where it is provided. If you re-run with a `RunState` you must specify the option again.
+- Use `toTextStream()` when you want all assistant text as it arrives. Use `finalOutput` for the completed run's answer.
+
+With streaming and the event system you can integrate an agent into a chat interface, terminal application or any place where users benefit from incremental updates.

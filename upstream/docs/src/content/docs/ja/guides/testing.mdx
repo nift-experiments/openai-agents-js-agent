@@ -1,0 +1,604 @@
+---
+title: テスト
+description: Cookbook and API cheat sheet for deterministic Agent, sandbox, and Realtime tests
+canonicalHeadingIds:
+  - depth: 2
+    id: 'find-the-recipe-you-need'
+    aliases:
+      - '必要なレシピ'
+      - '必要なレシピの選択'
+      - '目的に合ったレシピの検索'
+      - '目的別のレシピ'
+      - '目的別レシピ'
+  - depth: 2
+    id: 'imports'
+    aliases:
+      - 'インポート'
+  - depth: 2
+    id: 'agent-workflow-recipes'
+    aliases:
+      - 'エージェントワークフローのレシピ'
+  - depth: 3
+    id: 'return-a-fixed-response'
+    aliases:
+      - '固定レスポンスの返却'
+  - depth: 3
+    id: 'test-a-tool-workflow'
+    aliases:
+      - 'ツールワークフローのテスト'
+  - depth: 3
+    id: 'derive-a-response-from-the-request'
+    aliases:
+      - 'リクエストからのレスポンス導出'
+      - 'リクエストに基づくレスポンスの生成'
+      - 'リクエストに応じたレスポンスの生成'
+  - depth: 3
+    id: 'inspect-model-calls'
+    aliases:
+      - 'モデル呼び出しの確認'
+  - depth: 3
+    id: 'test-streaming'
+    aliases:
+      - 'ストリーミングのテスト'
+  - depth: 3
+    id: 'inject-model-failures'
+    aliases:
+      - 'モデル失敗の注入'
+      - 'モデルの失敗の注入'
+      - 'モデル障害の注入'
+      - 'モデルエラーの注入'
+  - depth: 3
+    id: 'detect-workflow-drift'
+    aliases:
+      - 'ワークフロードリフトの検出'
+      - 'ワークフローの意図しない変化の検出'
+      - 'ワークフローのずれの検出'
+      - 'ワークフローの変化の検出'
+      - 'ワークフローの意図しない変更の検出'
+  - depth: 2
+    id: 'sandbox-agent-recipes'
+    aliases:
+      - 'サンドボックスエージェントのレシピ'
+  - depth: 3
+    id: 'test-a-sandbox-agent-workflow'
+    aliases:
+      - 'サンドボックスエージェントワークフローのテスト'
+      - 'サンドボックスエージェントのワークフローのテスト'
+  - depth: 3
+    id: 'configure-sandbox-steps'
+    aliases:
+      - 'サンドボックスステップの設定'
+  - depth: 2
+    id: 'voice-agent-and-session-recipes'
+    aliases:
+      - 'realtime-agent-and-session-recipes'
+      - 'realtime-エージェントとセッションのレシピ'
+      - '音声エージェントとセッションのレシピ'
+  - depth: 3
+    id: 'test-a-voice-agent-tool-workflow'
+    aliases:
+      - 'test-a-realtime-agent-tool-workflow'
+      - 'realtime-エージェントのツールワークフローのテスト'
+      - '音声エージェントのツールワークフローのテスト'
+  - depth: 3
+    id: 'test-a-realtime-session'
+    aliases:
+      - 'realtime-セッションのテスト'
+      - 'リアルタイムセッションのテスト'
+  - depth: 3
+    id: 'test-interruption'
+    aliases:
+      - '割り込みのテスト'
+      - '中断のテスト'
+  - depth: 3
+    id: 'inject-a-realtime-failure'
+    aliases:
+      - 'realtime-失敗の注入'
+      - 'realtime-の失敗の注入'
+      - 'realtime-障害の注入'
+      - 'realtime-エラーの注入'
+      - 'リアルタイム操作の障害の注入'
+  - depth: 3
+    id: 'test-a-remote-disconnect'
+    aliases:
+      - 'リモート切断のテスト'
+      - 'リモート側からの切断のテスト'
+  - depth: 3
+    id: 'inspect-realtime-calls'
+    aliases:
+      - 'realtime-呼び出しの確認'
+      - 'リアルタイム呼び出しの確認'
+  - depth: 3
+    id: 'verify-completion-and-cleanup'
+    aliases:
+      - '完了とクリーンアップの検証'
+      - '完了とクリーンアップの確認'
+      - '完了と後処理の確認'
+  - depth: 2
+    id: 'api-cheat-sheet'
+    aliases:
+      - 'api-早見表'
+  - depth: 3
+    id: 'model-step-factories'
+    aliases:
+      - 'モデルステップファクトリー'
+      - 'モデルステップのファクトリー'
+  - depth: 3
+    id: 'common-output-helpers'
+    aliases:
+      - '一般的な出力ヘルパー'
+      - '共通の出力ヘルパー'
+      - 'よく使う出力ヘルパー'
+      - '代表的な出力ヘルパー'
+  - depth: 3
+    id: 'sandbox-session-controls'
+    aliases:
+      - 'サンドボックスセッションの制御'
+      - 'サンドボックスセッションの操作'
+  - depth: 3
+    id: 'realtime-controls'
+    aliases:
+      - 'realtime-の制御'
+      - 'realtime-の操作'
+      - 'リアルタイム操作'
+  - depth: 2
+    id: 'choose-the-correct-boundary'
+    aliases:
+      - '正しい境界の選択'
+      - '適切な境界の選択'
+      - 'テスト境界の選択'
+      - '適切なテスト境界の選択'
+  - depth: 2
+    id: 'final-checklist'
+    aliases:
+      - '最終チェックリスト'
+  - depth: 2
+    id: 'related-guides'
+    aliases:
+      - '関連ガイド'
+  - depth: 2
+    id: 'scope-and-current-limitations'
+    aliases:
+      - '適用範囲と現在の制限事項'
+      - '対象範囲と現在の制限'
+      - '対象範囲と現在の制限事項'
+  - depth: 3
+    id: 'deliberately-outside-the-testing-module'
+    aliases:
+      - 'テストモジュールの意図的な対象外'
+      - '意図的にテストモジュールの対象外としているもの'
+      - 'テストモジュールが意図的に対象外としているもの'
+      - 'テストモジュールの対象外'
+  - depth: 3
+    id: 'not-currently-provided'
+    aliases:
+      - '現在提供されていない機能'
+      - '現在提供されていないもの'
+      - '現在提供していない機能'
+---
+
+import { Aside, Code } from '@astrojs/starlight/components';
+import fixedResponseExample from '../../../../../../examples/docs/testing/fixedResponse.ts?raw';
+import toolWorkflowExample from '../../../../../../examples/docs/testing/toolWorkflow.ts?raw';
+import requestAwareResponseExample from '../../../../../../examples/docs/testing/requestAwareResponse.ts?raw';
+import workflowDriftExample from '../../../../../../examples/docs/testing/workflowDrift.ts?raw';
+import sandboxWorkflowExample from '../../../../../../examples/docs/testing/sandboxWorkflow.ts?raw';
+import realtimeAgentToolExample from '../../../../../../examples/docs/testing/realtimeAgentTool.ts?raw';
+import realtimeScenarioExample from '../../../../../../examples/docs/testing/realtimeScenario.ts?raw';
+import realtimeInterruptExample from '../../../../../../examples/docs/testing/realtimeInterrupt.ts?raw';
+import realtimeFailureExample from '../../../../../../examples/docs/testing/realtimeFailure.ts?raw';
+
+SDK は、エージェントのワークフロー、サンドボックスセッション、リアルタイムセッション向けに、決定的に動作するプロバイダー非依存のテストダブルを提供します。これらはメモリ内で動作し、モデル、サンドボックスプロバイダー、Realtime API へのリクエストを行わず、SDK が担う正規化済みのやり取りを記録します。
+
+<Aside
+  type="note"
+  title="完全にオフラインでテストするためのトレーシングの無効化"
+>
+  スクリプト化されたユーティリティは、モデル、サンドボックスプロバイダー、Realtime
+  API との入出力を置き換えます。 トレーシングは別の SDK
+  境界であり、テスト環境で無効にしない限り、実行データがエクスポートされることがあります。
+  このページの例では、`new Runner(...)` に `tracingDisabled: true`
+  を渡します。代わりに `NODE_ENV=test` または `OPENAI_AGENTS_DISABLE_TRACING=1`
+  を設定するか、テストのセットアップで `setTracingDisabled(true)`
+  を一度呼び出すこともできます。
+</Aside>
+
+## 目的別レシピ
+
+| 目的 | 使用するもの | 参照先 |
+| --- | --- | --- |
+| 固定の最終回答を返す | `ScriptedModel` と `assistantMessage()` | [固定レスポンスの返却](#return-a-fixed-response) |
+| 複数ターンのツールループを実行する | `functionCall()` に続けてアシスタントのレスポンス | [ツールワークフローのテスト](#test-a-tool-workflow) |
+| リクエストに応じてレスポンスを選ぶ | `modelResponder()` | [リクエストに応じたレスポンスの生成](#derive-a-response-from-the-request) |
+| ランナーがモデルに送信した内容を検証する | `calls`、`firstCall`、または `lastCall` | [モデル呼び出しの確認](#inspect-model-calls) |
+| ストリーミング実行をテストする | 通常のレスポンスステップ。イベントを厳密に指定する場合は `modelStream()` | [ストリーミングのテスト](#test-streaming) |
+| エラーや再試行の判断をテストする | `modelError()` | [モデル障害の注入](#inject-model-failures) |
+| 意図しないワークフローの変更を検出する | 厳密に指定したステップと `assertComplete()` | [ワークフローの意図しない変更の検出](#detect-workflow-drift) |
+| サンドボックスを起動せずに `SandboxAgent` をテストする | `scriptedSandboxSession()` と `ScriptedModel` | [サンドボックスエージェントのワークフローのテスト](#test-a-sandbox-agent-workflow) |
+| サンドボックス呼び出しを照合する、または呼び出しに応じて結果を生成する | サンドボックスステップの `match` または `respond` | [サンドボックスステップの設定](#configure-sandbox-steps) |
+| サンドボックス操作の障害を注入する | サンドボックスステップの `error` | [サンドボックスステップの設定](#configure-sandbox-steps) |
+| `RealtimeAgent` の関数ツールをテストする | `function_call` を発行し、`sendFunctionCallOutput` を期待 | [音声エージェントのツールワークフローのテスト](#test-a-voice-agent-tool-workflow) |
+| リアルタイム操作を順番に照合する | `runScenario()` と `expectCall()` | [リアルタイムセッションのテスト](#test-a-realtime-session) |
+| 受信側のリアルタイムイベントを発行する | シナリオ内の `emit()` | [リアルタイムセッションのテスト](#test-a-realtime-session) |
+| 中断リクエストと中断通知をテストする | `expectCall('interrupt')` と `emit('audio_interrupted')` | [中断のテスト](#test-interruption) |
+| 次のリアルタイム操作を失敗させる | `failNextCall()` | [リアルタイム操作の障害の注入](#inject-a-realtime-failure) |
+| リモート切断をテストする | `disconnect(error?)` | [リモート切断のテスト](#test-a-remote-disconnect) |
+| プロバイダー向けのリクエストのシリアル化や通信ペイロードをテストする | 実際のプロバイダーアダプターとモック化したネットワークトランスポート | [適切なテスト境界の選択](#choose-the-correct-boundary) |
+| サンドボックスプロバイダーのライフサイクルや分離をテストする | 実際のサンドボックスプロバイダーを使った統合テスト | [適切なテスト境界の選択](#choose-the-correct-boundary) |
+
+## インポート
+
+ほとんどのアプリケーションでは、簡便なサブパスを使用できます。
+
+| 境界 | 推奨されるインポート | パッケージの正式なインポート |
+| --- | --- | --- |
+| エージェント、`Model`、サンドボックスのワークフロー | `@openai/agents/testing` | `@openai/agents-core/testing` |
+| リアルタイムトランスポート | `@openai/agents/realtime/testing` | `@openai/agents-realtime/testing` |
+
+簡便なサブパスでは、正式なパッケージと同じテスト API が公開されます。テスト用のシンボルは、メインのランタイムエントリーポイントには含まれません。
+
+## エージェントワークフローのレシピ
+
+### 固定レスポンスの返却
+
+想定するモデル呼び出しごとに、正規化済みの出力項目の配列を渡します。出力配列を直接渡す短縮形式では、決定的なレスポンス ID と、1 リクエスト分の使用量が付与されます。
+
+<Code
+  lang="typescript"
+  code={fixedResponseExample}
+  title="固定レスポンスの返却"
+/>
+
+テストの最後には必ず `model.assertComplete()` を呼び出してください。設定したすべてのステップを消費する前にワークフローが停止した場合に検出できます。
+
+### ツールワークフローのテスト
+
+ツールを呼び出すモデルレスポンスと、最終回答を生成するモデルレスポンスを順にスクリプト化します。これらのモデル呼び出しの間に、実際の SDK のツールパイプラインが動作します。
+
+<Code
+  lang="typescript"
+  code={toolWorkflowExample}
+  title="複数ターンのツールワークフローのテスト"
+/>
+
+このパターンでは、ツール入力の検証、実行、結果の変換、フック、ガードレール、次のモデルターンまでをテストできます。ツール関数を直接呼び出して、ツールのランタイムを迂回することはありません。
+
+### リクエストに応じたレスポンスの生成
+
+レスポンスが正規化済みのリクエストに依存する場合や、モデルとの境界でアサーションを行いたい場合は、`modelResponder()` を使用します。コールバックは同期でも非同期でも構いません。
+
+<Code
+  lang="typescript"
+  code={requestAwareResponseExample}
+  title="リクエストの確認とレスポンスの選択"
+/>
+
+リクエストの内容によって実際に動作が変わる場合にレスポンダーを使用してください。単純な順序で十分なら、固定ステップを優先してください。固定スクリプトの方が、想定外のターンの原因を特定しやすくなります。
+
+### モデル呼び出しの確認
+
+`ScriptedModel` は、選択したステップの結果を返したり、例外をスローしたりする前に、呼び出しを記録します。
+
+| メンバー         | 内容                                                   |
+| ---------------- | ------------------------------------------------------ |
+| `calls`          | すべての `RecordedModelCall` を呼び出し順に格納        |
+| `firstCall`      | 最初の呼び出し。なければ `undefined`                   |
+| `lastCall`       | 直近の呼び出し。なければ `undefined`                   |
+| `remainingSteps` | 設定済みのステップのうち、まだ消費されていないものの数 |
+
+各呼び出しには、`calls` 内の位置に対応する 0 始まりの `index`、`streamed` フラグ、正規化済みの `request` があります。記録されるリクエスト内の変更可能なデータコンテナーは、呼び出し時に独立したコピーとして保存されます。取得したスナップショットを読み取ったり変更したりしても、モデルが保持する履歴は書き換わりません。コールバック、クラスインスタンス、`AbortSignal` などのランタイムオブジェクトは、元のオブジェクトと同一のままです。
+
+よく使うアサーションの対象は次のとおりです。
+
+- `call.request.input`：ユーザー入力、ツール呼び出し、ツールの結果
+- `call.request.modelSettings`：モデルに実際に送信された設定
+- `call.request.tools` と `call.request.handoffs`：モデルに提供するために準備された機能
+- `call.streamed`：ストリーミング経路と非ストリーミング経路の区別
+
+### ストリーミングのテスト
+
+通常のレスポンスステップは、ストリーミング実行と非ストリーミング実行の両方で使用できます。`run(..., { stream: true })` がモデルを呼び出すと、`ScriptedModel` は正規化済みの開始イベント、アシスタントのテキストの差分、完全な出力と使用量を含む最終レスポンスイベントを発行します。
+
+自動生成されたストリームイベントは、互いに独立したスナップショットです。生成された差分を変更しても、その後の最終レスポンスイベントは変わりません。
+
+正規化済みの `StreamEvent` の厳密な順序がテスト対象に含まれる場合にのみ、`modelStream(events)` を使用します。その順序が記録された呼び出しに依存する場合は、`modelStreamResponder(callback)` を使用します。これらは SDK で正規化されたイベントであり、Responses や Chat Completions が通信で送るチャンクではありません。
+
+<Aside
+  type="tip"
+  title="ほとんどのワークフローテストでは自動ストリーミングを優先"
+>
+  通常の `assistantMessage()`
+  レスポンスを使うと、低レベルのイベントの組み立てに依存しないテストになります。
+  厳密に指定したストリームは、順序、部分出力、キャンセル、
+  または不正なストリームの処理そのものがテスト対象の場合にのみ使用してください。
+</Aside>
+
+非ストリーミングの呼び出しに元のストリームを指定するステップを使うと、`reason: 'incompatible_call'` の `InvalidScriptedModelStepError` がスローされます。
+
+### モデル障害の注入
+
+モデル呼び出しを 1 回失敗させるには、`modelError(error, retryAdvice?)` を使用します。再試行に関する助言には、固定の `ModelRetryAdvice` 値またはコールバックを指定できます。ランナーが再試行すると、別のモデル呼び出しとして次のスクリプト済みステップが消費されます。
+
+```text
+modelError(error)
+modelError(error, { suggested: true, replaySafety: 'safe' })
+modelError(error, ({ attempt }) => ({ suggested: attempt === 1 }))
+```
+
+上記では TypeScript のコード例ではなくシグネチャを示しています。助言を受けて再試行するかどうかは、ランナー側の再試行ポリシーによって決まるためです。
+
+すでに中止されたリクエストはステップを消費しません。記録された呼び出しが中止チェックポイントに達した時点でリクエストが中止されている場合は、`callIndex` を含む `AbortError` という名前のエラーがスローされます。
+
+カスタムコードの実行中は、コード側でキャンセルに協調する必要があります。`ScriptedModel` は、実行中の `modelResponder()` や `modelStreamResponder()` のコールバック、または非同期イテレーターの処理待ちの `next()` と、リクエストのシグナルを競合させて先に完了した方を採用することはありません。無期限に待機する可能性があるコードは、自身で `call.request.signal` を監視するか、イテレーター内で同じシグナルを監視し、キャンセル時に処理を終了させる必要があります。コールバックまたはイテレーターから制御が戻ると、`ScriptedModel` はレスポンスを受け入れたり次のイベントを発行したりする前に、シグナルを再確認します。
+
+### ワークフローの意図しない変更の検出
+
+スクリプトに定義したターンを、ワークフローの想定どおりの流れとして扱います。以下のテストは、2 ターンで注文を照会する場合に成功します。後処理で `assertComplete()` を実行するため、別のアサーションやワークフロー自体が失敗した場合でも、スクリプトを確認できます。
+
+たとえば、後からアプリケーションコードを変更し、`lookup_order` に承認が必要になると、実行は最初のスクリプト済みレスポンスの後で止まります。その後、後処理で未消費のステップが 1 つあることが報告されます。オーケストレーションの変更により、想定したステップの後で追加のモデルリクエストが行われると、モデルはそのリクエストでエラーを出します。このように、既存のリグレッションテストは、実際のモデルに新しい経路を推論させることなく、エージェントの制御フローの変更を検出できます。
+
+<Code
+  lang="typescript"
+  code={workflowDriftExample}
+  title="想定するワークフローの流れの固定"
+/>
+
+通常のリグレッションテストでは、こうした不一致エラーをキャッチしないでください。テストを失敗させ、エラーの型とフィールドを使って、想定したワークフローと実際の動作がどこで食い違ったかを調べてください。
+
+| エラー | 構造化フィールド | 意味 |
+| --- | --- | --- |
+| `UnexpectedModelCallError` | `callIndex`, `streamed` | スクリプトの終了後に、ワークフローがさらにモデルを呼び出した |
+| `UnconsumedModelStepsError` | `remainingSteps` | ワークフローがすべてのステップを使い切る前に終了した |
+| `InvalidScriptedModelStepError` | `reason`, `inputIndex?`, `callIndex?`, `stepType?` | ステップの形式が不正、または呼び出しモードと互換性がない |
+| `ScriptedModelRequestAbortedError` | `callIndex?` | スクリプトに沿った処理の開始前または実行中にリクエストが中止された |
+
+ステップの定義形式が不正な場合は、モデル呼び出しがそのステップを消費する前に、コンストラクターまたは `enqueue()` で拒否されます。そのため、設定エラーはワークフローの途中ではなく、テストの定義に近い箇所で検出できます。
+
+## サンドボックスエージェントのレシピ
+
+### サンドボックスエージェントのワークフローのテスト
+
+`ScriptedModel` と `scriptedSandboxSession()` を組み合わせると、Docker コンテナーやリモートサンドボックスを作成せずに、実際の `SandboxAgent` のランタイムをテストできます。モデルのスクリプトで使用する機能ツールを選び、サンドボックスのスクリプトで、対応する `SandboxSession` メソッドの戻り値を定義します。
+
+<Code
+  lang="typescript"
+  code={sandboxWorkflowExample}
+  title="SandboxAgent のシェルワークフローのテスト"
+/>
+
+このテストは、SDK が担う 2 つの正規化済みの境界をまたぎます。`ScriptedModel` がモデル側のターンを進め、スクリプト化されたサンドボックスが、実際のシェル機能で生成された `execCommand` の引数を受け取ります。そのため、ツール引数の検証、対応する機能への振り分け、サンドボックスセッションの呼び出し、次のモデルターンへのツール結果の受け渡し、最終出力の処理がテスト対象になります。
+
+実際のモデルがそのコマンドを選ぶか、サンドボックスプロバイダーが正常に起動するか、プロバイダーがコマンドをどのように実行するかはテストしません。モデルの判断の質には評価を使用し、プロバイダーのライフサイクル、ファイルシステム、プロセス、分離の動作には、実際のサンドボックスプロバイダーを使った統合テストを使用してください。
+
+### サンドボックスステップの設定
+
+各ステップは `SandboxSession` メソッドの呼び出しを 1 回消費します。結果を指定する項目は 1 つだけ選び、引数が重要な場合にのみマッチャーを追加してください。
+
+| ステップのメンバー | 使用する状況 |
+| --- | --- |
+| `result` | メソッドが固定値を返す場合 |
+| `respond(call)` | 結果が型付きの呼び出し引数や呼び出しインデックスに依存する場合 |
+| `error` | メソッドが特定のエラーをスローするか、Promise を拒否する場合 |
+| `match(...args)` | 結果を返す前に、想定外のメソッド引数をテストで拒否する場合 |
+
+サンドボックスのメソッドは、`supportsPty()` などの同期メソッドも、`execCommand()` などの非同期メソッドも含め、全体で 1 つの順序に従って照合されます。返されるセッションには、スクリプトで指定したメソッドだけが追加されます。これにより、利用可能な機能の検出が維持されます。たとえば、ワークフローで対話型シェルのサポートを公開する場合は、`supportsPty` と `writeStdin` の両方をスクリプトに含めてください。
+
+`sandbox.calls` には、呼び出し時点の引数が独立したスナップショットとして記録されます。各記録には、配列内の位置に対応する 0 始まりの `index`、`method`、位置引数 `args` が含まれます。失敗の原因調査には `sandbox.remainingSteps` を使用してください。また、ワークフローが早期に終了して想定された操作が使われずに残っても見逃さないよう、テストの最後に `sandbox.assertComplete()` を呼び出してください。
+
+| エラー | 構造化フィールド | 意味 |
+| --- | --- | --- |
+| `UnexpectedSandboxCallError` | `callIndex`, `actualMethod`, `expectedMethod`, `remainingSteps` | ワークフローが想定と異なるメソッドを呼び出したか、スクリプトの終了後も呼び出しを続けた |
+| `SandboxCallMatcherError` | `callIndex`, `method` | ステップのマッチャーが `false` を返した |
+| `UnconsumedSandboxStepsError` | `remainingSteps`, `pendingMethods` | ワークフローがすべてのステップを使い切る前に終了した |
+| `InvalidScriptedSandboxStepError` | `reason`, `inputIndex`, `method?` | ステップの形式が不正、またはサポートされていないメソッドを指定している |
+
+## 音声エージェントとセッションのレシピ
+
+### 音声エージェントのツールワークフローのテスト
+
+実際の関数ツールを `RealtimeAgent` に登録し、スクリプト化されたトランスポートから正規化済みの `function_call` を発行します。`RealtimeSession` は、そのエージェントから該当するツールを特定し、SDK のツールパイプラインを通じて検証と実行を行い、`sendFunctionCallOutput` で結果を返します。
+
+<Code
+  lang="typescript"
+  code={realtimeAgentToolExample}
+  title="音声エージェントの関数ツールのテスト"
+/>
+
+ツールとそのビジネスロジックは `RealtimeAgent` が担うため、これはエージェントのテストです。スクリプト化された `function_call` は、そのツールを使用するというモデルの判断を表します。実際のモデルがエージェントの指示に従うことや、そのツールを選択することを証明するものではありません。モデルの判断の質は、評価または統合テストで確認してください。
+
+テストの実行側は、非同期のツール出力を待ってからセッションを閉じます。そのため、この例では待機時間を制限するために `AbortSignal` を渡しています。呼び出し順序の不一致は引き続き即座に失敗します。このシグナルは、リグレッションによって想定されたツール出力がまったく送信されない場合に備えるものです。
+
+エージェントが担うハンドオフ、ツールの承認、ツールのガードレールも、同じパターンでテストできます。動作を開始する正規化済みの入力を発行し、実際の SDK パイプラインが生成するセッションイベントと、トランスポートへの送信呼び出しを検証します。
+
+### リアルタイムセッションのテスト
+
+実際の `RealtimeSession` に `ScriptedRealtimeTransport` を渡します。`runScenario()` を使用すると、テストランナーのタイムアウトに頼ることなく、想定するトランスポートとのやり取りとセッションの操作を並行して実行できます。以下の例では、ユーザーとの 2 ターンのやり取りをシミュレートし、トランスポートが発行した正規化済みの項目によって、実際のセッション履歴が更新されることを確認します。
+
+<Code
+  lang="typescript"
+  code={realtimeScenarioExample}
+  title="2 ターンのリアルタイム会話のテスト"
+/>
+
+`scenario` コールバックはトランスポート側の動作を定義します。送信側の呼び出しを照合し、正規化済みの受信イベントを発行します。`exercise` コールバックはアプリケーションコードとして動作し、セッションの公開 API を操作します。例のコメントでは、この境界を明示しています。このテストの対象は `RealtimeSession` の動作であり、プロバイダーのサーバーが送るフレームや、その変換ではありません。
+
+アプリケーションは各ターンが完了するまで次のメッセージを送信しないため、この例では待機時間を制限する `AbortSignal` を `runScenario()` に渡します。シグナルの期限に達すると、`runScenario()` は処理待ちの期待を拒否し、シナリオ側はその失敗を現在使用中のテスト専用の同期機構に伝えます。これにより、両方のコールバックが待機したままにならず、実行側でセッションの後処理が行われます。
+
+`expectCall(method, matcher?)` はメソッドごとに型付けされ、すべての呼び出しを 1 つの順序で照合します。マッチャーにはアサーションを記述でき、`false` を返して呼び出しを拒否することもできます。期待の登録直前に呼び出しが発生した場合、トランスポートは次に登録される期待との照合のために、その呼び出しを保持します。
+
+`runScenario()` は、どちらかの側が失敗したとき、`AbortSignal` がシナリオをキャンセルしたとき、または未完了の期待を残したまま `exercise` が終了したときに終了します。未完了の期待を残したまま `exercise` が終了すると、`IncompleteRealtimeScenarioError` が発生します。上の例のように、両方のコールバックが互いを待っている間に、シグナルに明示した期限に達すると、`runScenario()` は `ScriptedRealtimeScenarioCancelledError` を発生させ、処理待ちの期待を報告します。
+
+### 中断のテスト
+
+アプリケーションにとって重要な方向の中断をテストしてください。
+
+- 停止ボタンなどのアプリケーション側の操作をテストするには、アシスタントの音声レスポンスの開始を発行し、セッションがそれを検知するまで待ってから、`session.interrupt()` を呼び出して、送信側の `interrupt` 呼び出しを期待します。
+- アプリケーションでの中断通知の処理をテストするには、トランスポートから `audio_interrupted` を発行し、セッションのリスナーの動作を検証します。
+
+一方のイベントが他方を自動的に引き起こすという誤解を避けるため、この例ではこれらを別々のテストにしています。
+
+<Code
+  lang="typescript"
+  code={realtimeInterruptExample}
+  title="両方向の中断のテスト"
+/>
+
+<Aside type="note" title="この例で明示的なシグナルを使う理由">
+  `scenario` と `exercise` は並行して実行されます。`readyToInterrupt` の Promise
+  は、 テスト内の処理を同期するためのもので、SDK
+  のイベントではありません。`emit()` は同期的なので、 シナリオはまず実際の
+  `RealtimeSession` が `audio_start` を発行したことをアサートし、
+  その後、実行側が `session.interrupt()`
+  を呼び出せるように待機を解除します。これにより、
+  中断が早すぎることも、セッションが音声を検知しない場合にテストが停止したままになることも防げます。
+  `audio_interrupted`、`item_update`、`item_deleted`
+  などの受信通知がテスト対象に含まれる場合は、個別に発行してください。
+</Aside>
+
+### リアルタイム操作の障害の注入
+
+`failNextCall(method, error)` を使うと、次にそのメソッドが呼び出されたときに指定した値がスローされます。失敗する呼び出しも記録と照合の対象になるため、テストでは操作と失敗の両方を検証できます。
+
+<Code
+  lang="typescript"
+  code={realtimeFailureExample}
+  title="次のリアルタイム操作の失敗"
+/>
+
+同じメソッドに複数の障害を登録した場合は、登録順に消費されます。注入した障害が使用されずに残ると、`assertComplete()` が失敗します。
+
+### リモート切断のテスト
+
+`transport.disconnect(error?)` を呼び出すと、リモートエンドポイントが接続を閉じる動作をシミュレートできます。トランスポートの状態が `disconnected` に変わり、`connection_change` が発行されます。必要に応じて、トランスポートの `error` も発行されます。
+
+接続の喪失やリモート側のシャットダウンには、`disconnect()` を使用してください。アプリケーションが後処理を開始し、テストで送信側の `close` 呼び出しを想定する場合は、`session.close()` を使用してください。
+
+### リアルタイム呼び出しの確認
+
+`transport.calls` には、呼び出し順に独立したスナップショットが格納されます。変更可能な配列、プレーンオブジェクト、バッファーは呼び出し境界でコピーされますが、ランタイムのクラスインスタンスは元のインスタンスと同一のままです。`connect` 呼び出しの記録には `apiKeyProvided` が含まれますが、API キーそのものが保存されることはありません。
+
+代表的なメソッド名には、`connect`、`sendEvent`、`requestResponse`、`sendMessage`、`addImage`、`sendAudio`、`updateSessionConfig`、`close`、`mute`、`sendFunctionCallOutput`、`interrupt`、`resetHistory`、`sendMcpResponse` があります。エクスポートされるメソッドと呼び出しの型は `RealtimeTransportLayer` から導出されるため、新しいトランスポートメソッドが、型付けされたテスト API から気付かないうちに漏れることはありません。
+
+### 完了と後処理の確認
+
+リアルタイムテストの最後には、次の 2 つのアサーションを実行してください。
+
+| アサーション | 確認内容 |
+| --- | --- |
+| `transport.assertComplete()` | 未照合の呼び出し、処理待ちの期待、未使用の注入済み障害が残っていないこと |
+| `transport.assertClosed()` | ライフサイクルの状態が `disconnected` であること |
+
+リアルタイム関連のエラーにも、構造化された状態が含まれます。
+
+| エラー | 構造化フィールド |
+| --- | --- |
+| `UnexpectedRealtimeCallError` | `callIndex`, `expectedMethod`, `actualMethod` |
+| `RealtimeCallMatcherError` | `callIndex`, `actualMethod` |
+| `IncompleteRealtimeScenarioError` | `unconsumedCalls`, `pendingExpectations`, `pendingFailures` |
+| `ScriptedRealtimeScenarioCancelledError` | `pendingExpectations` |
+| `RealtimeTransportNotClosedError` | `status` |
+| `ScriptedRealtimeConnectionSupersededError` | `operation` |
+
+## API 早見表
+
+### モデルステップのファクトリー
+
+| ファクトリー | 使用する状況 |
+| --- | --- |
+| `modelResponse(response)` | 明示的なレスポンスステップが必要な場合。出力配列を直接渡すことも可能 |
+| `modelResponder(callback)` | レスポンスが記録された呼び出しに依存する場合 |
+| `modelError(error, retryAdvice?)` | モデル呼び出しを 1 回失敗させる場合 |
+| `modelStream(events)` | 正規化されたストリームを厳密に指定する場合 |
+| `modelStreamResponder(callback)` | 厳密に指定するストリームが記録された呼び出しに依存する場合 |
+
+### 代表的な出力ヘルパー
+
+| ヘルパー | 生成するもの |
+| --- | --- |
+| `assistantMessage(text, options?)` | 完了済みのアシスタントのテキストメッセージ |
+| `functionCall(name, arguments, options)` | 完了済みの関数呼び出し。`options.callId` は必須 |
+
+推論、組み込みツール（Hosted）、画像、音声、または意図的に不正なプロトコルのケースには、正規化済みの出力項目を直接渡してください。テストモジュールがもう 1 つのプロバイダー変換レイヤーにならないように、ヘルパーの種類は意図的に絞っています。
+
+### サンドボックスセッションの操作
+
+| メンバー | 用途 |
+| --- | --- |
+| `scriptedSandboxSession(steps)` | スクリプトに指定されたメソッドを含む、メモリ内の `SandboxSession` を作成 |
+| `match(...args)` | 想定するメソッド呼び出し 1 回分の型付き引数を検証 |
+| `result` | メソッドの固定結果を返却 |
+| `respond(call)` | 型付きの呼び出し記録から結果を算出 |
+| `error` | 注入したエラーをスローするか、そのエラーで Promise を拒否 |
+| `calls` | 独立した呼び出しのスナップショットを呼び出し順に確認 |
+| `assertComplete()` | ワークフローが消費しなかったサンドボックスステップを検出 |
+
+### リアルタイム操作
+
+| メソッド | 用途 |
+| --- | --- |
+| `runScenario({ scenario, exercise, signal? })` | 両側を並行して実行。テスト専用の同期処理で両側が待機したままになる可能性がある場合は `signal` を指定 |
+| `expectCall(method, matcher?)` | トランスポートの次の送信側呼び出しを照合 |
+| `emit(event, ...args)` | 型付きの受信イベントを同期的に発行 |
+| `failNextCall(method, error)` | 指定したメソッドの次の呼び出しを失敗させる |
+| `disconnect(error?)` | 接続を終了させるリモート切断をシミュレート |
+| `assertComplete()` | 未照合の呼び出し、処理待ちの期待、未使用の障害を検出 |
+| `assertClosed()` | ライフサイクルの後処理を確認 |
+
+## 適切なテスト境界の選択
+
+モデルプロバイダーに依存せずに、SDK の実行ループ、ツール、ハンドオフ、ガードレール、セッション、再試行、またはストリーミングをテストする場合は、`ScriptedModel` を使用してください。
+
+たとえば、返金ツールを、注文 ID を記録するだけで金銭の移動は行わないスタブに置き換えます。`ScriptedModel` で固定のツール呼び出しをスクリプトに定義し、スタブが想定した ID を受け取ることを確認します。呼び出し自体はテストで指定しているため、このテストではモデルがどのようなときに返金を実行するかはわかりません。
+
+その判断を評価するには、スタブをそのまま使い、架空の注文に関する 2 つのリクエストを実際のモデルで実行します。「注文 A123 は返金対象ですか？」では、エージェントが返金ツールを使わないことを確認します。「注文 A123 を返金してください」では、必要な確認と承認がすべて済んでから、エージェントが `A123` を指定してツールを呼び出すことを確認します。これらのケースは、[Promptfoo の OpenAI Agents プロバイダー](https://www.promptfoo.dev/docs/providers/openai-agents/)で実行できます。
+
+サンドボックスプロバイダーを起動せずに `SandboxAgent` の機能とオーケストレーションをテストする場合は、`scriptedSandboxSession()` と `ScriptedModel` を組み合わせて使用してください。プロバイダーの作成、プロセスの実行、ファイルシステムの再現性、永続化、分離は、実際のプロバイダーを使った統合テストで確認してください。
+
+WebRTC や WebSocket の接続を開かずに、`RealtimeSession` の動作や、`RealtimeAgent` のツールとハンドオフのオーケストレーションをテストする場合は、`ScriptedRealtimeTransport` を使用してください。エージェントのビジネスロジックは `RealtimeAgent` に登録したツール、ハンドオフ、ガードレールに置き、接続、履歴、音声、中断のアサーションはセッションとトランスポートの境界で行ってください。
+
+これらのテストダブルは、プロバイダー向けのリクエスト変換、HTTP や WebSocket のペイロード、認証ヘッダー、プロバイダー固有のストリーミングチャンク、サンドボックスプロバイダーのライフサイクルや分離のテストには使用しないでください。モデルとの通信仕様のテストには、実際のモデルアダプターとモック化したネットワークトランスポートを使用し、サンドボックスの統合テストには実際のサンドボックスプロバイダーを使用してください。
+
+## 最終チェックリスト
+
+- 正規化済みのモデル、サンドボックスセッション、リアルタイムトランスポートの境界が担うやり取りだけをスクリプト化してください。
+- ランナーの非公開状態ではなく、重要なリクエストフィールドを検証してください。
+- 固定のレスポンスステップを優先し、リクエストに応じて動作が変わる場合にのみレスポンダーを使用してください。
+- 自動ストリーミングを優先し、イベント単位の動作が重要な場合にのみ厳密なストリームを指定してください。
+- モデルテストの最後に `model.assertComplete()` を呼び出してください。
+- サンドボックステストの最後に `sandbox.assertComplete()` を呼び出してください。
+- リアルタイムテストの最後に `transport.assertComplete()` と `transport.assertClosed()` を呼び出してください。
+- エラーメッセージを解析するのではなく、エラーの構造化フィールドを検証してください。
+- プロバイダーとの通信仕様のテストには、実際のアダプターとモック化したネットワークトランスポートを使用してください。
+
+## 関連ガイド
+
+- [エージェントの実行](/openai-agents-js/ja/guides/running-agents)では、`ScriptedModel` がテストする実行ループについて説明します。
+- [モデル](/openai-agents-js/ja/guides/models)では、`Model` の境界とプロバイダーアダプターについて説明します。
+- [クイックスタート](/openai-agents-js/ja/guides/sandbox-agents)では、サンドボックスの機能、セッション、プロバイダーのライフサイクルについて説明します。
+- [音声エージェントの概要](/openai-agents-js/ja/guides/voice-agents)では、`RealtimeSession` を紹介します。
+- [リアルタイムトランスポート](/openai-agents-js/ja/guides/voice-agents/transport)では、本番用トランスポートとそのイベントについて説明します。
+
+## 対象範囲と現在の制限事項
+
+### テストモジュールの対象外
+
+これらのユーティリティは、SDK が担う正規化済みの境界を置き換えます。モデルや外部プロバイダーが担う動作を検証するものではありません。
+
+- モデルの品質、指示への追従、ツール選択の質は、評価または実際のモデルを使用したテストで確認します。
+- Responses と Chat Completions のリクエストのシリアル化、認証、プロバイダーのデフォルト設定、HTTP の動作、プロバイダーのストリームチャンクの確認には、モック化した、または制御可能なネットワークトランスポートと、実際のモデルアダプターが必要です。
+- サンドボックスの起動、プロセスの実行、ファイルシステムの再現性、永続化、リソース制限、セキュリティ上の分離、プロバイダーの後処理の確認には、実際のサンドボックスプロバイダーを使った統合テストが必要です。
+- リアルタイムサーバーの動作、元の WebSocket や WebRTC のフレーム、音声のエンコードと再生、認証、ネットワーク障害からの復旧を確認するには、実際のトランスポートまたは統合テスト環境が必要です。
+
+スクリプト化されたユーティリティは、これらのレイヤーをエミュレートしません。ここにプロバイダー固有の動作を追加すると、ワークフローのテストが、プロバイダーのプロトコルを不完全に再実装した別の実装に依存することになります。
+
+### 現在提供されていない機能
+
+現在のテストモジュールでは、次のものは提供されていません。
+
+- 正規化済みのすべてのモデル出力項目に対応する簡便なビルダー。一般的なアシスタントメッセージと関数呼び出しには専用のヘルパーを使い、その他の正規化済みの項目は直接渡してください。
+- リアルタイムモデルの高レベルなシミュレーター。リアルタイムテストでは、送信側の呼び出しを明示的に照合し、シナリオに必要な正規化済みの受信イベントを発行します。
+- 順序を問わないサンドボックスの期待。`scriptedSandboxSession()` は、すべてのメソッドのステップを 1 つの順序で消費します。
+- テストランナー固有のマッチャー、フィクスチャ、自動後処理。Node.js、Vitest、Jest などのテストランナーが提供するアサーションと後処理の API を使用し、用意されている完了確認用と後処理確認用のアサーションを明示的に呼び出してください。
+- プロバイダーとの通信仕様のテスト用のモックトランスポート。このようなテストでは実際のプロバイダーアダプターを使い、そのネットワーク境界をモック化してください。
+
+以上は現在の API が提供する範囲の説明であり、記載のない機能や未提供の機能を将来のリリースで追加することを約束するものではありません。

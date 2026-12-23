@@ -1,0 +1,258 @@
+---
+title: 流式传输
+description: Stream agent output in real time using the Runner
+canonicalHeadingIds:
+  - depth: 2
+    id: 'enabling-streaming'
+    aliases:
+      - '流式传输的启用'
+  - depth: 3
+    id: 'choose-what-to-show-users'
+    aliases:
+      - '用户可见内容的选择'
+      - '向用户展示的内容'
+  - depth: 3
+    id: 'get-the-text-output'
+    aliases:
+      - '文本输出获取'
+      - '获取文本输出'
+      - '文本输出的获取'
+  - depth: 3
+    id: 'listen-to-all-events'
+    aliases:
+      - '所有事件的监听'
+      - '监听所有事件'
+  - depth: 3
+    id: 'responses-websocket-transport-optional'
+    aliases:
+      - 'responses-websocket-传输可选'
+      - 'responses-websocket-传输机制可选'
+  - depth: 2
+    id: 'event-types'
+    aliases:
+      - '事件类型'
+  - depth: 3
+    id: 'raw_model_stream_event'
+    aliases: []
+  - depth: 3
+    id: 'run_item_stream_event'
+    aliases: []
+  - depth: 3
+    id: 'agent_updated_stream_event'
+    aliases: []
+  - depth: 2
+    id: 'human-in-the-loop-while-streaming'
+    aliases:
+      - '流式传输期间的人工干预'
+      - '流式传输中的人工干预'
+  - depth: 2
+    id: 'stop-a-stream-and-continue-the-same-turn'
+    aliases:
+      - '流的停止与同一轮次的继续'
+      - '流式传输的停止与同一轮次的继续'
+      - '流的停止与同一轮次的恢复'
+  - depth: 2
+    id: 'tips'
+    aliases:
+      - '提示'
+---
+
+import { Code } from '@astrojs/starlight/components';
+import basicStreamingExample from '../../../../../../examples/docs/streaming/basicStreaming.ts?raw';
+import nodeTextStreamExample from '../../../../../../examples/docs/streaming/nodeTextStream.ts?raw';
+import handleAllEventsExample from '../../../../../../examples/docs/streaming/handleAllEvents.ts?raw';
+import streamedHITLExample from '../../../../../../examples/docs/streaming/streamedHITL.ts?raw';
+import runRawModelStreamEventExample from '../../../../../../examples/docs/streaming/runRawModelStreamEvent.ts?raw';
+import openaiResponsesRawModelStreamEventExample from '../../../../../../examples/docs/streaming/openaiResponsesRawModelStreamEvent.ts?raw';
+import runItemStreamEventExample from '../../../../../../examples/docs/streaming/runItemStreamEvent.ts?raw';
+import runAgentUpdatedStreamEventExample from '../../../../../../examples/docs/streaming/runAgentUpdatedStreamEvent.ts?raw';
+
+Agents SDK 可以逐步交付模型和其他执行步骤的输出。流式传输能让界面保持响应，无需等到最终结果全部生成后才向用户提供更新。
+
+## 流式传输的启用
+
+向 `run()` 或 `Runner.run()` 传入 `{ stream: true }`。返回的 `stream` 实现了 `AsyncIterable` 接口。每个事件都描述运行中的一个步骤。你可以读取所有事件、仅流式读取文本，也可以等待最终答案。
+
+### 向用户展示的内容
+
+一次运行可以生成多条助手消息。例如，智能体可能先发出一条消息，再将任务交接给专门处理该任务的智能体。流中可以包含这两个智能体的文本。`message_output_created` 事件标记一条消息的创建，运行此后仍可继续。
+
+如果聊天界面只需要最终答案，请等待 `stream.completed`。在展示 `stream.finalOutput` 前，请检查 `stream.cancelled` 和 `stream.interruptions`。
+
+<Code lang="typescript" code={basicStreamingExample} title="仅打印最终答案" />
+
+对于结构化输出，请从通过验证的结果中选择要展示的字段。如果应用分别启动运行来完成路由和回答，请[只保存你选定的聊天消息](/openai-agents-js/zh/guides/results#choose-which-messages-to-show-in-chat)。
+
+请将原始事件保留在服务器上。它们可能包含工具参数和结果，甚至助手文本也可能复述私密数据。如需报告进度，请发送应用已批准向当前用户展示的状态，例如"正在查询你的订单"。
+
+### 文本输出的获取
+
+`stream.toTextStream()` 会在助手文本到达时立即输出，包括中间消息。它不会输出工具调用、交接事件或审批。将 `compatibleWithNodeStreams` 设为 `true`，即可获取 Node.js 的 `Readable` 流。以下示例会将每段文本打印到本地终端。
+
+<Code
+  lang="typescript"
+  code={nodeTextStreamExample}
+  title="实时打印收到的文本"
+  meta={`{13-18}`}
+/>
+
+即使收到最后一个 token，也务必等待 `stream.completed`。SDK 可能仍在保存会话或压缩会话历史。如果任一步骤失败，`stream.completed` 可能会被拒绝。
+
+### 所有事件的监听
+
+使用 `for await` 循环在本地查看模型事件、智能体切换和运行项。
+
+<Code lang="typescript" code={handleAllEventsExample} title="监听所有事件" />
+
+[流式传输代码示例](https://github.com/openai/openai-agents-js/tree/main/examples/agent-patterns/streamed.ts)提供了一个完整的脚本，可同时打印纯文本流和原始事件流。
+
+### Responses WebSocket 传输机制（可选）
+
+本页介绍的流式传输 API 也支持 OpenAI Responses WebSocket 传输机制。
+
+可以使用 `setOpenAIResponsesTransport('websocket')` 全局启用，也可以自行创建 `OpenAIProvider` 并将 `useResponsesWebSocket` 设为 `true`。
+
+仅通过 WebSocket 进行流式传输时，无需使用 `withResponsesWebSocketSession(...)` 或自定义 `OpenAIProvider`。如果允许在两次运行之间重新建立连接，那么启用该传输机制后，`run()` / `Runner.run(..., { stream: true })` 仍可照常使用。
+
+如果需要复用连接并更明确地控制提供方的生命周期，请使用 `withResponsesWebSocketSession(...)`，或使用自定义的 `OpenAIProvider` / `Runner`。
+
+通过 `previousResponseId` 继续运行时，其语义与 HTTP 传输相同。区别仅在于传输机制和连接生命周期。
+
+如果自行创建了提供方，请记得在关闭时调用 `await provider.close()`。使用 WebSocket 的模型封装器默认会被缓存以供复用，关闭提供方会释放这些连接。`withResponsesWebSocketSession(...)` 同样支持连接复用，但会自动将使用和清理连接的范围限制在单个回调内。
+
+有关包含流式传输、工具调用、审批和 `previousResponseId` 的完整代码示例，请参阅 [`examples/basic/stream-ws.ts`](https://github.com/openai/openai-agents-js/tree/main/examples/basic/stream-ws.ts)。
+
+## 事件类型
+
+流会产生三种不同类型的事件：
+
+### raw_model_stream_event
+
+<Code
+  lang="typescript"
+  code={runRawModelStreamEventExample}
+  title="RunRawModelStreamEvent"
+/>
+
+示例：
+
+```json
+{
+  "type": "raw_model_stream_event",
+  "data": {
+    "type": "output_text_delta",
+    "delta": "Hello"
+  }
+}
+```
+
+如果使用 OpenAI 提供方，`@openai/agents-openai` 和 `@openai/agents` 都导出了辅助函数，可缩小 OpenAI 原始载荷的类型范围，而不改变 `agents-core` 中通用的 `RunRawModelStreamEvent` 契约。
+
+<Code
+  lang="typescript"
+  code={openaiResponsesRawModelStreamEventExample}
+  title="缩小 OpenAI 原始模型事件的类型范围"
+/>
+
+如果只需要编写不依赖具体传输机制的流式传输代码，检查 `event.type === 'raw_model_stream_event'` 就足够了。
+
+如果使用 OpenAI 模型，并希望在不手动进行类型转换的情况下查看特定于提供方的载荷，SDK 还导出了以下类型缩小辅助函数：
+
+- `isOpenAIResponsesRawModelStreamEvent(event)`：用于 Responses 原始事件。
+- `isOpenAIChatCompletionsRawModelStreamEvent(event)`：用于 Chat Completions 数据块。
+
+对于这些 OpenAI 模型事件，`RunRawModelStreamEvent.source` 也会被设为 `'openai-responses'` 或 `'openai-chat-completions'`。
+
+这在查看 Responses 独有的事件时尤其有用，例如 `response.reasoning_summary_text.delta`、`response.output_item.done` 或 MCP 参数增量，同时还能让 TypeScript 识别底层事件的结构。
+
+如需了解更完整的 OpenAI 专用流式传输模式，请参阅 [`examples/basic/stream-ws.ts`](https://github.com/openai/openai-agents-js/tree/main/examples/basic/stream-ws.ts)、[`examples/tools/code-interpreter.ts`](https://github.com/openai/openai-agents-js/tree/main/examples/tools/code-interpreter.ts) 和 [`examples/connectors/index.ts`](https://github.com/openai/openai-agents-js/tree/main/examples/connectors)。
+
+### run_item_stream_event
+
+<Code
+  lang="typescript"
+  code={runItemStreamEventExample}
+  title="RunItemStreamEvent"
+/>
+
+`name` 标识生成的运行项类型：
+
+| `name` | 含义 |
+| --- | --- |
+| `message_output_created` | 已创建消息输出项。 |
+| `handoff_requested` | 模型请求了交接。 |
+| `handoff_occurred` | 运行时已完成向另一个智能体的交接。 |
+| `tool_search_called` | 已发出 `tool_search_call` 项。 |
+| `tool_search_output_created` | 已发出包含已加载工具定义的 `tool_search_output` 项。 |
+| `tool_called` | 已发出工具调用项。 |
+| `tool_output` | 已发出工具结果项。 |
+| `reasoning_item_created` | 已发出推理项。 |
+| `tool_approval_requested` | 工具调用已暂停，等待人工审批。 |
+
+`tool_search_*` 事件只会出现在使用 `toolSearchTool()` 在运行期间加载延迟加载工具的 Responses 运行中。
+
+交接载荷示例：
+
+```json
+{
+  "type": "run_item_stream_event",
+  "name": "handoff_occurred",
+  "item": {
+    "type": "handoff_call",
+    "id": "h1",
+    "status": "completed",
+    "name": "transfer_to_refund_agent"
+  }
+}
+```
+
+### agent_updated_stream_event
+
+<Code
+  lang="typescript"
+  code={runAgentUpdatedStreamEventExample}
+  title="RunAgentUpdatedStreamEvent"
+/>
+
+示例：
+
+```json
+{
+  "type": "agent_updated_stream_event",
+  "agent": {
+    "name": "Refund Agent"
+  }
+}
+```
+
+## 流式传输中的人工干预
+
+流式传输支持会暂停执行的交接（例如工具需要审批时）。流对象上的 `interruptions` 字段会列出待处理的审批。对每项审批调用 `state.approve()` 或 `state.reject()` 后，即可继续执行。流暂停后，`stream.completed` 会兑现，`stream.interruptions` 会包含需要处理的审批。再次使用 `{ stream: true }` 执行，即可恢复流式输出。
+
+<Code
+  lang="typescript"
+  code={streamedHITLExample}
+  title="流式传输中的人工审批处理"
+/>
+
+有关与用户交互的更完整代码示例，请参阅 [`human-in-the-loop-stream.ts`](https://github.com/openai/openai-agents-js/tree/main/examples/agent-patterns/human-in-the-loop-stream.ts)。
+
+## 流的停止与同一轮次的继续
+
+要停止运行，请中止传给 `run()` 的 `signal`，或取消通过 `stream.toStream()` 获取的读取器。请等待 `stream.completed`，以便 SDK 完成清理。取消后，`stream.cancelled` 为 `true`，而 `stream.finalOutput` 可能为 `undefined`。
+
+如果在收到第一个模型事件之前中止 OpenAI 请求，`stream.completed` 可能会以 `openai` 包中的 `APIUserAbortError` 拒绝。如果调用 `run()` 时信号已中止，也可能出现这种情况。超时同样可能触发此错误。如果应用有"停止"按钮，请先确认中止是由该按钮触发的，再将其作为用户取消处理。其他错误应重新抛出。
+
+如果取消后 `stream.completed` 兑现，则可以继续未完成的轮次。如果在早期发生 `APIUserAbortError` 后恢复运行，恢复操作可能会计为新一轮。如果设置了 `maxTurns: 1`，运行器可能会在发送另一个请求前抛出 `MaxTurnsExceededError`。
+
+恢复前，请检查是否已产生副作用。服务器可能已经收到第一个请求，而恢复运行可能会再发送一个请求。
+
+要恢复运行，请将 `stream.state` 传给 `run()`，并使用同一个智能体；如果使用了 `session`，也要使用同一个 `session`。不要再次追加用户消息。状态会保留已有的 `conversationId` 或 `previousResponseId`。
+
+## 提示
+
+- 退出前请等待 `stream.completed`，以便 SDK 完成运行的处理。
+- 初次传入的 `{ stream: true }` 选项只对该次调用生效。如果使用 `RunState` 再次运行，必须重新指定此选项。
+- 如果希望实时获取所有助手文本，请使用 `toTextStream()`。如果只需要运行完成后的答案，请使用 `finalOutput`。
+
+借助流式传输和事件系统，你可以将智能体集成到聊天界面、终端应用或任何适合逐步向用户提供更新的场景中。

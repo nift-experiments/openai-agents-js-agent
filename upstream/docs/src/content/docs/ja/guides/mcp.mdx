@@ -1,0 +1,384 @@
+---
+title: MCP 連携
+description: Learn how to utilize MCP servers as tools
+canonicalHeadingIds:
+  - depth: 2
+    id: 'mcp-sdk-v2-and-v1-server-compatibility'
+    aliases:
+      - 'mcp-sdk-v2-と-v1-サーバーの互換性'
+  - depth: 2
+    id: '1-hosted-mcp-server-tools'
+    aliases:
+      - '1-リモート-mcp-サーバーツール'
+  - depth: 3
+    id: 'optional-approval-flow'
+    aliases:
+      - '任意の承認フロー'
+      - 'オプションの承認フロー'
+  - depth: 3
+    id: 'hosted-mcp-options-reference'
+    aliases:
+      - 'リモート-mcp-サーバーツールのオプションリファレンス'
+      - 'リモート-mcp-のオプションリファレンス'
+      - 'リモート-mcp-のオプション一覧'
+  - depth: 3
+    id: 'connector-backed-hosted-servers'
+    aliases:
+      - 'コネクター対応のリモートサーバー'
+      - 'コネクター基盤のリモートサーバー'
+      - 'コネクターを利用するリモートサーバー'
+      - 'コネクターを利用するリモート-mcp-サーバー'
+  - depth: 2
+    id: 'agent-level-mcp-configuration'
+    aliases:
+      - 'エージェントレベルの-mcp-設定'
+      - 'エージェント単位の-mcp-設定'
+  - depth: 2
+    id: '2-streamable-http-mcp-servers'
+    aliases:
+      - '2-streamable-http-mcp-サーバー'
+  - depth: 2
+    id: '3-stdio-mcp-servers'
+    aliases:
+      - '3-stdio-mcp-サーバー'
+  - depth: 2
+    id: 'managing-mcp-server-lifecycle'
+    aliases:
+      - 'mcp-サーバーのライフサイクル管理'
+  - depth: 3
+    id: 'async-disposal-optional'
+    aliases:
+      - '非同期破棄任意'
+      - '非同期破棄オプション'
+  - depth: 2
+    id: 'other-things-to-know'
+    aliases:
+      - 'その他の留意事項'
+      - 'その他の注意点'
+      - 'その他の注意事項'
+  - depth: 3
+    id: 'server-prefixed-tool-names'
+    aliases:
+      - 'サーバー名プレフィックス付きツール名'
+      - 'サーバー名を接頭辞とするツール名'
+      - 'サーバー名を接頭辞に持つツール名'
+      - 'サーバー名をプレフィックスとするツール名'
+  - depth: 3
+    id: 'tool-filtering'
+    aliases:
+      - 'ツールのフィルタリング'
+  - depth: 2
+    id: 'further-reading'
+    aliases:
+      - '関連資料'
+      - '参考資料'
+---
+
+import { Code } from '@astrojs/starlight/components';
+import hostedAgentExample from '../../../../../../examples/docs/mcp/hostedAgent.ts?raw';
+import hostedExample from '../../../../../../examples/docs/mcp/hosted.ts?raw';
+import hostedStreamExample from '../../../../../../examples/docs/mcp/hostedStream.ts?raw';
+import hostedHITLExample from '../../../../../../examples/docs/mcp/hostedHITL.ts?raw';
+import hostedConnectorExample from '../../../../../../examples/docs/mcp/hostedConnector.ts?raw';
+import streamableHttpExample from '../../../../../../examples/docs/mcp/streamableHttp.ts?raw';
+import stdioExample from '../../../../../../examples/docs/mcp/stdio.ts?raw';
+import toolFilterExample from '../../../../../../examples/docs/mcp/tool-filter.ts?raw';
+import mcpServersExample from '../../../../../../examples/docs/mcp/mcpServers.ts?raw';
+import agentMcpConfigExample from '../../../../../../examples/docs/mcp/agentMcpConfig.ts?raw';
+import asyncDisposeExample from '../../../../../../examples/docs/mcp/asyncDispose.ts?raw';
+import serverPrefixedToolNamesExample from '../../../../../../examples/docs/mcp/serverPrefixedToolNames.ts?raw';
+
+[**Model Context Protocol（MCP）**](https://modelcontextprotocol.io) は、アプリケーションが LLM にツールやコンテキストを提供する方法を標準化するオープンプロトコルです。MCP のドキュメントでは、次のように説明されています。
+
+> MCP は、アプリケーションが LLM にコンテキストを提供する方法を標準化するオープンプロトコルです。MCP は、AI アプリケーションにとっての USB-C ポートのようなものです。USB-C がデバイスをさまざまな周辺機器やアクセサリに接続する標準的な方法を提供するように、MCP は AI モデルをさまざまなデータソースやツールに接続する標準的な方法を提供します。
+
+この SDK は、次の 3 種類の MCP サーバーに対応しています。
+
+1. **リモート MCP サーバーツール** – [OpenAI Responses API](https://platform.openai.com/docs/guides/tools-remote-mcp) がツールとして使用するリモート MCP サーバー
+2. **Streamable HTTP MCP サーバー** – [Streamable HTTP トランスポート](https://modelcontextprotocol.io/docs/concepts/transports#streamable-http) を実装するローカルまたはリモートのサーバー
+3. **stdio MCP サーバー** – 標準入出力でアクセスするサーバー（最もシンプルな選択肢）
+
+> 注: SDK には、従来の Server-Sent Events（SSE）トランスポート用の `MCPServerSSE` も含まれていますが、MCP プロジェクトでは SSE は非推奨です。新規連携では Streamable HTTP または stdio を優先してください。
+
+用途に応じてサーバーの種類を選択してください。
+
+| 用途 | 推奨される選択肢 |
+| --- | --- |
+| OpenAI Responses API のデフォルトモデルで、公開されているリモートサーバーを呼び出す | **1. リモート MCP ツール** |
+| 公開されているリモートサーバーを利用し、ツールの呼び出しはローカル側で行う | **2. Streamable HTTP** |
+| ローカルで動作する Streamable HTTP サーバーを利用する | **2. Streamable HTTP** |
+| OpenAI Responses API を使用しないモデルで Streamable HTTP サーバーを利用する | **2. Streamable HTTP** |
+| 標準入出力プロトコルのみをサポートするローカル MCP サーバーを利用する | **3. stdio** |
+
+## MCP SDK v2 と v1 サーバーの互換性
+
+Agents SDK は、内部で MCP TypeScript SDK v2 のクライアントを使用します。MCP サーバーを v2 のサーバーパッケージに移行する必要はありません。stdio 接続と Streamable HTTP 接続では、Agents SDK がプロトコルを自動的にネゴシエーションします。MCP TypeScript SDK v1 で実装された既存のサーバーでも、互換性のあるプロトコルバージョンに対応していれば接続できます。
+
+アプリケーションが Agents SDK の `MCPServerStdio`、`MCPServerStreamableHttp`、`MCPServerSSE` クラスのみを使用する場合、この互換性のために MCP v1 と v2 のパッケージをインストールしたり、両者を橋渡ししたりする必要はありません。v2 の MCP SDK API を採用する場合は、アプリケーションが管理する MCP SDK オブジェクトを別途移行してください。詳しくは、MCP TypeScript SDK の [v1 から v2 への移行ガイド](https://github.com/modelcontextprotocol/typescript-sdk/blob/main/docs/migration/upgrade-to-v2.md) を参照してください。
+
+## 1. リモート MCP サーバーツール
+
+組み込みツール（Hosted）では、ツールの呼び出しから結果の受け取りまでがモデル側で完結します。アプリケーションのコードが MCP サーバーを呼び出す代わりに、OpenAI Responses API がリモートツールのエンドポイントを呼び出し、その結果をモデルへストリーミングします。
+
+以下は、リモート MCP ツールを使用する最もシンプルな例です。リモート MCP サーバーのラベルと URL をユーティリティ関数 `hostedMcpTool` に渡すと、リモート MCP サーバーツールを作成できます。
+
+<Code lang="typescript" code={hostedAgentExample} title="hostedAgent.ts" />
+
+次に、`run` 関数（または、カスタマイズした `Runner` インスタンスの `run` メソッド）を使ってエージェントを実行できます。
+
+<Code
+  lang="typescript"
+  code={hostedExample}
+  title="リモート MCP ツールを使用した実行"
+/>
+
+MCP の結果を逐次ストリーミングするには、`Agent` の実行時に `stream: true` を渡します。
+
+<Code
+  lang="typescript"
+  code={hostedStreamExample}
+  title="リモート MCP ツールを使用した実行（ストリーミング）"
+/>
+
+### オプションの承認フロー
+
+機密性の高い操作では、ツール呼び出しごとに人間の承認を必須にできます。`requireApproval: 'always'` を指定するか、ツール名ごとに `'never'` または `'always'` を指定するオブジェクトを渡します。
+
+ツール呼び出しが安全かどうかをプログラムで判定できる場合は、[`onApproval` コールバック](https://github.com/openai/openai-agents-js/blob/main/examples/mcp/hosted-mcp-on-approval.ts) で呼び出しを承認または拒否できます。人間の承認が必要な場合は、ローカルの関数ツールと同様に、`interruptions` を使用する [人間の介入（HITL）](/openai-agents-js/ja/guides/human-in-the-loop/) の方法を利用できます。
+
+<Code
+  lang="typescript"
+  code={hostedHITLExample}
+  title="リモート MCP ツールでの Human in the loop (人間の介入)"
+/>
+
+### リモート MCP のオプション一覧
+
+`hostedMcpTool(...)` は、MCP サーバーの URL と、コネクターを利用するサーバーの両方に対応しています。
+
+| オプション | 型 | 備考 |
+| --- | --- | --- |
+| `serverLabel` | `string` | イベントやトレースでリモート MCP サーバーを識別するための必須ラベル。 |
+| `serverUrl` | `string` | リモート MCP サーバーの URL。通常のリモート MCP サーバーにはこちらを使用します。 |
+| `connectorId` | `string` | OpenAI コネクター ID。コネクターを利用するリモートサーバーでは、`serverUrl` の代わりに使用します。 |
+| `authorization` | `string` | リモート MCP のバックエンドに送信するオプションの認可トークン。 |
+| `headers` | `Record<string, string>` | オプションの追加リクエストヘッダー。 |
+| `allowedTools` | `string[] \| object` | モデルに公開するツール名の許可リスト。`string[]` または `{ toolNames?: string[] }` を渡します。 |
+| `allowedCallers` | `('direct' \| 'programmatic')[]` | Responses API 専用の空でないリスト。リモート MCP ツールを直接呼び出せるか、プログラムによるツール呼び出しを通じて呼び出せるか、その両方が可能かを制御します。 |
+| `deferLoading` | `boolean` | Responses API 専用の、リモート MCP ツールの遅延読み込み設定。同じエージェントに `toolSearchTool()` が必要です。 |
+| `requireApproval` | `'never' \| 'always' \| object` | リモート MCP ツール呼び出しの承認ポリシー。ツールごとに上書きするにはオブジェクト形式を使用します。デフォルトは `'never'` です。 |
+| `onApproval` | 承認コールバック | `requireApproval` で承認が必要な場合に、プログラムで承認または拒否するためのオプションのコールバック。 |
+
+リモート MCP サーバーのツール定義を最初からモデルに公開するのではなく、必要に応じてツール検索で読み込ませるには、`deferLoading: true` を設定します。この機能は OpenAI Responses API でのみ利用でき、同じリクエストに `toolSearchTool()` が必要です。GPT-5.4 以降の対応モデルで使用してください。遅延読み込みの詳しい設定方法は、[ツール](/openai-agents-js/ja/guides/tools#deferred-tool-loading-with-tool-search) を参照してください。
+
+モデルが生成した JavaScript からのみリモート MCP ツールを呼び出せるようにするには、`allowedCallers: ['programmatic']` を設定します。どちらの経路も許可するには、`'direct'` と `'programmatic'` の両方を指定します。同じエージェントに `programmaticToolCallingTool()` を追加してください。プログラムから MCP ツールを呼び出す場合も、既存の `requireApproval` と `onApproval` のポリシーは引き続き適用されます。設定の詳細は、[プログラムによるツール呼び出し](/openai-agents-js/ja/guides/tools#programmatic-tool-calling) を参照してください。
+
+`requireApproval` のオブジェクト形式では、オプションの `always` エントリーと `never` エントリーを指定できます。各エントリーでは、`toolNames` または読み取り専用アノテーションに基づいてツールを選択できます。オプションの `onApproval` コールバックは、現在の実行コンテキストと承認項目を受け取り、`approve` とオプションの `reason` を含む Promise を返します。
+
+### コネクターを利用するリモートサーバー
+
+リモート MCP は OpenAI コネクターにも対応しています。`serverUrl` の代わりに、コネクターの `connectorId` と `authorization` トークンを渡します。Responses API が認証を処理し、リモート MCP インターフェイスを通じてコネクターのツールを公開します。
+
+<Code
+  lang="typescript"
+  code={hostedConnectorExample}
+  title="コネクターを利用するリモート MCP ツール"
+/>
+
+この例では、`GOOGLE_CALENDAR_AUTHORIZATION` 環境変数に Google OAuth Playground で取得した OAuth トークンが格納されています。このトークンにより、コネクターを利用するサーバーに Calendar API の呼び出しが許可されます。ストリーミングも試せる実行可能なコード例については、[`examples/connectors`](https://github.com/openai/openai-agents-js/tree/main/examples/connectors) を参照してください。
+
+そのまま動作するコード例（組み込みツール（Hosted）、Streamable HTTP、stdio に加え、ストリーミング、HITL、`onApproval`）は、GitHub リポジトリの [examples/mcp](https://github.com/openai/openai-agents-js/tree/main/examples/mcp) にあります。
+
+## エージェント単位の MCP 設定
+
+トランスポートの選択に加え、`Agent.mcpConfig` を設定して、ローカル MCP ツールの準備方法を調整できます。
+
+<Code
+  lang="typescript"
+  code={agentMcpConfigExample}
+  title="エージェントのローカル MCP ツール設定"
+/>
+
+注意事項:
+
+- `convertSchemasToStrict` は可能な範囲で変換を行います。変換できない場合は、元のスキーマが使用されます。
+- `errorFunction` は、MCP ツール呼び出しの失敗をモデルに伝える方法を制御します。
+- `errorFunction` が未設定の場合、SDK はデフォルトのツールエラーフォーマッターを使用します。
+- サーバー単位で `errorFunction` が設定されている場合、そのサーバーでは `Agent.mcpConfig.errorFunction` よりも優先されます。
+- `includeServerInToolNames` は明示的に有効化する必要があります。有効にすると、各ローカル MCP ツールは、サーバー名を接頭辞とする決定的な名前でモデルに公開されます。これにより、複数の MCP サーバーが同名のツールを公開している場合に名前の衝突を防ぎやすくなります。
+- SDK は、URL から生成されたサーバー名とトランスポートエラーから URL の認証情報、クエリパラメーター、フラグメントを除去してから、ログ、トレース、エラーメッセージに出力します。安定したサーバーラベルが必要な場合は、機密情報を含まない一意の `name` を明示的に設定してください。
+- 異なる URL から生成されたサーバー名が、認証情報、クエリパラメーター、フラグメントを除去した結果、同一になり、それらのサーバーが同名のツールを公開している場合、モデルへのリクエスト前に設定エラーになります。該当するサーバーには、機密情報を含まない一意の `name` を明示的に設定してください。
+
+## 2. Streamable HTTP MCP サーバー
+
+エージェントがローカルまたはリモートの Streamable HTTP MCP サーバーと直接通信する場合は、サーバーの `url` と `name`、必要なオプションを指定して `MCPServerStreamableHttp` をインスタンス化します。
+
+<Code
+  lang="typescript"
+  code={streamableHttpExample}
+  title="Streamable HTTP MCP サーバーを使用した実行"
+/>
+
+コンストラクターのオプション:
+
+| オプション | 型 | 備考 |
+| --- | --- | --- |
+| `url` | `string` | Streamable HTTP サーバーの URL。 |
+| `name` | `string` | サーバーのオプションのラベル。 |
+| `cacheToolsList` | `boolean` | ツール一覧をキャッシュしてレイテンシーを短縮します。 |
+| `maxListPages` | `number` | `listTools()` の 1 回の呼び出しで正常に取得できる最大ページ数。正の整数を指定します（デフォルトは `64`）。上限に達した時点で次のページが必要な場合、呼び出しは失敗し、途中まで取得した一覧は返されず、キャッシュにも保存されません。 |
+| `clientSessionTimeoutSeconds` | `number` | 接続のセットアップおよび各ツール一覧取得リクエストのタイムアウト（秒単位、デフォルトは `5`）。 |
+| `toolFilter` | `MCPToolFilterCallable \| MCPToolFilterStatic` | 利用可能なツールを絞り込みます。 |
+| `toolMetaResolver` | `MCPToolMetaResolver` | 呼び出しごとに MCP リクエストの `_meta` フィールドを設定します。 |
+| `toolInputGuardrails` | `ToolInputGuardrailDefinition[]` | このサーバーから変換されたツールの呼び出し前に、毎回これらのガードレールを実行します。 |
+| `toolOutputGuardrails` | `ToolOutputGuardrailDefinition[]` | このサーバーから変換されたツールの呼び出し後に、毎回これらのガードレールを実行します。 |
+| `useStructuredContent` | `boolean` | MCP の結果がエラーではなく `structuredContent` がある場合、それを JSON にシリアライズしてモデルに表示する出力として使用します。デフォルトは `false` です。 |
+| `customDataExtractor` | `MCPToolCustomDataExtractor` | 出力されるローカル MCP ツールの出力項目に、SDK 内でのみ使用する JSON メタデータを付加します。コールバックでは、MCP の結果に含まれる `_meta`、`structuredContent`、`isError` と、モデルに表示されるツール出力を読み取れます。 |
+| `errorFunction` | `MCPToolErrorFunction \| null` | MCP 呼び出しの失敗を、モデルに表示するテキストに変換します。 |
+| `timeout` | `number` | 各ツール呼び出しのタイムアウト（ミリ秒単位、デフォルトは `60000`）。 |
+| `logger` | `Logger` | カスタムロガー。 |
+| `authProvider` | `OAuthClientProvider` | MCP TypeScript SDK の OAuth プロバイダー。 |
+| `requestInit` | `RequestInit` | fetch のオプションを渡します。たとえば、`requestInit.headers` を設定すると、カスタムの `User-Agent` ヘッダーや `Authorization` ヘッダーを送信できます。 |
+| `fetch` | `FetchLike` | カスタムの fetch 実装。 |
+| `reconnectionOptions` | `StreamableHTTPReconnectionOptions` | 再接続の調整オプション。 |
+| `sessionId` | `string` | MCP 接続に使用する明示的なセッション ID。 |
+
+認証とトランスポートオプションの詳細については、[MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) を参照してください。
+
+**ハンドオフ前後の認証情報。** ハンドオフが発生しても、共有されている `MCPServerStreamableHttp` インスタンスがリクエストを認証する方法は変わりません。2 つのエージェントが、`requestInit.headers` に固定の `Authorization` ヘッダーのみを設定したインスタンスを共有している場合、MCP サーバーはハンドオフの前後で同じ認証情報を受け取ります。`authProvider` を設定すると、プロバイダーはリクエストごとに異なるトークンを提供できます。
+
+MCP サーバーがエージェントを区別する必要がある場合は、各エージェントの `mcpServers` リストに別々の `MCPServerStreamableHttp` インスタンスを設定してください。インスタンスは同じ URL を使用できますが、それぞれにサーバーが検証できる別個の認証情報が必要です。サーバーは呼び出しごとに認証情報を検証し、呼び出し元が要求されたリソースに対してそのツールを使用できるかを確認する必要があります。エージェント名や、クライアントが `toolMetaResolver` を通じて `_meta` に指定したその他の未検証データに基づいて、アクセスを許可してはいけません。
+
+`toolInputGuardrails` と `toolOutputGuardrails` は、SDK のローカル関数ツール用のガードレール処理を使用します。ストリーミングの有無にかかわらず、このサーバーから変換されたすべてのツールに適用されます。Responses API がリモートで実行するリモート MCP ツールには適用されません。拒否時の挙動や承認との処理順序については、[ツールのガードレール](/openai-agents-js/ja/guides/guardrails#tool-guardrails) を参照してください。
+
+## 3. stdio MCP サーバー
+
+標準入出力のみを公開するサーバーには、`fullCommand` を指定して `MCPServerStdio` をインスタンス化します。
+
+<Code
+  lang="typescript"
+  code={stdioExample}
+  title="stdio MCP サーバーを使用した実行"
+/>
+
+コンストラクターのオプション:
+
+| オプション | 型 | 備考 |
+| --- | --- | --- |
+| `command` / `args` | `string` / `string[]` | stdio サーバーのコマンドと引数。 |
+| `fullCommand` | `string` | `command` と `args` の代わりに使用する完全なコマンド文字列。 |
+| `env` | `Record<string, string>` | サーバープロセスの環境変数。 |
+| `cwd` | `string` | サーバープロセスの作業ディレクトリー。 |
+| `cacheToolsList` | `boolean` | ツール一覧をキャッシュしてレイテンシーを短縮します。 |
+| `maxListPages` | `number` | `listTools()` の 1 回の呼び出しで正常に取得できる最大ページ数。正の整数を指定します（デフォルトは `64`）。上限に達した時点で次のページが必要な場合、呼び出しは失敗し、途中まで取得した一覧は返されず、キャッシュにも保存されません。 |
+| `clientSessionTimeoutSeconds` | `number` | 接続のセットアップおよび各ツール一覧取得リクエストのタイムアウト（秒単位、デフォルトは `5`）。 |
+| `name` | `string` | サーバーのオプションのラベル。 |
+| `encoding` | `string` | stdio ストリームのエンコーディング。 |
+| `encodingErrorHandler` | `'strict' \| 'ignore' \| 'replace'` | エンコーディングエラーの処理方法。 |
+| `toolFilter` | `MCPToolFilterCallable \| MCPToolFilterStatic` | 利用可能なツールを絞り込みます。 |
+| `toolMetaResolver` | `MCPToolMetaResolver` | 呼び出しごとに MCP リクエストの `_meta` フィールドを設定します。 |
+| `toolInputGuardrails` | `ToolInputGuardrailDefinition[]` | このサーバーから変換されたツールの呼び出し前に、毎回これらのガードレールを実行します。 |
+| `toolOutputGuardrails` | `ToolOutputGuardrailDefinition[]` | このサーバーから変換されたツールの呼び出し後に、毎回これらのガードレールを実行します。 |
+| `useStructuredContent` | `boolean` | MCP の結果がエラーではなく `structuredContent` がある場合、それを JSON にシリアライズしてモデルに表示する出力として使用します。デフォルトは `false` です。 |
+| `customDataExtractor` | `MCPToolCustomDataExtractor` | 出力されるローカル MCP ツールの出力項目に、SDK 内でのみ使用する JSON メタデータを付加します。コールバックでは、MCP の結果に含まれる `_meta`、`structuredContent`、`isError` と、モデルに表示されるツール出力を読み取れます。 |
+| `errorFunction` | `MCPToolErrorFunction \| null` | MCP 呼び出しの失敗を、モデルに表示するテキストに変換します。 |
+| `timeout` | `number` | 各ツール呼び出しのタイムアウト（ミリ秒単位、デフォルトは `60000`）。 |
+| `logger` | `Logger` | カスタムロガー。 |
+
+ローカル MCP サーバーの `customDataExtractor` コールバックでは、`context.toolOutput`（型は `unknown`）を読み取ることで、出力ガードレールが実行された後の出力を確認できます。`useStructuredContent` が有効で、エラーではない結果に `structuredContent` が含まれている場合、SDK はそのオブジェクトを JSON 文字列にシリアライズします。それ以外の場合、SDK は `content` にブロックがちょうど 1 つあるときはそのブロックを使用し、それ以外のときは配列全体を使用します。また、元の `structuredContent` オブジェクトは `context.structuredContent` から、結果の `_meta` は `context.resultMeta` から、それぞれ存在する場合に読み取れます。
+
+## MCP サーバーのライフサイクル管理
+
+複数の MCP サーバーを使用する場合は、`connectMcpServers` を使って、接続、失敗の追跡、接続の終了を一元管理できます。このヘルパーは `active`、`failed`、`errors` の各コレクションを持つ `MCPServers` インスタンスを返すため、正常に接続できたサーバーだけをエージェントに渡せます。
+
+<Code
+  lang="typescript"
+  code={mcpServersExample}
+  title="複数の MCP サーバーの管理"
+/>
+
+ユースケース:
+
+- **複数のサーバーへの同時接続**: すべてのサーバーに並列で接続し、エージェントに `mcpServers.active` を渡します。
+- **一部のサーバーで接続に失敗した場合の処理**: `failed` と `errors` を調べ、処理を続行するか再試行するかを判断します。
+- **接続に失敗したサーバーへの再試行**: `mcpServers.reconnect()` を呼び出します（デフォルトでは失敗したサーバーのみが対象です）。
+
+いずれかの接続失敗を全体の失敗として厳密に扱いたい場合や、タイムアウトを変更したい場合は、`connectMcpServers(servers, options)` を使用して、環境に合わせてオプションを調整してください。
+
+`connectMcpServers` のオプション:
+
+| オプション | 型 | デフォルト | 備考 |
+| --- | --- | --- | --- |
+| `connectTimeoutMs` | `number \| null` | `10000` | 各サーバーの `connect()` のタイムアウト。無効にするには `null` を指定します。 |
+| `closeTimeoutMs` | `number \| null` | `10000` | 各サーバーの `close()` のタイムアウト。無効にするには `null` を指定します。 |
+| `dropFailed` | `boolean` | `true` | 接続に失敗したサーバーを `active` から除外します。 |
+| `strict` | `boolean` | `false` | いずれかのサーバーへの接続に失敗した場合に例外をスローします。 |
+| `suppressAbortError` | `boolean` | `true` | 中断に類するエラーを無視しつつ、失敗したサーバーは引き続き追跡します。 |
+| `connectInParallel` | `boolean` | `false` | すべてのサーバーに順次ではなく並列で接続します。 |
+
+`mcpServers.reconnect(options)` は、次のオプションに対応しています。
+
+| オプション | 型 | デフォルト | 備考 |
+| --- | --- | --- | --- |
+| `failedOnly` | `boolean` | `true` | 失敗したサーバーのみを再試行する（`true`）か、すべてのサーバーに再接続する（`false`）かを指定します。 |
+
+再接続する前に、`MCPServers` は対象のサーバーとの接続を閉じます。正常に接続を閉じられたサーバーにのみ再接続します。クリーンアップの失敗は引き続き `failed` と `errors` で確認できます。
+
+### 非同期破棄（オプション）
+
+ランタイムが `Symbol.asyncDispose` をサポートしている場合、`MCPServers` では `await using` パターンも使用できます。TypeScript では、`tsconfig.json` で `esnext.disposable` を有効にします。
+
+```json
+{
+  "compilerOptions": {
+    "lib": ["ES2018", "DOM", "esnext.disposable"]
+  }
+}
+```
+
+その後、次のように記述できます。
+
+<Code
+  lang="typescript"
+  code={asyncDisposeExample}
+  title="非同期破棄による MCP サーバー接続の終了"
+/>
+
+## その他の注意事項
+
+**Streamable HTTP** および **stdio** サーバーでは、`Agent` を実行するたびに、利用可能なツールを検出するために `listTools()` が呼び出されることがあります。この往復通信により、特にリモートサーバーではレイテンシーが増える可能性があります。`MCPServerStdio` または `MCPServerStreamableHttp` に `cacheToolsList: true` を渡すと、結果をメモリにキャッシュできます。
+
+ツール一覧が変わらないと確信できる場合にのみ、この設定を有効にしてください。後でキャッシュを無効化するには、サーバーインスタンスの `invalidateToolsCache()` を呼び出します。`getAllMcpTools(...)` を使って MCP ツールのキャッシュを共有している場合は、`invalidateServerToolsCache(serverName)` でサーバー名を指定して無効化することもできます。
+
+より高度な用途では、`getAllMcpTools({ generateMCPToolCacheKey })` を使用して、キャッシュの分割方法をカスタマイズできます（たとえば、サーバー、エージェント、実行コンテキストの組み合わせごとに分割できます）。
+
+### サーバー名を接頭辞とするツール名
+
+デフォルトでは、ローカル MCP ツールは MCP サーバーが報告したツール名をそのまま使用します。2 つのローカル MCP サーバーが同名のツールを公開すると、モデルが安全に選択できないため、SDK はツール名の重複エラーを発生させます。
+
+サーバー名を接頭辞とする決定的な名前を使用するには、エージェントに `mcpConfig.includeServerInToolNames: true` を設定します。
+
+<Code
+  lang="typescript"
+  code={serverPrefixedToolNamesExample}
+  title="ローカル MCP ツール名へのサーバー名の付加"
+/>
+
+この設定を使用すると、`docs` サーバーの `search` ツールは `mcp_docs__search` として、`calendar` サーバーの `search` ツールは `mcp_calendar__search` としてモデルに公開されます。SDK は引き続き、元のサーバーに対して元のツール名で呼び出しを行います。
+
+生成される名前は ASCII 文字のみで構成され、`FunctionTool` インスタンスの名前の長さ制限内に収まります。また、同じエージェントのローカル `FunctionTool` インスタンスや、有効なハンドオフの名前とは衝突しません。この設定は、Streamable HTTP、SSE、stdio を含むすべてのローカル MCP トランスポートに適用されます。リモート MCP ツールでは、リモートサーバーのラベルとツールのメタデータがそのまま使用されます。
+
+### ツールのフィルタリング
+
+`createMCPToolStaticFilter` で作成した静的フィルター、またはカスタム関数を渡すことで、各サーバーから公開するツールを制限できます。次の例では、両方の方法を示します。
+
+<Code
+  lang="typescript"
+  code={toolFilterExample}
+  title="ツールのフィルタリング"
+/>
+
+## 参考資料
+
+- [Model Context Protocol](https://modelcontextprotocol.io/) – 公式仕様
+- [examples/mcp](https://github.com/openai/openai-agents-js/tree/main/examples/mcp) – 上記で紹介した実行可能なコード例

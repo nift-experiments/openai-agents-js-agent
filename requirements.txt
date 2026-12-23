@@ -1,0 +1,4 @@
+markdown==3.10.2
+pymdown-extensions==12.1
+PyYAML==6.0.3
+Pygments==2.21.1

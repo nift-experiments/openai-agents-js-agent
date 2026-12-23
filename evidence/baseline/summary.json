@@ -1,0 +1,121 @@
+{
+  "project": "openai-agents-js-agent",
+  "upstream": {
+    "repo": "https://github.com/openai/openai-agents-js",
+    "commit": "61d98448a633532b1f3b70665a189895bec49e0c",
+    "generator": "Astro Starlight 0.43.2 + starlight-typedoc 0.22.0 + Astro 7.4.13",
+    "node": "24.24.0",
+    "pnpm": "12.29.0",
+    "routes": 5153,
+    "locale_pages": {
+      "en": 1288,
+      "ja": 1288,
+      "ko": 1288,
+      "zh": 1288
+    },
+    "plus_404": 1,
+    "pages": 5153,
+    "output_bytes_approx": "1.7 GiB",
+    "install_command": "pnpm install --frozen-lockfile",
+    "install_wall_s": 10.61,
+    "install_peak_rss_mb": 1472.5,
+    "install_disk": "2.2G node_modules",
+    "sdk_compile_command": "pnpm build:ci",
+    "sdk_compile_wall_s": 41.37,
+    "sdk_compile_peak_rss_mb": 1390.9,
+    "docs_command": "pnpm docs:build",
+    "docs_wall_s_first": 221.14,
+    "docs_wall_s_warm": 216.91,
+    "docs_peak_rss_mb_first": 3345,
+    "docs_peak_rss_mb_warm": 3490.8,
+    "lock_hashes": {
+      "pnpm-lock.yaml": "5f097ba9ff1fbb2002c3e97311d3a929933a53977d31aa717c12e2228a68f39a",
+      "package.json": "5e7efc51a8de62fcb1768003f7b2d66bd6d46305119a75c8e5f55815df4bdb0c"
+    }
+  },
+  "nift": {
+    "version": "4.20.0",
+    "linux_binary_sha256": "5ad21fd3eb4346be7e91ab160e75ee284c76de317036e3c7f96da50ee91a0d31",
+    "cold_clean": {
+      "label": "cold-clean",
+      "exit": 0,
+      "wall_seconds": 69.56,
+      "wall_measured_seconds": 69.569,
+      "peak_rss_mb": 953.38,
+      "log": "evidence/benchmarks/logs/cold-clean.log"
+    },
+    "warm_full": [
+      {
+        "label": "warm-full-1",
+        "exit": 0,
+        "wall_seconds": 6.19,
+        "wall_measured_seconds": 6.243,
+        "peak_rss_mb": 62.67,
+        "log": "evidence/benchmarks/logs/warm-full-1.log"
+      },
+      {
+        "label": "warm-full-2",
+        "exit": 0,
+        "wall_seconds": 6.0,
+        "wall_measured_seconds": 6.035,
+        "peak_rss_mb": 62.93,
+        "log": "evidence/benchmarks/logs/warm-full-2.log"
+      },
+      {
+        "label": "warm-full-3",
+        "exit": 0,
+        "wall_seconds": 5.81,
+        "wall_measured_seconds": 5.832,
+        "peak_rss_mb": 62.92,
+        "log": "evidence/benchmarks/logs/warm-full-3.log"
+      }
+    ],
+    "no_change": [
+      {
+        "label": "no-change-1",
+        "exit": 0,
+        "wall_seconds": 4.47,
+        "wall_measured_seconds": 4.528,
+        "peak_rss_mb": 62.84,
+        "log": "evidence/benchmarks/logs/no-change-1.log"
+      },
+      {
+        "label": "no-change-2",
+        "exit": 0,
+        "wall_seconds": 4.34,
+        "wall_measured_seconds": 4.376,
+        "peak_rss_mb": 62.8,
+        "log": "evidence/benchmarks/logs/no-change-2.log"
+      },
+      {
+        "label": "no-change-3",
+        "exit": 0,
+        "wall_seconds": 4.23,
+        "wall_measured_seconds": 4.276,
+        "peak_rss_mb": 63.25,
+        "log": "evidence/benchmarks/logs/no-change-3.log"
+      }
+    ],
+    "sizes": {
+      "node_modules_bytes": 80361411,
+      "venv_bytes": 52896317,
+      "generated_bytes": 101052528,
+      "contexts_bytes": 73567256,
+      "api_cache_bytes": 14333703,
+      "bodies_bytes": 0,
+      "typedoc_bytes": 3264546,
+      "search_bytes": 4886752,
+      "public_bytes": 94136083,
+      "html_pages": 5153,
+      "intermediate_files": 7679,
+      "css_bytes": 12047,
+      "js_bytes": 7270
+    }
+  },
+  "dependency_install": {
+    "nift_npm_install_wall_s": 6.78,
+    "peak_rss_mb": 334.0,
+    "node_modules_bytes": 80361411,
+    "venv_bytes": 52896317
+  }
+}

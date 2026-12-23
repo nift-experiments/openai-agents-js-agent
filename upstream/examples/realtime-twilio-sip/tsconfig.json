@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.examples.json",
+  "compilerOptions": {
+    "paths": {
+      "@openai/agents-core/extensions": [
+        "../../packages/agents-core/dist/extensions/index.d.ts"
+      ]
+    }
+  },
+  "include": ["./**/*.ts", "./types.d.ts"]
+}

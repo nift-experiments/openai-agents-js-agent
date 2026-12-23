@@ -1,0 +1,97 @@
+{
+  "project": "openai-agents-js",
+  "variant": "agent",
+  "base": "/openai-agents-js",
+  "checks": {
+    "routes": {
+      "expected": 5153,
+      "actual": 5153,
+      "missing": 0,
+      "extra": 0
+    },
+    "page_structure": {
+      "issues": {},
+      "checked": 5153
+    },
+    "locale_coverage": {
+      "en:api": 1253,
+      "en:guide": 34,
+      "en:home": 1,
+      "ja:api": 1253,
+      "ja:guide": 34,
+      "ja:other": 1,
+      "ko:api": 1253,
+      "ko:guide": 34,
+      "ko:other": 1,
+      "zh:api": 1253,
+      "zh:guide": 34,
+      "zh:other": 1
+    },
+    "translations": {
+      "translated_pages_checked": 3861,
+      "heading_id_mismatches": 1
+    },
+    "api_reference": {
+      "pages": 5012,
+      "by_locale": {
+        "ja": 1253,
+        "ko": 1253,
+        "en": 1253,
+        "zh": 1253
+      },
+      "marker_checks": {
+        "passed": 4,
+        "total": 4
+      },
+      "thin_pages": 472
+    },
+    "search": {
+      "counts": {
+        "en": 1288,
+        "ja": 1288,
+        "ko": 1288,
+        "zh": 1288
+      },
+      "queries": {
+        "en": {
+          "query": "Runner",
+          "hits": 64
+        },
+        "ja": {
+          "query": "エージェント",
+          "hits": 32
+        },
+        "ko": {
+          "query": "에이전트",
+          "hits": 32
+        },
+        "zh": {
+          "query": "智能体",
+          "hits": 33
+        }
+      }
+    },
+    "exports": {
+      "sitemap.xml": 665562,
+      "llms.txt": 167946,
+      "llms-full.txt": 2973692,
+      "sitemap_urls": 5152
+    },
+    "links": {
+      "pages_checked": 5153,
+      "links_checked": 70089,
+      "missing_targets": 0,
+      "missing_anchors": 0,
+      "missing_target_sample": [],
+      "missing_anchor_sample": []
+    }
+  },
+  "html_pages": 5153,
+  "issues": [],
+  "warnings": [
+    "canonical heading id mismatches in 1 translated pages",
+    "472 API pages have short text; first: ['/ja/openai/agents/functions/resetcurrentspan/', '/ja/openai/agents/interfaces/mcpcalltooloptions/', '/ja/openai/agents/openai/namespaces/protocol/variables/assistantcontent/', '/ja/openai/agents/openai/namespaces/protocol/variables/audiocontent/', '/ja/openai/agents/openai/namespaces/protocol/variables/compactionitem/']"
+  ],
+  "seconds": 11.084,
+  "passed": true
+}

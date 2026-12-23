@@ -1,0 +1,35 @@
+{
+  "extends": "../upstream/tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": "..",
+    "paths": {
+      "@openai/agents": [
+        "upstream/packages/agents/src/index.ts"
+      ],
+      "@openai/agents/realtime": [
+        "upstream/packages/agents/src/realtime/index.ts"
+      ],
+      "@openai/agents-core": [
+        "upstream/packages/agents-core/src/index.ts"
+      ],
+      "@openai/agents-core/*": [
+        "upstream/packages/agents-core/src/*"
+      ],
+      "@openai/agents-openai": [
+        "upstream/packages/agents-openai/src/index.ts"
+      ],
+      "@openai/agents-realtime": [
+        "upstream/packages/agents-realtime/src/index.ts"
+      ],
+      "@openai/agents-extensions": [
+        "upstream/packages/agents-extensions/src/index.ts"
+      ],
+      "@openai/agents-extensions/a2a": [
+        "upstream/packages/agents-extensions/src/a2a/index.ts"
+      ]
+    }
+  },
+  "include": [
+    "../upstream/packages/*/src/**/*.ts"
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Implementation Strategy"
+  short_description: "Choose a compatibility-aware implementation plan"
+  default_prompt: "Use $implementation-strategy to establish the supported contract before runtime or API edits. Revisit changed assumptions or design on feedback and reuse unchanged evidence."

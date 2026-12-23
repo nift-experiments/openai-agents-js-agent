@@ -1,0 +1,4 @@
+interface:
+  display_name: "Maintainer Review"
+  short_description: "Gate PR value on demonstrated user need"
+  default_prompt: "Use $maintainer-review for a desk review of impact and maintainer action. Apply the collaborator-only PR policy to copy-ready English replies."

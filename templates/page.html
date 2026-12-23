@@ -1,0 +1,71 @@
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]$[site := inject("generated/site/site.json")]$[assets := inject("generated/site/assets.json")]$[np := "generated/site/nav/" + d.locale + ".json"]$[nav := inject(np)]<!doctype html>
+<html lang="$[d.lang]" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$[html_escape(d.title)] · $[html_escape(site.title)]</title>
+<meta name="description" content="$[attr_escape(d.description)]">
+<link rel="canonical" href="$[attr_escape(d.canonical)]">
+@for(a : d.alternates){<link rel="alternate" hreflang="$[a.lang]" href="$[attr_escape(a.href)]">}
+<meta property="og:type" content="article">
+<meta property="og:title" content="$[attr_escape(d.title)]">
+<meta property="og:description" content="$[attr_escape(d.description)]">
+<meta property="og:url" content="$[attr_escape(d.canonical)]">
+<meta name="twitter:card" content="summary">
+<meta name="generator" content="Nift">
+<link rel="icon" href="$[site.base]/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="$[assets.css_url]">
+</head>
+<body class="layout-$[d.layout]">
+<a class="skip-link" href="#main">$[html_escape(d.ui.skip)]</a>
+<header class="site-header">
+  <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false">$[html_escape(d.ui.menu)]</button>
+  <a class="brand" href="$[site.base]$[d.home_href]"><span class="brand-mark" aria-hidden="true">TS</span><span class="brand-text"><strong>$[html_escape(site.title)]</strong><small>$[html_escape(site.subtitle)] · agent build</small></span></a>
+  <div class="header-actions">
+    <button class="search-open" type="button" aria-haspopup="dialog">$[html_escape(d.ui.search)] <kbd>/</kbd></button>
+    <details class="language-menu">
+      <summary>$[html_escape(d.ui.language)] · $[html_escape(d.lang)]</summary>
+      <div class="language-list">
+        <span class="language-current">$[html_escape(d.ui.language)]: $[html_escape(d.lang)]</span>
+        @for(x : d.translations){<a href="$[attr_escape(x.href)]" hreflang="$[x.lang]" lang="$[x.lang]">$[html_escape(x.label)]</a>}
+      </div>
+    </details>
+    <button class="theme-toggle" type="button" aria-label="Toggle colour theme">Theme</button>
+  </div>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar">
+    <nav class="sidebar-nav" aria-label="$[html_escape(d.ui.docs)]">
+@for(item : nav.items){@if(item.kind == "group"){<div class="nav-group" style="--depth: $[item.depth]">$[html_escape(item.title)]</div>} else {<a class="nav-link" style="--depth: $[item.depth]" href="$[attr_escape(item.href)]">$[html_escape(item.title)]</a>}}
+    </nav>
+    <p class="sidebar-note">$[html_escape(d.ui.disclaimer)]</p>
+  </aside>
+  <div class="content-column">
+    <main id="main" class="content">
+      <article class="prose layout-$[d.layout]">
+@if(d.layout != "home"){<header class="page-header"><p class="eyebrow">$[d.layout == "api" ? html_escape(d.ui.api) : html_escape(d.ui.docs)]</p><h1>$[html_escape(d.title)]</h1>@if(d.description && d.layout == "guide"){<p class="lede">$[html_escape(d.description)]</p>}</header>}
+$[d.body]
+      </article>
+@if(d.toc.size() > 0){<aside class="toc" aria-label="$[attr_escape(d.ui.on_this_page)]"><p class="toc-title">$[html_escape(d.ui.on_this_page)]</p><nav>@for(h : d.toc){<a class="toc-link" style="--depth: $[h.depth]" href="#$[attr_escape(h.id)]">$[html_escape(h.text)]</a>}</nav></aside>}
+    </main>
+    <nav class="page-nav" aria-label="Page navigation">
+      @if(d.prev){<a class="page-nav-prev" href="$[attr_escape(d.prev.href)]"><span>$[html_escape(d.ui.previous)]</span><strong>$[html_escape(d.prev.title)]</strong></a>} else {<span></span>}
+      @if(d.next){<a class="page-nav-next" href="$[attr_escape(d.next.href)]"><span>$[html_escape(d.ui.next)]</span><strong>$[html_escape(d.next.title)]</strong></a>}
+    </nav>
+    <footer class="site-footer">
+      <p>$[html_escape(d.ui.disclaimer)]</p>
+      <p>Source: <a href="https://github.com/openai/openai-agents-js/tree/61d98448a633532b1f3b70665a189895bec49e0c" rel="nofollow noreferrer">openai/openai-agents-js</a> at <code>61d98448</code> · MIT licence · Agent-optimised Nift build.</p>
+    </footer>
+  </div>
+</div>
+<div class="search-dialog" id="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title" hidden data-base="$[attr_escape(site.base)]" data-locale="$[d.locale]" data-empty="$[attr_escape(d.ui.search_empty)]">
+  <div class="search-panel">
+    <div class="search-head"><h2 id="search-title">$[html_escape(d.ui.search)]</h2><button class="search-close" type="button" aria-label="Close search">×</button></div>
+    <input class="search-input" id="search-input" type="search" autocomplete="off" placeholder="$[attr_escape(d.ui.search_placeholder)]" aria-label="$[attr_escape(d.ui.search_placeholder)]">
+    <div class="search-results" id="search-results" role="listbox"></div>
+  </div>
+</div>
+<div hidden aria-hidden="true">@content</div>
+<script src="$[assets.js_url]" defer></script>
+</body>
+</html>

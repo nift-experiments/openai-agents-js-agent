@@ -1,0 +1,24 @@
+{
+  "name": "realtime-server-controlled",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "build-check": "tsc --noEmit",
+    "dev": "pnpm --filter realtime-server-controlled run --parallel \"/^dev:/\"",
+    "start": "tsx server.ts",
+    "test": "vitest run",
+    "dev:server": "tsx watch server.ts",
+    "dev:client": "vite"
+  },
+  "dependencies": {
+    "@openai/agents-realtime": "workspace:*",
+    "dotenv": "^16.5.0",
+    "openai": "^7.79.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2"
+  }
+}

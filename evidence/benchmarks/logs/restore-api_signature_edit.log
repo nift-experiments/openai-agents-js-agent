@@ -1,0 +1,84 @@
++ /usr/local/bin/nift build
+Documentation preparation already completed.
+built ja/openai/agents-extensions/classes/twiliorealtimetransportlayer/index
+    ↳ dependency changed: generated/data/routes/ja/openai/agents-extensions/classes/twiliorealtimetransportlayer/index.json
+built ko/openai/agents-extensions/classes/twiliorealtimetransportlayer/index
+    ↳ dependency changed: generated/data/routes/ko/openai/agents-extensions/classes/twiliorealtimetransportlayer/index.json
+built openai/agents-extensions/classes/twiliorealtimetransportlayer/index
+    ↳ dependency changed: generated/data/routes/openai/agents-extensions/classes/twiliorealtimetransportlayer/index.json
+built zh/openai/agents-extensions/classes/twiliorealtimetransportlayer/index
+    ↳ dependency changed: generated/data/routes/zh/openai/agents-extensions/classes/twiliorealtimetransportlayer/index.json
+📦 4 files rebuilt successfully
+time taken: 0.556298 seconds
+{
+  "pipeline": "agent",
+  "project": "openai-agents-js",
+  "nift_bin": "/usr/local/bin/nift",
+  "assets": {
+    "seconds": 0.0,
+    "copied": 0
+  },
+  "api_extract_seconds": 9.133,
+  "prepare_seconds": 1.746,
+  "prepare": {
+    "phase": "content",
+    "content": {
+      "pages": 5153,
+      "rendered": 5,
+      "skipped": 5148,
+      "api_files": 1253,
+      "api_rendered": 1,
+      "timings": {
+        "nav": 0.063,
+        "search_records": 0.11,
+        "render": 1.486,
+        "total": 1.496
+      }
+    }
+  },
+  "nift_build_seconds": 0.561,
+  "prune": {
+    "seconds": 0.56,
+    "removed": 0
+  },
+  "search": {
+    "seconds": 0.125,
+    "records": {
+      "en": 1288,
+      "ja": 1288,
+      "ko": 1288,
+      "zh": 1288
+    },
+    "bytes": 4886752
+  },
+  "exports": {
+    "seconds": 0.598,
+    "urls": 5152
+  },
+  "total_seconds": 12.728,
+  "html_pages": 5153,
+  "output_bytes": 94136083
+}
+	Command being timed: "/root/campaign/repos/openai-agents-js-agent/.venv/bin/python scripts/build.py"
+	User time (seconds): 18.73
+	System time (seconds): 2.94
+	Percent of CPU this job got: 163%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:13.24
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 615216
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 347922
+	Voluntary context switches: 21400
+	Involuntary context switches: 83
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 40560
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

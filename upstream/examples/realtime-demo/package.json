@@ -1,0 +1,26 @@
+{
+  "name": "realtime-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build-check": "tsc --noEmit",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "generate-token": "node token.ts"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3",
+    "vite": "^8.4.2"
+  },
+  "dependencies": {
+    "@openai/agents-realtime": "workspace:*",
+    "@tailwindcss/vite": "^4.3.5",
+    "openai": "^7.79.0",
+    "tailwindcss": "^4.3.5",
+    "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": "^22.18.0 || ^24.0.0 || >=26.0.0"
+  }
+}

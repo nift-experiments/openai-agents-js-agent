@@ -1,0 +1,9 @@
+storage: .cache/verdaccio/storage
+auth:
+  htpasswd:
+    file: .cache/verdaccio/htpasswd
+packages:
+  '@openai/*':
+    access: $all
+    publish: $all
+log: { type: stdout, format: pretty, level: http }

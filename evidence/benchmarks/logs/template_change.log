@@ -1,0 +1,79 @@
++ /usr/local/bin/nift build
+Documentation preparation already completed.
+rebuild causes:
+  ↳ dependency changed: templates/page.html → 5153 files
+affected files: 404, extensions/a2a/client/index, extensions/a2a/executor/index, extensions/a2a/index, extensions/ai-sdk/index  +5148 more
+📦 5153 files rebuilt successfully
+time taken: 2.413274 seconds
+{
+  "pipeline": "agent",
+  "project": "openai-agents-js",
+  "nift_bin": "/usr/local/bin/nift",
+  "assets": {
+    "seconds": 0.0,
+    "copied": 0
+  },
+  "api_extract_seconds": 0.606,
+  "prepare_seconds": 1.593,
+  "prepare": {
+    "phase": "content",
+    "content": {
+      "pages": 5153,
+      "rendered": 1,
+      "skipped": 5152,
+      "api_files": 1253,
+      "api_rendered": 0,
+      "timings": {
+        "nav": 0.049,
+        "search_records": 0.045,
+        "render": 1.341,
+        "total": 1.345
+      }
+    }
+  },
+  "nift_build_seconds": 2.424,
+  "prune": {
+    "seconds": 0.505,
+    "removed": 0
+  },
+  "search": {
+    "seconds": 0.105,
+    "records": {
+      "en": 1288,
+      "ja": 1288,
+      "ko": 1288,
+      "zh": 1288
+    },
+    "bytes": 4886752
+  },
+  "exports": {
+    "seconds": 0.571,
+    "urls": 5152
+  },
+  "total_seconds": 5.809,
+  "html_pages": 5153,
+  "output_bytes": 94316438
+}
+	Command being timed: "/root/campaign/repos/openai-agents-js-agent/.venv/bin/python scripts/build.py"
+	User time (seconds): 11.34
+	System time (seconds): 4.31
+	Percent of CPU this job got: 246%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.34
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 64344
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 67888
+	Voluntary context switches: 11324
+	Involuntary context switches: 8613
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 275496
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

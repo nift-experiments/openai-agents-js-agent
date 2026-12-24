@@ -65,27 +65,11 @@ NIFT_SKIP_PREPARE=0 nift build
 # Reproduce warm/incremental/mode benchmarks (temporarily edits and restores inputs; ten repetitions)
 .venv/bin/python scripts/dev.py                # dev server + automatic live reload (not HMR)
 .venv/bin/python scripts/benchmark.py --repeats 10
+
+# Regression tests and corpus audit for source-derived code/JSX expressions
+.venv/bin/python -m unittest discover -s tests
+.venv/bin/python scripts/audit_mdx.py
 ```
-
-# Regression tests and corpus audit for source-derived code/JSX expressions
-.venv/bin/python -m unittest discover -s tests
-.venv/bin/python scripts/audit_mdx.py
-
-# Regression tests and corpus audit for source-derived code/JSX expressions
-.venv/bin/python -m unittest discover -s tests
-.venv/bin/python scripts/audit_mdx.py
-
-# Regression tests and corpus audit for source-derived code/JSX expressions
-.venv/bin/python -m unittest discover -s tests
-.venv/bin/python scripts/audit_mdx.py
-
-# Regression tests and corpus audit for source-derived code/JSX expressions
-.venv/bin/python -m unittest discover -s tests
-.venv/bin/python scripts/audit_mdx.py
-
-# Regression tests and corpus audit for source-derived code/JSX expressions
-.venv/bin/python -m unittest discover -s tests
-.venv/bin/python scripts/audit_mdx.py
 
 After an interrupted build, run `nift build --repair` once and repeat the build. Outputs are written to `public/`; serve the experimental base path `/openai-agents-js/` with a local static server/proxy that strips that prefix (for example nginx `location /openai-agents-js/ { alias /path/to/public/; }`).
 

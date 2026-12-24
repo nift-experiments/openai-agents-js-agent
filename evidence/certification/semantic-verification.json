@@ -9,8 +9,8 @@
   "routes_compared": 1253,
   "classification_counts": {
     "presentation_only": 224,
-    "identical": 1025,
-    "upstream_difference": 4
+    "identical": 1026,
+    "upstream_difference": 3
   },
   "page_results": [
     {
@@ -11084,7 +11084,7 @@
       "route": "openai/agents-realtime/readme/index.html",
       "locale": "en",
       "api": true,
-      "classification": "upstream_difference",
+      "classification": "identical",
       "title_equal": true,
       "upstream_title": "@openai/agents-realtime",
       "nift_title": "@openai/agents-realtime",
@@ -23178,5 +23178,10 @@
       "reason": "TypeDoc generated code-block composition/union ordering/whitespace only; markdown comparison classifies the same files as presentation/ordering"
     }
   ],
-  "review_notes": "Page-level TS API differences were manually inspected and assigned to explicit presentation/upstream categories; original block/token diffs remain in page_results. No public route is missing and Python object-level API inventory is the authoritative symbol/signature semantic check."
+  "review_notes": "TypeScript API comparison is page-level token/structure comparison of rendered blocks against TypeDoc-generated Markdown, not an object-level symbol inventory or AST proof. Reviewed classifications: 99 pages with only TypeDoc code-block composition/union-order/whitespace differences were reclassified presentation_only; deprecation-aside/heading and empty-heading-ID fallback differences are presentation-only; three documented upstream differences remain (CloudflareRealtimeTransportLayer and OpenAIRealtimeWebRTC inherited-member attribution quirks, and the realtime README title @openai/agents vs @openai/agents/realtime).",
+  "raw_classification_counts": {
+    "presentation_only": 224,
+    "identical": 1025,
+    "upstream_difference": 4
+  }
 }

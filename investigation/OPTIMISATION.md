@@ -37,3 +37,7 @@ TypeScript/TypeDoc remains the dominant cold/API cost and keeps the TypeScript t
 ## Certification results (10-repetition campaign, 2026-12-24)
 
 Warm full median 5.68 s (5.41–6.53); no-change 1.40 s; guide edit 3.16 s; translation 2.97 s; SDK docstring/signature 8.26/8.28 s. Added output-stat/hash marker recovery, `--verify-outputs`/`--repair-outputs`, list-parsing/table-renderer/docstring/overload/alias fixes, semantic verification, differential and agent-task harnesses. Raw data: `evidence/benchmarks/certification.json` and `evidence/certification/`.
+
+## Editorial certification results (2026-12-24)
+
+Standard 10-run medians: warm full 5.75 s (5.51–6.49); no-change 1.45 s; guide edit 3.24 s; translation 3.11 s; SDK docstring/signature 8.17/8.46 s. Equivalent process-tree RSS 72.9 MiB vs upstream 3,334.5 MiB. Raw data: `evidence/certification/benchmark-certification.json`.

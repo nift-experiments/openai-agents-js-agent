@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-24",
+  "scope": "Final editorial, numerical-consistency and evidence-reconciliation pass over both published migration reports, repository READMEs and certification documents",
+  "median_policy": {
+    "authoritative": "Arithmetic median of the sorted observations; for n=10 this is the mean of the 5th and 6th values, rounded to three decimals internally and half-up for display. Ranges are min-max; no confidence intervals are claimed.",
+    "corrections": [
+      {
+        "report": "TypeScript",
+        "previous": "warm full 5.83 s (upper-middle observation) and speedup 39.7×",
+        "corrected": "warm full 5.75 s (5.745 raw) and speedup 40.3× vs upstream 231.53 s (231.525 raw)"
+      },
+      {
+        "report": "TypeScript",
+        "previous": "no-change 1.46 s; guide edit 3.25 s; translation 3.13 s",
+        "corrected": "no-change 1.45 s; guide edit 3.24 s; translation 3.11 s"
+      },
+      {
+        "report": "Python",
+        "previous": "headline one-page edit 1.40 s (single scenario) while detailed table showed 1.28 s (upper-middle); translation 1.24 s",
+        "corrected": "one-guide edit 1.26 s median over the 10 repeats; translation 1.22 s; 1.40 s is the single un-repeated scenario retained in raw evidence only"
+      }
+    ]
+  },
+  "memory_policy": {
+    "authoritative": "Equivalent headline comparisons use sampled process-tree RSS for both implementations (upstream tree_max_rss_mib; Nift peak_tree_rss_mb). Sampled cgroup peak delta is a second aggregate cross-check for both. GNU time single-process max RSS is reported separately for Nift and labelled not measured for upstream final warm runs; browser JS heap is client-only and not a build-memory substitute.",
+    "corrections": [
+      {
+        "report": "Both",
+        "previous": "mixed upstream process-tree RSS with Nift GNU-time max RSS and presented as a like-for-like ratio",
+        "corrected": "equivalent process-tree ratios: TS 3,334.5 → 72.9 MiB (45.8× lower), cgroup delta 3,245.8 → 55.4 MiB (58.6× lower); Python 627.3 → 45.4 MiB (13.8× lower), cgroup delta 609.7 → 27.4 MiB (22.2× lower)"
+      },
+      {
+        "report": "Python",
+        "previous": "memory heading ~24 MiB vs ~626 MiB conflicting with 27.1/627.2 rows",
+        "corrected": "heading and table now use equivalent process-tree RSS 627.3 → 45.4 MiB and cgroup delta 609.7 → 27.4 MiB; Nift GNU-time warm RSS 27.15 MiB is labelled separately; upstream GNU-time warm RSS not measured"
+      },
+      {
+        "report": "Both",
+        "previous": "cold-build memory cells missing or left as unexplained dashes",
+        "corrected": "Nift cold GNU-time/tree/cgroup values populated (TS faithful 943.8/2545.9/2358.2 MiB; agent 945.4/2484.3/2295.5 MiB; Python faithful 93.5/612.8/196.0 MiB; agent 93.8/615.1/195.8 MiB); upstream cold marked not measured in final capture with round-two wall reference only"
+      }
+    ]
+  },
+  "semantic_and_content_corrections": [
+    {
+      "report": "TypeScript",
+      "issue": "API semantic headline contained em-dash placeholders and implied Python/object-level comparison",
+      "resolution": "Headline now reports 1,253 English API page-level checks: 1,026 identical, 224 presentation-only, 3 documented upstream differences; TypeDoc markdown 1,253 upstream/1,258 extraction, 1,071 normalized-identical, 182 differing (130 union/line-wrap, 42 reorder/whitespace, 2 upstream inheritance, 8 script-flagged unexpected reviewed as namespace-link/table-pipe/order/deprecation placement). Explicitly page-level token/structure, not object-level inventory/AST proof; Python object-level comparisons stay in the Python report."
+    },
+    {
+      "report": "TypeScript",
+      "issue": "Authored comparison showed 16 unresolved while prose implied all differences classified/resolved",
+      "resolution": "Reviewed 35 English authored routes: 4 identical, 28 presentation-only, 1 intentional home adaptation, 2 genuine unresolved content defects (/extensions/twilio/ and /guides/tracing/ render raw .replace(...) expressions instead of imported example source). Raw diffs retained; defects disclosed as unresolved and not counted as equivalent."
+    },
+    {
+      "report": "Both",
+      "issue": "Differential harness appeared as 'passed 1'",
+      "resolution": "All 14 checks reported explicitly: 9 mutation classes + 5 recovery cases passed (14/14)."
+    },
+    {
+      "report": "Python",
+      "issue": "API semantics wording could be read as formal proof or all-locale coverage",
+      "resolution": "Stated English 252 API pages, 3,102 symbols, 3,136 signatures, 3,016 documented members; 0 missing/extra/kind/semantic signature/semantic docstring differences within normalized-text/section-token method; not an AST/type-checker proof; non-English pages structurally verified only."
+    }
+  ],
+  "infrastructure_and_scope_corrections": [
+    {
+      "issue": "Wording implied dedicated-CPU infrastructure",
+      "resolution": "Reports state two isolated shared-CPU g6-standard-6 Linodes; dedicated-CPU requests were denied by account entitlement and no dedicated claim is made."
+    },
+    {
+      "issue": "Historical anchor exceptions could be confused with broken internal anchors",
+      "resolution": "Reports separate 0 missing internal link targets/anchors from historical preservation exceptions: TS 44 missing upstream IDs across four home pages (11 each; 4 heading IDs), 5,193 additive IDs; Python 1 missing (concepts_1), 2,625 additive IDs and 3 translated heading-sequence warnings."
+    },
+    {
+      "issue": "Upstream cold/install/CI figures could look like final-run measurements",
+      "resolution": "Upstream cold (271.35 s TS / 257.75 s Python), build:ci 41.37 s and install figures are labelled round-two historical references; final upstream captures are ten warm observations. Complete CI runner timing and HMR comparison are marked not measured; verify.py full gate times reported separately (23.69 s TS / 16.35 s Python)."
+    },
+    {
+      "issue": "Peak-RSS descriptions inconsistent",
+      "resolution": "Terminology unified: sampled process-tree RSS (primary equivalent), sampled cgroup peak delta (cross-check), GNU-time single-process max RSS (Nift only), browser JS heap (client-only, not process memory)."
+    }
+  ],
+  "visual_and_discovery": [
+    {
+      "issue": "Reports lacked first-minute headline table and maintenance-model adoption table",
+      "resolution": "Added standard-median headline tables and explicit human/agent maintenance-model recommendations to both reports; retained distinct report identities (TS report vs Python notebook) and existing visual palettes. Fixed Python mobile grid specificity (full-width content on narrow screens) and added a readable mobile summary fallback for the TS pipeline diagram; verified no page-level horizontal overflow or console/request errors at 1440, 900, 390 and 320 px widths."
+    },
+    {
+      "issue": "Nift Labs homepage/catalogue provenance and descriptions",
+      "resolution": "Reviewed both OpenAI site entries: listed, linked, correct page counts (5,153 and 1,173), updated description/date; refreshed generated inventory/homepage and verified unrelated experiment listings remain unchanged."
+    }
+  ]
+}

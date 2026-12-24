@@ -30,7 +30,8 @@
         "nift_links": 20,
         "upstream_unique_hrefs": 20,
         "nift_unique_hrefs": 20
-      }
+      },
+      "reviewed_classification": "presentation_only"
     },
     {
       "route": "extensions/a2a/executor/index.html",
@@ -48,7 +49,8 @@
         "nift_links": 19,
         "upstream_unique_hrefs": 19,
         "nift_unique_hrefs": 19
-      }
+      },
+      "reviewed_classification": "presentation_only"
     },
     {
       "route": "extensions/a2a/index.html",
@@ -66,7 +68,8 @@
         "nift_links": 17,
         "upstream_unique_hrefs": 17,
         "nift_unique_hrefs": 17
-      }
+      },
+      "reviewed_classification": "identical"
     },
     {
       "route": "extensions/ai-sdk/index.html",
@@ -153,7 +156,8 @@
         "nift_links": 11,
         "upstream_unique_hrefs": 11,
         "nift_unique_hrefs": 11
-      }
+      },
+      "reviewed_classification": "presentation_only"
     },
     {
       "route": "extensions/cloudflare/index.html",
@@ -215,7 +219,8 @@
         "nift_links": 1,
         "upstream_unique_hrefs": 1,
         "nift_unique_hrefs": 1
-      }
+      },
+      "reviewed_classification": "presentation_only"
     },
     {
       "route": "extensions/twilio/index.html",
@@ -302,7 +307,8 @@
         "nift_links": 9,
         "upstream_unique_hrefs": 8,
         "nift_unique_hrefs": 8
-      }
+      },
+      "reviewed_classification": "unresolved_content_defect"
     },
     {
       "route": "guides/agents/index.html",
@@ -320,7 +326,8 @@
         "nift_links": 49,
         "upstream_unique_hrefs": 29,
         "nift_unique_hrefs": 29
-      }
+      },
+      "reviewed_classification": "presentation_only"
     },
     {
       "route": "guides/config/index.html",
@@ -338,7 +345,8 @@
         "nift_links": 7,
         "upstream_unique_hrefs": 6,
         "nift_unique_hrefs": 6
-      }
+      },
+      "reviewed_classification": "presentation_only"
     },
     {
       "route": "guides/context/index.html",
@@ -410,7 +418,8 @@
         "nift_links": 9,
         "upstream_unique_hrefs": 8,
         "nift_unique_hrefs": 8
-      }
+      },
+      "reviewed_classification": "presentation_only"
     },
     {
       "route": "guides/guardrails/index.html",
@@ -428,7 +437,8 @@
         "nift_links": 9,
         "upstream_unique_hrefs": 8,
         "nift_unique_hrefs": 8
-      }
+      },
+      "reviewed_classification": "presentation_only"
     },
     {
       "route": "guides/handoffs/index.html",
@@ -500,7 +510,8 @@
         "nift_links": 9,
         "upstream_unique_hrefs": 7,
         "nift_unique_hrefs": 7
-      }
+      },
+      "reviewed_classification": "presentation_only"
     },
     {
       "route": "guides/human-in-the-loop/index.html",
@@ -572,7 +583,8 @@
         "nift_links": 11,
         "upstream_unique_hrefs": 11,
         "nift_unique_hrefs": 11
-      }
+      },
+      "reviewed_classification": "presentation_only"
     },
     {
       "route": "guides/mcp/index.html",
@@ -590,7 +602,8 @@
         "nift_links": 14,
         "upstream_unique_hrefs": 13,
         "nift_unique_hrefs": 13
-      }
+      },
+      "reviewed_classification": "presentation_only"
     },
     {
       "route": "guides/models/index.html",
@@ -608,7 +621,8 @@
         "nift_links": 35,
         "upstream_unique_hrefs": 34,
         "nift_unique_hrefs": 34
-      }
+      },
+      "reviewed_classification": "presentation_only"
     },
     {
       "route": "guides/multi-agent/index.html",
@@ -626,7 +640,8 @@
         "nift_links": 22,
         "upstream_unique_hrefs": 16,
         "nift_unique_hrefs": 16
-      }
+      },
+      "reviewed_classification": "identical"
     },
     {
       "route": "guides/quickstart/index.html",
@@ -703,7 +718,8 @@
         "nift_links": 12,
         "upstream_unique_hrefs": 10,
         "nift_unique_hrefs": 10
-      }
+      },
+      "reviewed_classification": "presentation_only"
     },
     {
       "route": "guides/release/index.html",
@@ -721,7 +737,8 @@
         "nift_links": 5,
         "upstream_unique_hrefs": 5,
         "nift_unique_hrefs": 5
-      }
+      },
+      "reviewed_classification": "identical"
     },
     {
       "route": "guides/results/index.html",
@@ -739,7 +756,8 @@
         "nift_links": 28,
         "upstream_unique_hrefs": 26,
         "nift_unique_hrefs": 26
-      }
+      },
+      "reviewed_classification": "presentation_only"
     },
     {
       "route": "guides/running-agents/index.html",
@@ -811,7 +829,8 @@
         "nift_links": 48,
         "upstream_unique_hrefs": 36,
         "nift_unique_hrefs": 36
-      }
+      },
+      "reviewed_classification": "presentation_only"
     },
     {
       "route": "guides/sandbox-agents/clients/index.html",
@@ -829,7 +848,8 @@
         "nift_links": 1,
         "upstream_unique_hrefs": 1,
         "nift_unique_hrefs": 1
-      }
+      },
+      "reviewed_classification": "presentation_only"
     },
     {
       "route": "guides/sandbox-agents/concepts/index.html",
@@ -906,7 +926,8 @@
         "nift_links": 14,
         "upstream_unique_hrefs": 11,
         "nift_unique_hrefs": 11
-      }
+      },
+      "reviewed_classification": "presentation_only"
     },
     {
       "route": "guides/sandbox-agents/index.html",
@@ -924,7 +945,8 @@
         "nift_links": 5,
         "upstream_unique_hrefs": 5,
         "nift_unique_hrefs": 5
-      }
+      },
+      "reviewed_classification": "presentation_only"
     },
     {
       "route": "guides/sandbox-agents/memory/index.html",
@@ -942,7 +964,8 @@
         "nift_links": 1,
         "upstream_unique_hrefs": 1,
         "nift_unique_hrefs": 1
-      }
+      },
+      "reviewed_classification": "presentation_only"
     },
     {
       "route": "guides/schemas/index.html",
@@ -1005,7 +1028,8 @@
         "nift_links": 0,
         "upstream_unique_hrefs": 0,
         "nift_unique_hrefs": 0
-      }
+      },
+      "reviewed_classification": "presentation_only"
     },
     {
       "route": "guides/sessions/index.html",
@@ -1023,7 +1047,8 @@
         "nift_links": 5,
         "upstream_unique_hrefs": 5,
         "nift_unique_hrefs": 5
-      }
+      },
+      "reviewed_classification": "presentation_only"
     },
     {
       "route": "guides/streaming/index.html",
@@ -1041,7 +1066,8 @@
         "nift_links": 7,
         "upstream_unique_hrefs": 6,
         "nift_unique_hrefs": 6
-      }
+      },
+      "reviewed_classification": "presentation_only"
     },
     {
       "route": "guides/testing/index.html",
@@ -1059,7 +1085,8 @@
         "nift_links": 24,
         "upstream_unique_hrefs": 21,
         "nift_unique_hrefs": 21
-      }
+      },
+      "reviewed_classification": "presentation_only"
     },
     {
       "route": "guides/tools/index.html",
@@ -1077,7 +1104,8 @@
         "nift_links": 40,
         "upstream_unique_hrefs": 32,
         "nift_unique_hrefs": 32
-      }
+      },
+      "reviewed_classification": "presentation_only"
     },
     {
       "route": "guides/tracing/index.html",
@@ -1159,7 +1187,8 @@
         "nift_links": 22,
         "upstream_unique_hrefs": 22,
         "nift_unique_hrefs": 21
-      }
+      },
+      "reviewed_classification": "unresolved_content_defect"
     },
     {
       "route": "guides/troubleshooting/index.html",
@@ -1177,7 +1206,8 @@
         "nift_links": 3,
         "upstream_unique_hrefs": 3,
         "nift_unique_hrefs": 3
-      }
+      },
+      "reviewed_classification": "identical"
     },
     {
       "route": "guides/voice-agents/build/index.html",
@@ -1254,7 +1284,8 @@
         "nift_links": 17,
         "upstream_unique_hrefs": 15,
         "nift_unique_hrefs": 15
-      }
+      },
+      "reviewed_classification": "presentation_only"
     },
     {
       "route": "guides/voice-agents/index.html",
@@ -1325,7 +1356,8 @@
         "nift_links": 11,
         "upstream_unique_hrefs": 8,
         "nift_unique_hrefs": 8
-      }
+      },
+      "reviewed_classification": "presentation_only"
     },
     {
       "route": "guides/voice-agents/quickstart/index.html",
@@ -1437,7 +1469,8 @@
         "nift_links": 20,
         "upstream_unique_hrefs": 20,
         "nift_unique_hrefs": 20
-      }
+      },
+      "reviewed_classification": "presentation_only"
     },
     {
       "route": "guides/voice-agents/transport/index.html",
@@ -1514,7 +1547,8 @@
         "nift_links": 10,
         "upstream_unique_hrefs": 10,
         "nift_unique_hrefs": 10
-      }
+      },
+      "reviewed_classification": "presentation_only"
     },
     {
       "route": "index.html",
@@ -1676,27 +1710,215 @@
         "nift_links": 18,
         "upstream_unique_hrefs": 19,
         "nift_unique_hrefs": 14
-      }
+      },
+      "reviewed_classification": "intentional_adaptation"
     }
   ],
   "api_object_summary": null,
   "unresolved_differences": [
-    "extensions/ai-sdk/index.html",
-    "extensions/cloudflare/index.html",
     "extensions/twilio/index.html",
-    "guides/context/index.html",
-    "guides/handoffs/index.html",
-    "guides/human-in-the-loop/index.html",
-    "guides/quickstart/index.html",
-    "guides/running-agents/index.html",
-    "guides/sandbox-agents/concepts/index.html",
-    "guides/schemas/index.html",
-    "guides/tracing/index.html",
-    "guides/voice-agents/build/index.html",
-    "guides/voice-agents/index.html",
-    "guides/voice-agents/quickstart/index.html",
-    "guides/voice-agents/transport/index.html",
-    "index.html"
+    "guides/tracing/index.html"
   ],
-  "unresolved_count": 16
+  "unresolved_count": 2,
+  "raw_classification_counts": {
+    "presentation_only": 15,
+    "identical": 4,
+    "different": 15,
+    "title_differ": 1
+  },
+  "reviewed_classification_counts": {
+    "presentation_only": 28,
+    "identical": 4,
+    "unresolved_content_defect": 2,
+    "intentional_adaptation": 1
+  },
+  "review_classifications": [
+    {
+      "route": "extensions/a2a/client/index.html",
+      "raw_classification": "presentation_only",
+      "reviewed_classification": "presentation_only",
+      "reason": "page-blocks classified presentation-only by token/order check (same technical content)"
+    },
+    {
+      "route": "extensions/a2a/executor/index.html",
+      "raw_classification": "presentation_only",
+      "reviewed_classification": "presentation_only",
+      "reason": "page-blocks classified presentation-only by token/order check (same technical content)"
+    },
+    {
+      "route": "extensions/ai-sdk/index.html",
+      "raw_classification": "different",
+      "reviewed_classification": "presentation_only",
+      "reason": "code-block line wrapping/whitespace differs; non-whitespace example text matches"
+    },
+    {
+      "route": "extensions/cloudflare/index.html",
+      "raw_classification": "different",
+      "reviewed_classification": "presentation_only",
+      "reason": "TypeDoc/Shiki code-block line wrapping/whitespace/composition differs; non-whitespace example text matches (callout labels also omitted by Nift markup)"
+    },
+    {
+      "route": "extensions/twilio/index.html",
+      "raw_classification": "different",
+      "reviewed_classification": "unresolved_content_defect",
+      "reason": "Nift renders the JSX raw-import .replace(...) expression literally in a code block instead of the imported example source after @ts-expect-error removal; genuine content defect, not resolved"
+    },
+    {
+      "route": "guides/agents/index.html",
+      "raw_classification": "presentation_only",
+      "reviewed_classification": "presentation_only",
+      "reason": "page-blocks classified presentation-only by token/order check (same technical content)"
+    },
+    {
+      "route": "guides/config/index.html",
+      "raw_classification": "presentation_only",
+      "reviewed_classification": "presentation_only",
+      "reason": "page-blocks classified presentation-only by token/order check (same technical content)"
+    },
+    {
+      "route": "guides/context/index.html",
+      "raw_classification": "different",
+      "reviewed_classification": "presentation_only",
+      "reason": "callout content present; Nift omits the separate Note/Caution title label in extracted blocks"
+    },
+    {
+      "route": "guides/guardrails/index.html",
+      "raw_classification": "presentation_only",
+      "reviewed_classification": "presentation_only",
+      "reason": "page-blocks classified presentation-only by token/order check (same technical content)"
+    },
+    {
+      "route": "guides/handoffs/index.html",
+      "raw_classification": "different",
+      "reviewed_classification": "presentation_only",
+      "reason": "callout content present; Nift omits the separate Note/Caution title label in extracted blocks"
+    },
+    {
+      "route": "guides/human-in-the-loop/index.html",
+      "raw_classification": "different",
+      "reviewed_classification": "presentation_only",
+      "reason": "callout content present; Nift omits the separate Note/Caution title label in extracted blocks"
+    },
+    {
+      "route": "guides/mcp/index.html",
+      "raw_classification": "presentation_only",
+      "reviewed_classification": "presentation_only",
+      "reason": "page-blocks classified presentation-only by token/order check (same technical content)"
+    },
+    {
+      "route": "guides/models/index.html",
+      "raw_classification": "presentation_only",
+      "reviewed_classification": "presentation_only",
+      "reason": "page-blocks classified presentation-only by token/order check (same technical content)"
+    },
+    {
+      "route": "guides/quickstart/index.html",
+      "raw_classification": "different",
+      "reviewed_classification": "presentation_only",
+      "reason": "code-block line wrapping/whitespace differs; non-whitespace example text matches"
+    },
+    {
+      "route": "guides/results/index.html",
+      "raw_classification": "presentation_only",
+      "reviewed_classification": "presentation_only",
+      "reason": "page-blocks classified presentation-only by token/order check (same technical content)"
+    },
+    {
+      "route": "guides/running-agents/index.html",
+      "raw_classification": "different",
+      "reviewed_classification": "presentation_only",
+      "reason": "callout content present; Nift omits the separate Note/Caution title label in extracted blocks"
+    },
+    {
+      "route": "guides/sandbox-agents/clients/index.html",
+      "raw_classification": "presentation_only",
+      "reviewed_classification": "presentation_only",
+      "reason": "page-blocks classified presentation-only by token/order check (same technical content)"
+    },
+    {
+      "route": "guides/sandbox-agents/concepts/index.html",
+      "raw_classification": "different",
+      "reviewed_classification": "presentation_only",
+      "reason": "Astro content-hash image URL rewritten to copied local source asset harness_with_compute.png; path-only difference"
+    },
+    {
+      "route": "guides/sandbox-agents/index.html",
+      "raw_classification": "presentation_only",
+      "reviewed_classification": "presentation_only",
+      "reason": "page-blocks classified presentation-only by token/order check (same technical content)"
+    },
+    {
+      "route": "guides/sandbox-agents/memory/index.html",
+      "raw_classification": "presentation_only",
+      "reviewed_classification": "presentation_only",
+      "reason": "page-blocks classified presentation-only by token/order check (same technical content)"
+    },
+    {
+      "route": "guides/schemas/index.html",
+      "raw_classification": "different",
+      "reviewed_classification": "presentation_only",
+      "reason": "callout content present; Nift omits the separate Note/Caution title label in extracted blocks"
+    },
+    {
+      "route": "guides/sessions/index.html",
+      "raw_classification": "presentation_only",
+      "reviewed_classification": "presentation_only",
+      "reason": "page-blocks classified presentation-only by token/order check (same technical content)"
+    },
+    {
+      "route": "guides/streaming/index.html",
+      "raw_classification": "presentation_only",
+      "reviewed_classification": "presentation_only",
+      "reason": "page-blocks classified presentation-only by token/order check (same technical content)"
+    },
+    {
+      "route": "guides/testing/index.html",
+      "raw_classification": "presentation_only",
+      "reviewed_classification": "presentation_only",
+      "reason": "page-blocks classified presentation-only by token/order check (same technical content)"
+    },
+    {
+      "route": "guides/tools/index.html",
+      "raw_classification": "presentation_only",
+      "reviewed_classification": "presentation_only",
+      "reason": "page-blocks classified presentation-only by token/order check (same technical content)"
+    },
+    {
+      "route": "guides/tracing/index.html",
+      "raw_classification": "different",
+      "reviewed_classification": "unresolved_content_defect",
+      "reason": "Nift renders the JSX raw-import .replace(...) expression literally in a code block instead of the imported example source after @ts-expect-error removal; genuine content defect, not resolved"
+    },
+    {
+      "route": "guides/voice-agents/build/index.html",
+      "raw_classification": "different",
+      "reviewed_classification": "presentation_only",
+      "reason": "callout content present; Nift omits the separate Note/Caution title label in extracted blocks"
+    },
+    {
+      "route": "guides/voice-agents/index.html",
+      "raw_classification": "different",
+      "reviewed_classification": "presentation_only",
+      "reason": "callout content present; Nift omits the separate Note/Caution title label in extracted blocks"
+    },
+    {
+      "route": "guides/voice-agents/quickstart/index.html",
+      "raw_classification": "different",
+      "reviewed_classification": "presentation_only",
+      "reason": "TypeDoc/Shiki code-block line wrapping/whitespace/composition differs; non-whitespace example text matches (callout labels also omitted by Nift markup)"
+    },
+    {
+      "route": "guides/voice-agents/transport/index.html",
+      "raw_classification": "different",
+      "reviewed_classification": "presentation_only",
+      "reason": "callout content present; Nift omits the separate Note/Caution title label in extracted blocks"
+    },
+    {
+      "route": "index.html",
+      "raw_classification": "title_differ",
+      "reviewed_classification": "intentional_adaptation",
+      "reason": "Nift home is an intentional custom layout/title (OpenAI Agents SDK vs upstream OpenAI Agents SDK TypeScript) with source code samples retained and an independent-project disclaimer; not claimed as upstream home parity"
+    }
+  ],
+  "review_notes": "English authored routes only (35 TS / 41 Python). Raw page-block differences preserved; reviewed classifications distinguish presentation-only differences, intentional home adaptation, and genuine unresolved content defects. Non-English locales are covered by structural verification and heading warnings, not full semantic block comparison."
 }

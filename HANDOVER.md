@@ -328,3 +328,7 @@ Prefer documented Nift behaviour and the existing project structure over guessin
 ## Certification campaign — 2026-12-24
 
 Final certification complete. See `investigation/CERTIFICATION.md`, `investigation/STATUS.md`, `evidence/certification/`, README measured results, and `scripts/verify_semantics.py` / `scripts/differential_build.py` / `scripts/agent_tasks.py`. Nift v4.20.0 final warm median 5.68 s (10 repeats), cold 45.83 s, verification 0 issues; `scripts/build.py --verify-outputs/--repair-outputs` validate/repair output; `investigation/CI-PILOT.md` and `examples/github-actions/nift-parallel-docs.yml` provide the non-authoritative pilot workflow.
+
+## Editorial certification — 2026-12-24
+
+Final editorial/evidence pass completed from canonical data. Warm full median 5.75 s vs 231.53 s upstream (40.3×); standard medians, equivalent memory metrics, semantic method boundaries and residuals are documented in `investigation/CERTIFICATION.md`, `investigation/KNOWN-DIVERGENCES.md`, README and lab report. TS authored pages `/extensions/twilio/` and `/guides/tracing/` have a disclosed raw-`.replace(...)` code defect; Python historical `concepts_1` and TS home anchor exceptions are disclosed separately from zero broken internal anchors.

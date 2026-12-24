@@ -75,7 +75,7 @@
     "exports": {
       "sitemap.xml": 665562,
       "llms.txt": 167946,
-      "llms-full.txt": 2874539,
+      "llms-full.txt": 2875447,
       "sitemap_urls": 5152
     },
     "url_contract": {
@@ -206,6 +206,6 @@
   "warnings": [
     "633 API pages have short text; first: ['/ja/openai/agents/functions/getdefaultmodel/', '/ja/openai/agents/functions/getglobaltraceprovider/', '/ja/openai/agents/functions/resetcurrentspan/', '/ja/openai/agents/functions/starttraceexportloop/', '/ja/openai/agents/interfaces/mcpcalltooloptions/']"
   ],
-  "seconds": 24.346,
+  "seconds": 12.226,
   "passed": true
 }

@@ -4,8 +4,8 @@
   "locales": [
     "en"
   ],
-  "upstream_root": "upstream-js/docs/dist",
-  "nift_root": "repos/openai-agents-js-agent/public",
+  "upstream_root": "/home/nick/Repositories/nift/nift-experiments/openai-agents-js/upstream/docs/dist",
+  "nift_root": "public",
   "routes_compared": 1253,
   "classification_counts": {
     "presentation_only": 224,
@@ -23181,7 +23181,7 @@
   "review_notes": "TypeScript API comparison is page-level token/structure comparison of rendered blocks against TypeDoc-generated Markdown, not an object-level symbol inventory or AST proof. Reviewed classifications: 99 pages with only TypeDoc code-block composition/union-order/whitespace differences were reclassified presentation_only; deprecation-aside/heading and empty-heading-ID fallback differences are presentation-only; three documented upstream differences remain (CloudflareRealtimeTransportLayer and OpenAIRealtimeWebRTC inherited-member attribution quirks, and the realtime README title @openai/agents vs @openai/agents/realtime).",
   "raw_classification_counts": {
     "presentation_only": 224,
-    "identical": 1025,
-    "upstream_difference": 4
+    "identical": 1026,
+    "upstream_difference": 3
   }
 }

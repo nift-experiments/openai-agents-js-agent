@@ -248,6 +248,94 @@ def normalize_steps_markdown(text: str) -> str:
     return "\n".join(out)
 
 
+
+_JS_IDENT = r"[A-Za-z_$][\w$]*"
+_BARE_CODE_EXPR_RE = re.compile(rf"^{_JS_IDENT}$")
+_RAW_REPLACE_RE = re.compile(rf"^({_JS_IDENT})\s*\.\s*replace\s*\(")
+
+
+def _parse_js_regex_literal(src: str, pos: int) -> tuple[str, str, int]:
+    """Parse a JavaScript regex literal at src[pos] == '/' without executing JS."""
+    if pos >= len(src) or src[pos] != "/":
+        raise ValueError("expected JavaScript regex literal")
+    i = pos + 1
+    out = []
+    escaped = False
+    in_class = False
+    while i < len(src):
+        ch = src[i]
+        if escaped:
+            out.append(ch)
+            escaped = False
+            i += 1
+            continue
+        if ch == "\\":
+            out.append(ch)
+            escaped = True
+            i += 1
+            continue
+        if ch == "[":
+            in_class = True
+            out.append(ch)
+            i += 1
+            continue
+        if ch == "]":
+            in_class = False
+            out.append(ch)
+            i += 1
+            continue
+        if ch == "/" and not in_class:
+            pattern = "".join(out)
+            i += 1
+            flags = ""
+            while i < len(src) and src[i].isalpha():
+                flags += src[i]
+                i += 1
+            return pattern, flags, i
+        if ch in "\r\n":
+            raise ValueError("newline in JavaScript regex literal")
+        out.append(ch)
+        i += 1
+    raise ValueError("unterminated JavaScript regex literal")
+
+
+def _parse_js_string_literal(src: str, pos: int) -> tuple[str, int]:
+    """Parse a single/double-quoted JS string literal with a small fixed escape set."""
+    if pos >= len(src) or src[pos] not in ("'", '"'):
+        raise ValueError("expected JavaScript string literal")
+    quote = src[pos]
+    i = pos + 1
+    out = []
+    simple = {"n": "\n", "r": "\r", "t": "\t", "b": "\b", "f": "\f", "v": "\v", "0": "\0", "\\": "\\", "'": "'", '"': '"'}
+    while i < len(src):
+        ch = src[i]
+        if ch == quote:
+            return "".join(out), i + 1
+        if ch in "\r\n":
+            raise ValueError("newline in JavaScript string literal")
+        if ch == "\\":
+            i += 1
+            if i >= len(src):
+                raise ValueError("unterminated JavaScript string literal")
+            esc = src[i]
+            if esc in simple:
+                out.append(simple[esc])
+                i += 1
+                continue
+            if esc == "x" and i + 2 < len(src):
+                out.append(chr(int(src[i + 1 : i + 3], 16)))
+                i += 3
+                continue
+            if esc == "u" and i + 4 < len(src):
+                out.append(chr(int(src[i + 1 : i + 5], 16)))
+                i += 5
+                continue
+            raise ValueError(f"unsupported JavaScript string escape: \\{esc}")
+        out.append(ch)
+        i += 1
+    raise ValueError("unterminated JavaScript string literal")
+
+
 class MDXRenderer:
     COMPONENTS = ("Hero", "Tabs", "TabItem", "Aside", "Steps", "LinkCard", "Code", "Fragment")
 
@@ -287,6 +375,62 @@ class MDXRenderer:
         self.blocks[token] = block_html
         return f"\n\n{token}\n\n"
 
+    def render_code_expression(self, raw_expr: str) -> str:
+        """Resolve a restricted MDX code attribute expression without JS evaluation.
+
+        Supported source-derived forms:
+        - an imported raw identifier (resolved inside upstream_root);
+        - IDENT.replace(/regex/flags, 'replacement') for documented example
+          preprocessing (e.g. stripping @ts-expect-error comments).
+        Any other expression is rejected rather than rendered literally.
+        """
+        expr = raw_expr.strip()
+        if _BARE_CODE_EXPR_RE.fullmatch(expr):
+            return self.raw_import(expr)
+        m = _RAW_REPLACE_RE.match(expr)
+        if not m:
+            raise ValueError(f"Unsupported MDX code expression in {self.source_path}: {expr[:160]}")
+        ident = m.group(1)
+        pos = m.end()
+        n = len(expr)
+        while pos < n and expr[pos].isspace():
+            pos += 1
+        pattern, flags, pos = _parse_js_regex_literal(expr, pos)
+        while pos < n and expr[pos].isspace():
+            pos += 1
+        if pos >= n or expr[pos] != ",":
+            raise ValueError(f"Expected comma in MDX code expression in {self.source_path}")
+        pos += 1
+        while pos < n and expr[pos].isspace():
+            pos += 1
+        replacement, pos = _parse_js_string_literal(expr, pos)
+        while pos < n and expr[pos].isspace():
+            pos += 1
+        if pos < n and expr[pos] == ",":
+            pos += 1
+            while pos < n and expr[pos].isspace():
+                pos += 1
+        if pos >= n or expr[pos] != ")":
+            raise ValueError(f"Expected closing ')' in MDX code expression in {self.source_path}")
+        pos += 1
+        if expr[pos:].strip():
+            raise ValueError(f"Unexpected trailing tokens in MDX code expression in {self.source_path}")
+        if "y" in flags or "d" in flags or "v" in flags:
+            raise ValueError(f"Unsupported JavaScript regex flags in {self.source_path}: {flags}")
+        re_flags = 0
+        if "i" in flags:
+            re_flags |= re.I
+        if "m" in flags:
+            re_flags |= re.M
+        if "s" in flags:
+            re_flags |= re.S
+        try:
+            compiled = re.compile(pattern.replace("\\/", "/"), re_flags)
+        except re.error as exc:
+            raise ValueError(f"Unsupported JavaScript regex in {self.source_path}: {exc}") from exc
+        source = self.raw_import(ident)
+        return compiled.sub(lambda _m: replacement, source, count=0 if "g" in flags else 1)
+
     def render_code(self, attrs: dict[str, str | bool], inner: str = "") -> str:
         lang = str(attrs.get("lang") or attrs.get("language") or "typescript")
         title = attrs.get("title")
@@ -302,7 +446,7 @@ class MDXRenderer:
             elif name in self.defaults:
                 code = self.raw_import(name)
             else:
-                code = name
+                code = self.render_code_expression(name)
         if code is None:
             code = inner.strip("\n")
         meta = attrs.get("meta")

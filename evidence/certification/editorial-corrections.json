@@ -50,7 +50,7 @@
     {
       "report": "TypeScript",
       "issue": "Authored comparison showed 16 unresolved while prose implied all differences classified/resolved",
-      "resolution": "Reviewed 35 English authored routes: 4 identical, 28 presentation-only, 1 intentional home adaptation, 2 genuine unresolved content defects (/extensions/twilio/ and /guides/tracing/ render raw .replace(...) expressions instead of imported example source). Raw diffs retained; defects disclosed as unresolved and not counted as equivalent."
+      "resolution": "Reviewed 35 English authored routes originally reported as 4 identical, 15 presentation-only, 15 different, 1 title difference. Later TypeScript correctness follow-up fixed the two genuine raw-import .replace(...) renderer defects. Final reviewed state: 4 identical, 30 presentation-only, 1 intentional home adaptation, 0 unresolved content defects; raw diffs are retained in evidence."
     },
     {
       "report": "Both",
@@ -90,5 +90,34 @@
       "issue": "Nift Labs homepage/catalogue provenance and descriptions",
       "resolution": "Reviewed both OpenAI site entries: listed, linked, correct page counts (5,153 and 1,173), updated description/date; refreshed generated inventory/homepage and verified unrelated experiment listings remain unchanged."
     }
-  ]
+  ],
+  "typescript_raw_import_fix": {
+    "scope": "Narrow follow-up correctness campaign on both TypeScript migrations before external outreach",
+    "defects": [
+      "/extensions/twilio/ and /guides/tracing/ (all four locales) rendered raw JSX expressions such as twilioBasicExample.replace(...) in code blocks instead of imported source examples."
+    ],
+    "fix": "MDXRenderer now parses a restricted, non-evaluating raw-import expression grammar: bare imported raw identifiers plus IDENT.replace(/regex/flags, string) with fixed JavaScript escape/flag support. Import resolution stays inside upstream/, unsupported expressions raise an error rather than render literally, and syntax highlighting/escaping use the existing Pygments path. Cache invalidation continues to hash mdrender.py, prepare.py, MDX sources and imported raw files.",
+    "tests": "Permanent regression tests in both TS repos (9 tests: multiline and inline replace, directive removal, syntax highlighting/escaping, plain raw imports, import path containment, rejection of unsupported expressions, actual Twilio/Tracing all-locale pages, corpus-wide code-expression and fence audit, renderer/import cache-hash dependencies) plus scripts/audit_mdx.py (136 MDX files / 5,153 HTML pages).",
+    "revalidation": {
+      "clean_builds": "Passed locally for faithful and agent; Nift v4.20.0; outputs 5,153 HTML pages/5,164 and 5,166 files.",
+      "incremental_builds": "Passed from pre-fix built state; exactly 13 changed files each: 8 Twilio/Tracing locale pages, llms-full.txt, 4 search JSON files.",
+      "incremental_vs_clean": "Full public content hashes identical after incremental fix build and fresh clean build for both TS repos.",
+      "verify": "scripts/verify.py passed with 0 issues for both; route/link/anchor checks unchanged, llms-full size updated to 2,875,447 bytes.",
+      "authored_comparison": "Fresh upstream docs build at pinned commit + semantic_verify.py: 35 English authored routes: 4 identical, 30 presentation-only, 1 intentional home adaptation, 0 unresolved content defects.",
+      "api_comparison": "Fresh comparison against pinned upstream TypeDoc output: 1,253 English API routes: 1,026 identical, 224 presentation-only, 3 documented upstream differences; 0 unresolved.",
+      "anchors": "Fresh anchor comparison unchanged: 44 historical home UI/tab IDs absent across 4 routes, 5,193 additive IDs; 0 broken internal anchors in verify.py.",
+      "browser": "Chromium Playwright check of 16 corrected pages (2 repos × 4 locales × 2 routes): expected code present, highlighted spans present, no raw replace expression or @ts-expect-error, no console/page/request errors.",
+      "benchmarks": "Historical benchmark evidence retained unchanged with original provenance; no material workload change, so the 10-run publication benchmark campaign was not rerun."
+    },
+    "evidence": [
+      "evidence/cert/ts-authored-en.json",
+      "evidence/cert/ts-agent-authored-en.json",
+      "evidence/cert/ts-api-en.json",
+      "evidence/cert/ts-agent-api-en.json",
+      "evidence/cert/ts-anchors.json",
+      "evidence/cert/ts-agent-anchors.json",
+      "evidence/cert/ts-fix-browser-check.json",
+      "evidence/cert/ts-fix-revalidation.json"
+    ]
+  }
 }

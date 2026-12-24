@@ -1,0 +1,184 @@
+{
+  "generated": "2026-12-24T00:00:00Z",
+  "scope": "Narrow TypeScript raw-import renderer correctness fix; no benchmark rerun",
+  "environment": {
+    "nift": "v4.20.0",
+    "nift_sha256": "5ad21fd3eb4346be7e91ab160e75ee284c76de317036e3c7f96da50ee91a0d31",
+    "upstream_rebuild": "pinned commit 61d98448a633532b1f3b70665a189895bec49e0c; Node v24.24.0; pnpm 12.29.0; local upstream build:ci + docs:build",
+    "nift_build_environment": "local revalidation host; Python 3.14.4 venv; Node v22.22.1; Nift v4.20.0 binary",
+    "note": "Benchmark figures remain the prior 10-run shared-CPU Linode certification; local revalidation timings are not substituted for headline benchmarks."
+  },
+  "repos": {
+    "openai-agents-js": {
+      "unit_tests": {
+        "command": ".venv/bin/python -m unittest discover -s tests",
+        "passed": 9,
+        "failed": 0
+      },
+      "mdx_audit": {
+        "mdx_files": 136,
+        "html_pages": 5153,
+        "errors": [],
+        "passed": true
+      },
+      "incremental_fix_build": {
+        "changed_files": 13,
+        "changed": [
+          "extensions/twilio/index.html",
+          "guides/tracing/index.html",
+          "ja/extensions/twilio/index.html",
+          "ja/guides/tracing/index.html",
+          "ko/extensions/twilio/index.html",
+          "ko/guides/tracing/index.html",
+          "llms-full.txt",
+          "search/en.json",
+          "search/ja.json",
+          "search/ko.json",
+          "search/zh.json",
+          "zh/extensions/twilio/index.html",
+          "zh/guides/tracing/index.html"
+        ],
+        "full_public_manifest_sha256": "93e55539a45a49ef74b478af98786d25673be6ae403115cb1af139ccfccfb8bb"
+      },
+      "clean_build": {
+        "html_pages": 5153,
+        "full_public_manifest_sha256": "93e55539a45a49ef74b478af98786d25673be6ae403115cb1af139ccfccfb8bb"
+      },
+      "incremental_vs_clean_identical": true,
+      "verification": {
+        "passed": true,
+        "issues": [],
+        "warnings": 1,
+        "routes": {
+          "expected": 5153,
+          "actual": 5153,
+          "missing": 0,
+          "extra": 0
+        },
+        "links_missing_targets": 0,
+        "links_missing_anchors": 0,
+        "llms_full_bytes": 2875447,
+        "local_revalidation_seconds": 12.259,
+        "historical_certification_seconds": 23.69
+      },
+      "semantic_authored": {
+        "classification_counts": {
+          "identical": 4,
+          "presentation_only": 30,
+          "intentional_adaptation": 1,
+          "unresolved_content_defect": 0
+        },
+        "unresolved_count": 0
+      },
+      "semantic_api": {
+        "routes_compared": 1253,
+        "identical": 1026,
+        "presentation_only": 224,
+        "upstream_difference": 3,
+        "unresolved_count": 0
+      },
+      "historical_anchors": {
+        "routes_with_missing_anchors": 4,
+        "missing_ids_total": 44,
+        "extra_ids_total": 5193
+      },
+      "browser_chromium": {
+        "pages_checked": 8,
+        "passed": 8,
+        "screenshots": [
+          "twilio",
+          "tracing"
+        ],
+        "raw_expression_leaks": 0
+      },
+      "benchmark_evidence_unchanged": true,
+      "benchmark_cert_sha256": "f8e228c13bd6c0bcdc2fdeeb21a9949c8f078d13cc8363d66051995ca6d12349"
+    },
+    "openai-agents-js-agent": {
+      "unit_tests": {
+        "command": ".venv/bin/python -m unittest discover -s tests",
+        "passed": 9,
+        "failed": 0
+      },
+      "mdx_audit": {
+        "mdx_files": 136,
+        "html_pages": 5153,
+        "errors": [],
+        "passed": true
+      },
+      "incremental_fix_build": {
+        "changed_files": 13,
+        "changed": [
+          "extensions/twilio/index.html",
+          "guides/tracing/index.html",
+          "ja/extensions/twilio/index.html",
+          "ja/guides/tracing/index.html",
+          "ko/extensions/twilio/index.html",
+          "ko/guides/tracing/index.html",
+          "llms-full.txt",
+          "search/en.json",
+          "search/ja.json",
+          "search/ko.json",
+          "search/zh.json",
+          "zh/extensions/twilio/index.html",
+          "zh/guides/tracing/index.html"
+        ],
+        "full_public_manifest_sha256": "fef91158e4f38b4431f0fda6dff5972612f937ec74cd927b57245307cacefa14"
+      },
+      "clean_build": {
+        "html_pages": 5153,
+        "full_public_manifest_sha256": "fef91158e4f38b4431f0fda6dff5972612f937ec74cd927b57245307cacefa14"
+      },
+      "incremental_vs_clean_identical": true,
+      "verification": {
+        "passed": true,
+        "issues": [],
+        "warnings": 1,
+        "routes": {
+          "expected": 5153,
+          "actual": 5153,
+          "missing": 0,
+          "extra": 0
+        },
+        "links_missing_targets": 0,
+        "links_missing_anchors": 0,
+        "llms_full_bytes": 2875447,
+        "local_revalidation_seconds": 12.226,
+        "historical_certification_seconds": 24.346
+      },
+      "semantic_authored": {
+        "classification_counts": {
+          "identical": 4,
+          "presentation_only": 30,
+          "intentional_adaptation": 1,
+          "unresolved_content_defect": 0
+        },
+        "unresolved_count": 0
+      },
+      "semantic_api": {
+        "routes_compared": 1253,
+        "identical": 1026,
+        "presentation_only": 224,
+        "upstream_difference": 3,
+        "unresolved_count": 0
+      },
+      "historical_anchors": {
+        "routes_with_missing_anchors": 4,
+        "missing_ids_total": 44,
+        "extra_ids_total": 5193
+      },
+      "browser_chromium": {
+        "pages_checked": 8,
+        "passed": 8,
+        "screenshots": [
+          "twilio",
+          "tracing"
+        ],
+        "raw_expression_leaks": 0
+      },
+      "benchmark_evidence_unchanged": true,
+      "benchmark_cert_sha256": "eaf944fb85a2bdf0b81f55da3633d8f2e84b1bbf4b497cced8b1ce1a13c75316"
+    }
+  },
+  "all_passed": true
+}

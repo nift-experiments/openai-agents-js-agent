@@ -4,8 +4,8 @@
   "locales": [
     "en"
   ],
-  "upstream_root": "upstream-js/docs/dist",
-  "nift_root": "repos/openai-agents-js-agent/public",
+  "upstream_root": "/home/nick/Repositories/nift/nift-experiments/openai-agents-js/upstream/docs/dist",
+  "nift_root": "public",
   "routes_compared": 35,
   "classification_counts": {
     "presentation_only": 15,
@@ -258,7 +258,7 @@
             "[\"heading\", 2, \"setup\", \"Setup\"]",
             "[\"ol\", [\"Make sure you have a Twilio account and a Twilio phone number.\", \"Set up a server that authenticates requests from Twilio. If you are developing locally, you will need to configure a local tunnel like ngrok or Cloudflare Tunnel to make your local server accessible to Twilio. The server must validate X-Twilio-Signature on both the incoming call webhook and the WebSocket upgrade before creating a transport or connecting to OpenAI. Use the official Twilio request validator , the account's primary Auth Token, and a configured public URL. Do not derive that URL from request Host or forwarded headers. TwilioRealtimeTransportLayer receives an already authenticated WebSocket; the adapter does not authenticate HTTP requests.\", \"Install the Twilio adapter by installing the extensions package:\", \"Import the adapter and model to connect to your RealtimeSession :\"]]",
             "[\"code\", \"npm install @openai/agents-extensions\"]",
-            "[\"code\", \"twilioBasicExample.replace(\\n       /\\\\n\\\\s+\\\\/\\\\/ @ts-expect-error - this is not defined/g,\\n       '',\\n     )\"]",
+            "[\"code\", \"import { TwilioRealtimeTransportLayer } from '@openai/agents-extensions';\\nimport { RealtimeAgent, RealtimeSession } from '@openai/agents/realtime';\\n\\nconst agent = new RealtimeAgent({\\n  name: 'My Agent',\\n});\\n\\n// Authenticate the HTTP webhook and WebSocket upgrade in your server first.\\n// Create a new transport mechanism that will bridge the connection between Twilio and\\n// the OpenAI Realtime API.\\nconst twilioTransport = new TwilioRealtimeTransportLayer({\\n  twilioWebSocket: websocketConnection,\\n});\\n\\nconst session = new RealtimeSession(agent, {\\n  // set your own transport\\n  transport: twilioTransport,\\n});\"]",
             "[\"ol\", [\"Connect your RealtimeSession to Twilio:\"]]",
             "[\"code\", \"import type { RealtimeSession } from '@openai/agents/realtime';\\n\\n// Connect only after the server has authenticated the Twilio WebSocket upgrade.\\nasync function connectAuthenticatedSession(\\n  session: RealtimeSession,\\n  apiKey: string,\\n) {\\n  await session.connect({ apiKey });\\n}\"]",
             "[\"paragraph\", \"Any event and behavior that you would expect from a RealtimeSession will work as expected including tool calls, guardrails, and more. Read the Voice agents guide for more information on how to use the RealtimeSession with voice agents.\"]",
@@ -290,7 +290,7 @@
               "count": 1
             },
             {
-              "token": "<code:twilioBasicExample.replace( /\\n\\s+\\/\\/ @ts-expect-error - this is not defined/g, '', )>",
+              "token": "<code:import { TwilioRealtimeTransportLayer } from '@openai/agents-extensions'; import { RealtimeAgent, RealtimeSession } from '@openai/agents/realtime'; const agent = new RealtimeAgent({ name: 'My Agent', }); // Authenticate the HTTP webhook and WebSocket upgrade in your server first. // Create a new transport mechanism that will bridge the connection between Twilio and // the OpenAI Realtime API. const twilioTransport = new TwilioRealtimeTransportLayer({ twilioWebSocket: websocketConnection, }); const session = new RealtimeSession(agent, { // set your own transport transport: twilioTransport, });>",
               "only_in": "nift",
               "count": 1
             },
@@ -308,7 +308,7 @@
         "upstream_unique_hrefs": 8,
         "nift_unique_hrefs": 8
       },
-      "reviewed_classification": "unresolved_content_defect"
+      "reviewed_classification": "presentation_only"
     },
     {
       "route": "guides/agents/index.html",
@@ -1154,7 +1154,7 @@
             "[\"paragraph\", \"The default processor attempts to export the items queued when you call forceFlush() . The call waits for those attempts and any exports already in progress to finish. The promise can resolve even if delivery fails. If a span is missing, check the SDK logs for export errors or serialization warnings.\"]",
             "[\"paragraph\", \"This guidance does not apply to browsers because tracing is disabled there by default.\"]",
             "[\"paragraph\", \"In Cloudflare Workers, tracing is enabled by default, but the automatic export loop is unavailable. In the request handler, pass the promise from forceFlush() to ctx.waitUntil() in a finally block. This gives the exporter time to finish even if the request fails.\"]",
-            "[\"code\", \"cloudflareWorkers.replace(/\\\\s+\\\\/\\\\/ @ts-expect-error.*$/m, '')\"]",
+            "[\"code\", \"import { getGlobalTraceProvider } from '@openai/agents';\\n\\nexport default {\\n  async fetch(request, env, ctx): Promise<Response> {\\n    try {\\n      // your agent code here\\n      return new Response(`success`);\\n    } catch (error) {\\n      console.error(error);\\n      return new Response('Internal Server Error', { status: 500 });\\n    } finally {\\n      // make sure to flush any remaining traces before exiting\\n      ctx.waitUntil(getGlobalTraceProvider().forceFlush());\\n    }\\n  },\\n};\"]",
             "[\"heading\", 2, \"traces-and-spans\", \"Traces and spans\"]",
             "[\"ul\", [\"Traces represent a single end-to-end operation of a \\\"workflow\\\". They're composed of Spans. Traces have the following properties:\", \"workflow_name : This is the logical workflow or app. For example \\\"Code generation\\\" or \\\"Customer service\\\".\", \"trace_id : A unique ID for the trace. Automatically generated if you don't pass one. Must have the format trace_<32_alphanumeric> .\", \"group_id : Optional group ID, to link multiple traces from the same conversation. For example, you might use a chat thread ID.\", \"disabled : If True, the trace will not be recorded.\", \"metadata : Optional metadata for the trace.\", \"Spans represent operations that have a start and end time. Spans have:\", \"started_at and ended_at timestamps.\", \"trace_id , to represent the trace they belong to\", \"parent_id , which points to the parent Span of this Span (if any)\", \"span_data , which is information about the Span. For example, AgentSpanData contains information about the Agent, GenerationSpanData contains information about the LLM generation, etc.\"]]",
             "[\"heading\", 2, \"default-tracing\", \"Default tracing\"]",
@@ -1168,16 +1168,6 @@
               "token": "note",
               "only_in": "upstream",
               "count": 1
-            },
-            {
-              "token": "<code:import { getGlobalTraceProvider } from '@openai/agents'; export default { async fetch(request, env, ctx): Promise<Response> { try { // your agent code here return new Response(`success`); } catch (error) { console.error(error); return new Response('Internal Server Error', { status: 500 }); } finally { // make sure to flush any remaining traces before exiting ctx.waitUntil(getGlobalTraceProvider().forceFlush()); } }, };>",
-              "only_in": "upstream",
-              "count": 1
-            },
-            {
-              "token": "<code:cloudflareWorkers.replace(/\\s+\\/\\/ @ts-expect-error.*$/m, '')>",
-              "only_in": "nift",
-              "count": 1
             }
           ]
         }
@@ -1188,7 +1178,7 @@
         "upstream_unique_hrefs": 22,
         "nift_unique_hrefs": 21
       },
-      "reviewed_classification": "unresolved_content_defect"
+      "reviewed_classification": "presentation_only"
     },
     {
       "route": "guides/troubleshooting/index.html",
@@ -1715,11 +1705,8 @@
     }
   ],
   "api_object_summary": null,
-  "unresolved_differences": [
-    "extensions/twilio/index.html",
-    "guides/tracing/index.html"
-  ],
-  "unresolved_count": 2,
+  "unresolved_differences": [],
+  "unresolved_count": 0,
   "raw_classification_counts": {
     "presentation_only": 15,
     "identical": 4,
@@ -1727,10 +1714,10 @@
     "title_differ": 1
   },
   "reviewed_classification_counts": {
-    "presentation_only": 28,
     "identical": 4,
-    "unresolved_content_defect": 2,
-    "intentional_adaptation": 1
+    "presentation_only": 30,
+    "intentional_adaptation": 1,
+    "unresolved_content_defect": 0
   },
   "review_classifications": [
     {
@@ -1760,8 +1747,8 @@
     {
       "route": "extensions/twilio/index.html",
       "raw_classification": "different",
-      "reviewed_classification": "unresolved_content_defect",
-      "reason": "Nift renders the JSX raw-import .replace(...) expression literally in a code block instead of the imported example source after @ts-expect-error removal; genuine content defect, not resolved"
+      "reviewed_classification": "presentation_only",
+      "reason": "TypeDoc/Shiki code-block line wrapping/whitespace/composition differs; non-whitespace example text matches (callout labels also omitted by Nift markup)"
     },
     {
       "route": "guides/agents/index.html",
@@ -1886,8 +1873,8 @@
     {
       "route": "guides/tracing/index.html",
       "raw_classification": "different",
-      "reviewed_classification": "unresolved_content_defect",
-      "reason": "Nift renders the JSX raw-import .replace(...) expression literally in a code block instead of the imported example source after @ts-expect-error removal; genuine content defect, not resolved"
+      "reviewed_classification": "presentation_only",
+      "reason": "callout content present; Nift omits the separate Note/Caution title label in extracted blocks"
     },
     {
       "route": "guides/voice-agents/build/index.html",
@@ -1920,5 +1907,5 @@
       "reason": "Nift home is an intentional custom layout/title (OpenAI Agents SDK vs upstream OpenAI Agents SDK TypeScript) with source code samples retained and an independent-project disclaimer; not claimed as upstream home parity"
     }
   ],
-  "review_notes": "English authored routes only (35 TS / 41 Python). Raw page-block differences preserved; reviewed classifications distinguish presentation-only differences, intentional home adaptation, and genuine unresolved content defects. Non-English locales are covered by structural verification and heading warnings, not full semantic block comparison."
+  "review_notes": "English authored routes only (35 TS / 41 Python). Raw page-block differences preserved; reviewed classifications distinguish presentation-only differences and the intentional home adaptation. The two former raw-import .replace renderer defects (Twilio and Tracing) are fixed; unresolved authored-content defects are zero. Non-English locales are covered by structural verification and heading warnings, not full semantic block comparison."
 }

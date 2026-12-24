@@ -67,11 +67,31 @@ NIFT_SKIP_PREPARE=0 nift build
 .venv/bin/python scripts/benchmark.py --repeats 10
 ```
 
+# Regression tests and corpus audit for source-derived code/JSX expressions
+.venv/bin/python -m unittest discover -s tests
+.venv/bin/python scripts/audit_mdx.py
+
+# Regression tests and corpus audit for source-derived code/JSX expressions
+.venv/bin/python -m unittest discover -s tests
+.venv/bin/python scripts/audit_mdx.py
+
+# Regression tests and corpus audit for source-derived code/JSX expressions
+.venv/bin/python -m unittest discover -s tests
+.venv/bin/python scripts/audit_mdx.py
+
+# Regression tests and corpus audit for source-derived code/JSX expressions
+.venv/bin/python -m unittest discover -s tests
+.venv/bin/python scripts/audit_mdx.py
+
+# Regression tests and corpus audit for source-derived code/JSX expressions
+.venv/bin/python -m unittest discover -s tests
+.venv/bin/python scripts/audit_mdx.py
+
 After an interrupted build, run `nift build --repair` once and repeat the build. Outputs are written to `public/`; serve the experimental base path `/openai-agents-js/` with a local static server/proxy that strips that prefix (for example nginx `location /openai-agents-js/ { alias /path/to/public/; }`).
 
 ## Measured results (certification, 2026-12-24)
 
-Hosts: two isolated shared-CPU Linode `g6-standard-6` instances (6 shared vCPU, 16 GiB RAM, 320 GB SSD, Sydney). Publication benchmarks ran sequentially on the primary host; serving/browser/search/portability ran on an equivalent secondary host. Dedicated-CPU plans were denied by account entitlement; no dedicated-CPU claim is made. Raw JSON/logs and individual observations are in `evidence/benchmarks/certification.json` and `evidence/certification/`.
+Hosts: two isolated shared-CPU Linode `g6-standard-6` instances (6 shared vCPU, 16 GiB RAM, 320 GB SSD, Sydney). Publication benchmarks ran sequentially on the primary host; serving/browser/search/portability ran on an equivalent secondary host. Dedicated-CPU plans were denied by account entitlement; no dedicated-CPU claim is made. Raw JSON/logs and individual observations are in `evidence/benchmarks/certification.json` and `evidence/certification/`. Source-derived MDX code-expression tests/audit (TypeScript repos): `.venv/bin/python -m unittest discover -s tests` and `.venv/bin/python scripts/audit_mdx.py`; refreshed TypeScript correctness evidence is in `evidence/certification/typescript-fix-revalidation.json`.
 
 | Headline result | Certified value |
 |---|---:|
@@ -104,7 +124,7 @@ Equivalent memory comparisons use sampled process-tree RSS (primary) and sampled
 - Structure/metadata: 5,153 pages checked; issues: {}.
 - URL contract: canonical checked 5,153; hreflang tags 15,456; canonical mismatches 0; missing hreflang 0; nonreciprocal 0; sitemap 5,152/5,152 (missing 0, extra 0); 404 present True.
 - Links: 5,153 pages; **total occurrences 175,960** = local internal 60,905 + same-origin absolute 20,609 + fragment-only 88,541 + external inventoried 5,905 (not fetched); unique local destinations 7,901; anchor occurrences 93,809, unique anchor targets 62,987; missing targets **0**, missing anchors **0**, base-path violations **0**.
-- API/search/exports: API pages 5,012 (markers 4/4); search counts {'en': 1288, 'ja': 1288, 'ko': 1288, 'zh': 1288}; sitemap 665,562 bytes, llms 167,946 bytes, llms-full 2,874,539 bytes.
+- API/search/exports: API pages 5,012 (markers 4/4); search counts {'en': 1288, 'ja': 1288, 'ko': 1288, 'zh': 1288}; sitemap 665,562 bytes, llms 167,946 bytes, llms-full 2,875,447 bytes.
 - Verification result: passed=True, issues=[], warnings=1; report `investigation/verification-report.json`.
 - Incremental differential and recovery: **14/14 checks passed** (9 mutation classes + 5 recovery cases).
 
@@ -114,13 +134,13 @@ Equivalent memory comparisons use sampled process-tree RSS (primary) and sampled
 - After normalization: 1,071 identical; 182 differing (42 reordered/whitespace-only, 130 union-formatting/line-wrapping, 2 upstream inheritance-attribution, 8 script-flagged unexpected). The 8 script-flagged files were editorially inspected as intermediate namespace-link normalization, table leading-pipe/union-order and deprecation-placement differences; the raw label is retained.
 - Rendered API page-level comparison across 1,253 English routes: **1,026 identical**, 224 presentation-only, 3 documented upstream differences; unresolved after review 0. This is page-level token/structure review, not an object-level TypeScript symbol inventory or AST/type-checker proof. The three upstream differences are two TypeDoc inherited-member attribution quirks and one realtime README title correction.
 - Real defect found and fixed: missing optional peer `@a2a-js/sdk` made A2AClient return `Promise<any>` and A2AExecutor `implements unknown`; pinning `@a2a-js/sdk` 1.3.0 restored `Promise<Message | Task>` and `AgentExecutor` semantics. Table-cell Markdown, escaped angle brackets, list interruption and repeated-hyphen slugs were also fixed.
-- Known unresolved authored defect: `/extensions/twilio/` and `/guides/tracing/` render raw JSX `.replace(...)` expressions literally in a code block rather than imported example source; these two pages are not claimed content-equivalent.
+- Former raw-import `.replace(...)` rendering defects on `/extensions/twilio/` and `/guides/tracing/` are fixed across all four locales in both TypeScript migrations; regression tests and `scripts/audit_mdx.py` audit all 136 MDX files and 5,153 HTML pages. Unresolved authored-content defects: 0.
 
 ### Authored content, routes and historical anchors
 
 - Internal verification reports **0 missing internal targets** and **0 missing internally referenced anchors** across 5,153 pages. This is distinct from historical upstream ID preservation below.
-- Authored-content comparison (English): {"presentation_only": 28, "identical": 4, "unresolved_content_defect": 2, "intentional_adaptation": 1}; unresolved: 2.
-  - TS: 28 presentation-only, 1 intentional custom home adaptation, **2 unresolved content defects** (`/extensions/twilio/`, `/guides/tracing/` render raw JSX `.replace(...)` expressions instead of imported example source). Earlier "16 unresolved" is reconciled in `authored-content-verification.json`.
+- Authored-content comparison (English): {"identical": 4, "presentation_only": 30, "intentional_adaptation": 1, "unresolved_content_defect": 0}; unresolved: 0.
+  - TS: 4 identical, 30 presentation-only, 1 intentional custom home adaptation, **0 unresolved content defects** after the raw-import `.replace(...)` fix; `authored-content-verification.json` records the refreshed review and `typescript-fix-revalidation.json` records the regression evidence.
   - Python: 35 identical, 6 presentation-only, 0 unresolved on 41 English authored routes. Non-English pages receive structural checks only.
 - Historical upstream IDs: TS 44 missing across 4 routes (11 home UI/tab IDs × 4 locales; 4 heading IDs), 5,193 additive IDs. Python 1 missing (`concepts_1` in the Sandbox guide), 2,625 additive IDs; 3 translated heading-sequence warnings. These are not broken internal links/anchors.
 - URL contract: exact route parity, canonical URLs, reciprocal absolute hreflang alternates, sitemap, preserved base path and single English 404 are checked by `scripts/verify.py`.
@@ -144,13 +164,13 @@ Equivalent memory comparisons use sampled process-tree RSS (primary) and sampled
 
 ### Known divergences
 
-"Distinct original visual design (not a Starlight pixel clone); source-driven MDX/TypeDoc publication. TypeDoc markdown/ordering/line-wrapping and deprecation placement differ presentationally; three documented upstream page-level differences remain (two TypeDoc inherited-member attribution quirks: CloudflareRealtimeTransportLayer and OpenAIRealtimeWebRTC; realtime README title @openai/agents vs @openai/agents/realtime). API page-level comparison is page-level token/structure, not object-level symbol inventory or AST proof. Authored English comparison: 28 presentation-only, 1 intentional custom home adaptation (shorter title/layout, source samples retained, disclaimer added), and 2 unresolved content defects: /extensions/twilio/ and /guides/tracing/ render raw JSX .replace(...) expressions in a code block instead of imported example source. Historical anchor preservation: 44 upstream IDs absent across four home pages (11 per locale: _top, 5 tab buttons, 5 tab panels; 4 heading IDs), 5,193 additive Nift IDs; internal verification still reports 0 broken link targets/anchors. Search uses a small 32-query authored corpus and a static deterministic index rather than Pagefind ranking; latency includes synchronization waits. Memory headline uses sampled process-tree RSS (3,334.5 → 72.9 MiB); cgroup delta (3,245.8 → 55.4 MiB) is a cross-check; GNU-time single-process RSS (48.5 MiB) was not captured upstream and is not ratioed. Shared-CPU Linodes (dedicated plans denied); local serving (root nginx, cache/gzip/CPU caveats) is not a hosting prediction. Automated browser/axe coverage is limited; no manual assistive-technology sign-off. Cache portability covers relocated no-op/edit/invalidation/missing-output only; no end-to-end CI runner timing; agent-task timings ran concurrently across four suites; no live external-model cohort. Independent experiment with no OpenAI endorsement."
+"Distinct original visual design (not a Starlight pixel clone); source-driven MDX/TypeDoc publication. TypeDoc markdown/ordering/line-wrapping and deprecation placement differ presentationally; three documented upstream page-level differences remain (two TypeDoc inherited-member attribution quirks: CloudflareRealtimeTransportLayer and OpenAIRealtimeWebRTC; realtime README title @openai/agents vs @openai/agents/realtime). API page-level comparison is page-level token/structure, not object-level symbol inventory or AST proof. Authored English comparison: 4 identical, 30 presentation-only (callout labels, code-block whitespace/composition, local asset path rewrite), and 1 intentional custom home adaptation (shorter title/layout, source samples retained, disclaimer added); unresolved authored-content defects are zero. The former JSX .replace(...) raw-import rendering defects on /extensions/twilio/ and /guides/tracing/ are fixed across all four locales using a non-evaluating parser that preserves syntax highlighting, escaping, import path containment and cache dependency tracking. Historical anchor preservation: 44 upstream IDs absent across four home pages (11 per locale: _top, 5 tab buttons, 5 tab panels; 4 heading IDs), 5,193 additive Nift IDs; internal verification reports 0 broken link targets/anchors. Search uses a small 32-query authored corpus and a static deterministic index rather than Pagefind ranking; latency includes synchronization waits. Memory headline uses sampled process-tree RSS (3,334.5 → 72.9 MiB); cgroup delta (3,245.8 → 55.4 MiB) is a cross-check; GNU-time single-process RSS (48.5 MiB) was not captured upstream and is not ratioed. Shared-CPU Linodes (dedicated plans denied); local serving (root nginx, cache/gzip/CPU caveats) is not a hosting prediction. Automated browser/axe coverage is limited; no manual assistive-technology sign-off. Cache portability covers relocated no-op/edit/invalidation/missing-output only; no end-to-end CI runner timing; agent-task timings ran concurrently across four suites; no live external-model cohort. Independent experiment with no OpenAI endorsement."
 
 ### Bugs found/fixed and remaining defects
 
 Fixed: template expression leaks; Griffe docstring object-repr leak; missing `@a2a-js/sdk` optional TypeDoc peer restoring A2A types; TypeDoc table-cell Markdown/escaped angle brackets; CommonMark list interruption; TS Slug repeated-hyphen handling and JSX attribute decoding; Python overloads, aliases, documented-only members, `__init__`, inherited bases, type-parameter tables and member anchors; output stat/hash validation, `--verify-outputs`/`--repair-outputs`, cache/search corruption recovery.
 
-Remaining disclosed defect (TS only): `/extensions/twilio/` and `/guides/tracing/` render raw JSX `.replace(...)` expressions instead of imported example source. TS historical home-page anchor IDs are absent; Python has one historical `concepts_1` heading-ID exception and three translated heading-sequence warnings. These are listed, not hidden.
+Former TS raw-import defect fixed: `/extensions/twilio/` and `/guides/tracing/` render source-derived examples correctly across all four locales, with regression tests and corpus audit. TS historical home-page anchor IDs remain absent; Python retains one historical `concepts_1` heading-ID exception and three translated heading-sequence warnings. These are listed, not hidden.
 
 ### Reproduction
 

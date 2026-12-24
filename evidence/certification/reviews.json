@@ -72,9 +72,16 @@
     {
       "finding": "Editorial audit found inconsistent standard-median use, mixed memory metrics, missing cold-memory cells, a stale Python edit headline, TS API em-dash placeholders/cross-language references, a 16-unresolved authored-content contradiction, ambiguous differential count, and historical anchor exceptions conflated with internal link checks.",
       "investigation": "Recomputed every report/repo headline from canonical benchmark and semantic evidence; inspected raw 10-run observations, memory fields, authored difference classifications and anchor ledgers; reviewed reports at 1440/900/390px widths and the Nift Labs homepage.",
-      "result": "All report figures, READMEs and CERTIFICATION documents now use standard 10-observation medians (TS warm 5.75 s / 40.3×; Python warm 2.52 s / 103.8×; Python guide edit 1.26 s). Equivalent process-tree RSS and cgroup delta replace the mixed GNU/tree comparison (48.5 MiB GNU-time is Nift-only and labelled). TS API shows 1,026 identical / 224 presentation-only / 3 upstream; TS authored is 28 presentation / 1 intentional home / 2 unresolved defects (Twilio, Tracing). Differential is 14/14; internal anchors remain 0 missing while historical 44 TS / 1 Python IDs are enumerated separately.",
+      "result": "All report figures, READMEs and CERTIFICATION documents now use standard 10-observation medians (TS warm 5.75 s / 40.3×; Python warm 2.52 s / 103.8×; Python guide edit 1.26 s). Equivalent process-tree RSS and cgroup delta replace the mixed GNU/tree comparison (48.5 MiB GNU-time is Nift-only and labelled). TS API shows 1,026 identical / 224 presentation-only / 3 upstream; TS authored was 28 presentation / 1 intentional home / 2 disclosed defects (Twilio, Tracing), both fixed in the subsequent TS correctness follow-up to 30 presentation / 4 identical / 1 intentional home / 0 unresolved defects. Differential is 14/14; internal anchors remain 0 missing while historical 44 TS / 1 Python IDs are enumerated separately.",
       "action": "Created evidence/certification/editorial-corrections.json and regenerated lab reports, repository README/CERTIFICATION/KNOWN-DIVERGENCES/STATUS documents, source/public lab deployments and homepage metadata. No benchmark was re-run and no Nift v4.21 relabelling occurred.",
       "evidence": "evidence/cert/editorial-corrections.json; final-summary.json; repo evidence/certification/; lab.nift.dev live verification"
+    },
+    {
+      "finding": "Two TypeScript authored routes rendered literal JSX .replace(...) expressions instead of source-derived examples; not acceptable for external outreach.",
+      "investigation": "Audited all 136 MDX files / 705 code attributes; only Twilio and Tracing used compound raw-import expressions. Implemented a restricted non-evaluating expression grammar, corpus/test coverage, and rebuilt both TS migrations.",
+      "result": "Fixed in both TypeScript faithful and agent repos and all four locales. Final authored review: 4 identical, 30 presentation-only, 1 intentional home adaptation, 0 unresolved defects. Tests 9/9 pass; MDX audit 136 files / 5,153 HTML pages passes; verify 0 issues; incremental equals clean; 16 corrected pages pass Chromium checks.",
+      "action": "Commit fixes/tests/evidence/docs, deploy updated TypeScript report (and refreshed cross-references), verify live bytes. Historical benchmarks retained unchanged.",
+      "evidence": "evidence/cert/ts-fix-revalidation.json; evidence/cert/ts-authored-en.json; tests/; scripts/audit_mdx.py"
     }
   ],
   "editorial_cleanup": {
@@ -82,5 +89,12 @@
     "scope": "Final editorial and evidence-reconciliation pass; no benchmarks rerun; no new infrastructure provisioned.",
     "file": "editorial-corrections.json",
     "summary": "Standardized medians, separated equivalent/non-equivalent memory metrics, populated cold-memory cells, fixed semantic/authored classifications, distinguished internal anchors from historical exceptions, added headline and maintenance-model tables, reviewed visuals at desktop/tablet/mobile, checked homepage cards and deployed."
+  },
+  "typescript_correctness_followup": {
+    "date": "2026-12-24",
+    "finding": "Raw JSX .replace(...) expressions caused Twilio and Tracing code examples to render literally in both TypeScript migrations.",
+    "fix": "Restricted, non-evaluating raw-import expression parser in scripts/mdrender.py; tests in tests/test_mdrender_raw_imports.py and tests/test_cache_dependencies.py; scripts/audit_mdx.py.",
+    "result": "Both TS repos clean-built and incrementally rebuilt; incremental vs clean full-tree hashes identical; 0 verification issues; 0 unresolved authored-content defects; 16 corrected pages browser-checked in Chromium with no errors.",
+    "benchmark_policy": "Existing historical 10-run benchmarks retained unchanged with original provenance; no material workload change, so benchmark campaign not rerun."
   }
 }

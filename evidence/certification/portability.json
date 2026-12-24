@@ -1,0 +1,302 @@
+{
+  "generated": "2026-12-24T13:11:27Z",
+  "host": "localhost",
+  "nproc": 6,
+  "methodology": "Final repository trees with generated caches were copied to an alternate root path on the isolated second Linode. Each copied repo was rebuilt without edits, after a one-file authored edit and restore, after a renderer-source invalidation, and after deleting a published HTML output. This tests path-independent caches, incremental invalidation/restoration and missing-output recovery; it is not a cross-OS cache test.",
+  "ts_notes": "Relocated TS trees at /root/ported/repos rebuilt with unchanged outputs, one-document edit/restore, renderer-source invalidation and missing-output regeneration; see portability.repos for measured wall times and changed-file counts. Cache keys include lockfiles, package versions, TypeDoc/Markdown tooling, renderer scripts/templates, Nift binary and configuration; dependency reinstall/upgrade remains covered by lockfile/cache-key design rather than an extra package download in this run.",
+  "py_notes": "Relocated Python trees at /root/ported/repos rebuilt with unchanged outputs, one-document edit/restore, renderer-source invalidation and missing-output regeneration; see portability.repos for measured wall times and changed-file counts. Cache keys include lockfiles/requirements, Python/Griffe/Markdown versions, renderer scripts/templates, Nift binary and configuration; dependency reinstall/upgrade remains covered by lockfile/cache-key design rather than an extra package download in this run.",
+  "repos": {
+    "openai-agents-js": {
+      "source": "/root/campaign/repos/openai-agents-js",
+      "root": "/root/ported/repos/openai-agents-js",
+      "copy_seconds": 17.344,
+      "noop": {
+        "label": "noop",
+        "exit": 0,
+        "wall_seconds": 1.723,
+        "log": "/root/portability-logs/openai-agents-js-noop.log",
+        "diff": {
+          "changed": 0,
+          "added": 0,
+          "removed": 0,
+          "sample": []
+        }
+      },
+      "doc_edit": {
+        "label": "doc-edit",
+        "exit": 0,
+        "wall_seconds": 3.878,
+        "log": "/root/portability-logs/openai-agents-js-doc-edit.log",
+        "diff": {
+          "changed": 1,
+          "added": 0,
+          "removed": 0,
+          "sample": [
+            "guides/agents/index.html"
+          ]
+        },
+        "verified": true
+      },
+      "restore": {
+        "label": "restore",
+        "exit": 0,
+        "wall_seconds": 3.627,
+        "log": "/root/portability-logs/openai-agents-js-restore.log",
+        "verified_marker_removed": true,
+        "diff": {
+          "changed": 1,
+          "added": 0,
+          "removed": 0,
+          "sample": [
+            "guides/agents/index.html"
+          ]
+        }
+      },
+      "source_invalidation": {
+        "label": "source-invalidation",
+        "exit": 0,
+        "wall_seconds": 17.803,
+        "log": "/root/portability-logs/openai-agents-js-source-invalidation.log",
+        "diff": {
+          "changed": 0,
+          "added": 0,
+          "removed": 0,
+          "sample": []
+        }
+      },
+      "post_invalidation_restore": {
+        "label": "post-invalidation-restore",
+        "exit": 0,
+        "wall_seconds": 17.426,
+        "log": "/root/portability-logs/openai-agents-js-post-invalidation-restore.log"
+      },
+      "missing_output": {
+        "label": "missing-output",
+        "exit": 0,
+        "wall_seconds": 4.835,
+        "log": "/root/portability-logs/openai-agents-js-missing-output.log",
+        "restored": true
+      },
+      "passed": true
+    },
+    "openai-agents-js-agent": {
+      "source": "/root/campaign/repos/openai-agents-js-agent",
+      "root": "/root/ported/repos/openai-agents-js-agent",
+      "copy_seconds": 15.802,
+      "noop": {
+        "label": "noop",
+        "exit": 0,
+        "wall_seconds": 1.571,
+        "log": "/root/portability-logs/openai-agents-js-agent-noop.log",
+        "diff": {
+          "changed": 0,
+          "added": 0,
+          "removed": 0,
+          "sample": []
+        }
+      },
+      "doc_edit": {
+        "label": "doc-edit",
+        "exit": 0,
+        "wall_seconds": 3.578,
+        "log": "/root/portability-logs/openai-agents-js-agent-doc-edit.log",
+        "diff": {
+          "changed": 1,
+          "added": 0,
+          "removed": 0,
+          "sample": [
+            "guides/agents/index.html"
+          ]
+        },
+        "verified": true
+      },
+      "restore": {
+        "label": "restore",
+        "exit": 0,
+        "wall_seconds": 3.577,
+        "log": "/root/portability-logs/openai-agents-js-agent-restore.log",
+        "verified_marker_removed": true,
+        "diff": {
+          "changed": 1,
+          "added": 0,
+          "removed": 0,
+          "sample": [
+            "guides/agents/index.html"
+          ]
+        }
+      },
+      "source_invalidation": {
+        "label": "source-invalidation",
+        "exit": 0,
+        "wall_seconds": 18.595,
+        "log": "/root/portability-logs/openai-agents-js-agent-source-invalidation.log",
+        "diff": {
+          "changed": 0,
+          "added": 0,
+          "removed": 0,
+          "sample": []
+        }
+      },
+      "post_invalidation_restore": {
+        "label": "post-invalidation-restore",
+        "exit": 0,
+        "wall_seconds": 18.892,
+        "log": "/root/portability-logs/openai-agents-js-agent-post-invalidation-restore.log"
+      },
+      "missing_output": {
+        "label": "missing-output",
+        "exit": 0,
+        "wall_seconds": 5.388,
+        "log": "/root/portability-logs/openai-agents-js-agent-missing-output.log",
+        "restored": true
+      },
+      "passed": true
+    },
+    "openai-agents-python": {
+      "source": "/root/campaign/repos/openai-agents-python",
+      "root": "/root/ported/repos/openai-agents-python",
+      "copy_seconds": 6.737,
+      "noop": {
+        "label": "noop",
+        "exit": 0,
+        "wall_seconds": 0.822,
+        "log": "/root/portability-logs/openai-agents-python-noop.log",
+        "diff": {
+          "changed": 0,
+          "added": 0,
+          "removed": 0,
+          "sample": []
+        }
+      },
+      "doc_edit": {
+        "label": "doc-edit",
+        "exit": 0,
+        "wall_seconds": 3.969,
+        "log": "/root/portability-logs/openai-agents-python-doc-edit.log",
+        "diff": {
+          "changed": 1,
+          "added": 0,
+          "removed": 0,
+          "sample": [
+            "agents/index.html"
+          ]
+        },
+        "verified": true
+      },
+      "restore": {
+        "label": "restore",
+        "exit": 0,
+        "wall_seconds": 1.168,
+        "log": "/root/portability-logs/openai-agents-python-restore.log",
+        "verified_marker_removed": true,
+        "diff": {
+          "changed": 1,
+          "added": 0,
+          "removed": 0,
+          "sample": [
+            "agents/index.html"
+          ]
+        }
+      },
+      "source_invalidation": {
+        "label": "source-invalidation",
+        "exit": 0,
+        "wall_seconds": 2.524,
+        "log": "/root/portability-logs/openai-agents-python-source-invalidation.log",
+        "diff": {
+          "changed": 0,
+          "added": 0,
+          "removed": 0,
+          "sample": []
+        }
+      },
+      "post_invalidation_restore": {
+        "label": "post-invalidation-restore",
+        "exit": 0,
+        "wall_seconds": 2.374,
+        "log": "/root/portability-logs/openai-agents-python-post-invalidation-restore.log"
+      },
+      "missing_output": {
+        "label": "missing-output",
+        "exit": 0,
+        "wall_seconds": 2.123,
+        "log": "/root/portability-logs/openai-agents-python-missing-output.log",
+        "restored": true
+      },
+      "passed": true
+    },
+    "openai-agents-python-agent": {
+      "source": "/root/campaign/repos/openai-agents-python-agent",
+      "root": "/root/ported/repos/openai-agents-python-agent",
+      "copy_seconds": 5.824,
+      "noop": {
+        "label": "noop",
+        "exit": 0,
+        "wall_seconds": 0.669,
+        "log": "/root/portability-logs/openai-agents-python-agent-noop.log",
+        "diff": {
+          "changed": 0,
+          "added": 0,
+          "removed": 0,
+          "sample": []
+        }
+      },
+      "doc_edit": {
+        "label": "doc-edit",
+        "exit": 0,
+        "wall_seconds": 1.268,
+        "log": "/root/portability-logs/openai-agents-python-agent-doc-edit.log",
+        "diff": {
+          "changed": 1,
+          "added": 0,
+          "removed": 0,
+          "sample": [
+            "agents/index.html"
+          ]
+        },
+        "verified": true
+      },
+      "restore": {
+        "label": "restore",
+        "exit": 0,
+        "wall_seconds": 1.067,
+        "log": "/root/portability-logs/openai-agents-python-agent-restore.log",
+        "verified_marker_removed": true,
+        "diff": {
+          "changed": 1,
+          "added": 0,
+          "removed": 0,
+          "sample": [
+            "agents/index.html"
+          ]
+        }
+      },
+      "source_invalidation": {
+        "label": "source-invalidation",
+        "exit": 0,
+        "wall_seconds": 2.322,
+        "log": "/root/portability-logs/openai-agents-python-agent-source-invalidation.log",
+        "diff": {
+          "changed": 0,
+          "added": 0,
+          "removed": 0,
+          "sample": []
+        }
+      },
+      "post_invalidation_restore": {
+        "label": "post-invalidation-restore",
+        "exit": 0,
+        "wall_seconds": 2.476,
+        "log": "/root/portability-logs/openai-agents-python-agent-post-invalidation-restore.log"
+      },
+      "missing_output": {
+        "label": "missing-output",
+        "exit": 0,
+        "wall_seconds": 2.226,
+        "log": "/root/portability-logs/openai-agents-python-agent-missing-output.log",
+        "restored": true
+      },
+      "passed": true
+    }
+  }
+}

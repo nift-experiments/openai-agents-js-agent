@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Functional verification for the Nift documentation migration."""
 from __future__ import annotations
-import argparse, json, re, sys, time, urllib.parse
+import argparse, html as htmlmod, json, re, sys, time, urllib.parse
 from collections import Counter
 from pathlib import Path
 
@@ -22,6 +22,7 @@ H1_RE = re.compile(r"<h1[\s>]", re.I)
 ID_RE = re.compile(r'\bid="([^"]+)"')
 LINK_RE = re.compile(r'\b(?:href|src)="([^"]+)"')
 WS_RE = re.compile(r"\s+")
+LEAK_RE = re.compile(r"\$\[|\bhtml_escape\(|\battr_escape\(|@if\(|@for\(|NIFTBLOCK|NIFTFENCE|NIFTPLACEHOLDER|object at 0x[0-9a-fA-F]+|griffe\._internal")
 
 
 def strip_html(s):
@@ -129,12 +130,8 @@ def main():
             reasons.append("missing-lang")
         if len(H1_RE.findall(raw)) != 1:
             reasons.append(f"h1-count-{len(H1_RE.findall(raw))}")
-        if "NIFTBLOCK" in raw or "NIFTFENCE" in raw or "$[" in raw or "NIFTPLACEHOLDER" in raw:
+        if LEAK_RE.search(raw):
             reasons.append("unresolved-placeholder")
-        if "undefined" in raw and "Passing a list property as <code>undefined</code>" not in raw:
-            pass
-        if "href=\"/openai-agents-js/assets/" in raw:
-            pass
         # asset references exist
         for m in re.finditer(r'(?:href|src)="(/openai-agents-js/assets/[^"?#]+)', raw):
             if not (PUBLIC / "assets" / m.group(1).split("/assets/", 1)[1]).exists():
@@ -193,6 +190,7 @@ def main():
             heading_seq[meta["route"]] = re.findall(r'<h([2-6])[^>]*id="([^"]+)"', raw)
     translated = 0
     mismatched_headings = 0
+    heading_mismatch_pages = []
     for hp, meta in page_meta.items():
         if meta["locale"] == "en":
             continue
@@ -210,11 +208,16 @@ def main():
             seq = re.findall(r'<h([2-6])[^>]*id="([^"]+)"', raw)
             if seq and seq != heading_seq[en_route]:
                 mismatched_headings += 1
+                if len(heading_mismatch_pages) < 20:
+                    heading_mismatch_pages.append({"route": r, "english_route": en_route,
+                                                   "english_headings": [x[1] for x in heading_seq[en_route][:20]],
+                                                   "translated_headings": [x[1] for x in seq[:20]]})
             if meta["title"] and seq:
                 translated += 1
-    report["checks"]["translations"] = {"translated_pages_checked": translated, "heading_id_mismatches": mismatched_headings}
+    report["checks"]["translations"] = {"translated_pages_checked": translated, "heading_id_mismatches": mismatched_headings,
+                                         "heading_mismatch_pages": heading_mismatch_pages}
     if mismatched_headings:
-        warnings.append(f"canonical heading id mismatches in {mismatched_headings} translated pages")
+        warnings.append(f"translated pages whose rendered heading sequence/ids differ from English: {mismatched_headings} (inspect heading_mismatch_pages; not necessarily a link defect)")
 
     # API reference content checks
     api_pages = [(hp, m) for hp, m in page_meta.items() if m["route"].startswith("/openai/") or re.match(r"^/(ja|ko|zh)/openai/", m["route"])]
@@ -283,49 +286,207 @@ def main():
             warnings.append(f"sitemap URL count {len(urls)} vs pages {len(html_files)-1}")
     report["checks"]["exports"] = exports
 
-    # Internal links and anchors
+    # URL contract: canonical URLs, hreflang alternates, sitemap and base paths
+    origin_base = cfg.SITE_ORIGIN.rstrip("/") + BASE
+    site_host = urllib.parse.urlsplit(cfg.SITE_ORIGIN).netloc
+    alt_tag_re = re.compile(r"<link\b[^>]*>", re.I)
+    attr_re = re.compile(r'([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*=\s*"([^"]*)"')
+    localizable = ("en", "ja", "ko", "zh")
+
+    def english_route(route: str) -> str:
+        parts = route.strip("/").split("/") if route.strip("/") else []
+        if parts and parts[0] in ("ja", "ko", "zh"):
+            parts = parts[1:]
+        return "/" + "/".join(parts) + ("/" if parts else "")
+
+    url_contract = {
+        "canonical_checked": 0, "canonical_mismatches": [],
+        "hreflang_tags_checked": 0, "hreflang_missing": 0, "hreflang_wrong_url": 0,
+        "hreflang_target_missing": 0, "hreflang_nonexpected_locale": 0,
+        "hreflang_nonreciprocal": 0, "sitemap_expected": 0, "sitemap_actual": 0,
+        "sitemap_missing": 0, "sitemap_extra": 0, "sitemap_duplicate": 0,
+        "not_found_present": (PUBLIC / "404.html").exists(),
+        "not_found_locale_variants": sum(1 for p in PUBLIC.rglob("404.html") if p != PUBLIC / "404.html"),
+    }
+    expected_canonicals = set()
+    alt_map = {}
+    for hp, meta in page_meta.items():
+        route = meta["route"]
+        url_contract["canonical_checked"] += 1
+        expected_canonical = origin_base + route
+        if meta["canonical"] != expected_canonical:
+            if len(url_contract["canonical_mismatches"]) < 20:
+                url_contract["canonical_mismatches"].append(
+                    {"route": route, "expected": expected_canonical, "actual": meta["canonical"]}
+                )
+        if route.endswith("/404.html"):
+            continue
+        expected_canonicals.add(expected_canonical)
+        raw = hp.read_text(encoding="utf-8", errors="replace")
+        found = {}
+        for tag in alt_tag_re.findall(raw):
+            attrs = dict(attr_re.findall(tag))
+            if attrs.get("rel", "").lower() != "alternate" or not attrs.get("hreflang"):
+                continue
+            url_contract["hreflang_tags_checked"] += 1
+            found[attrs["hreflang"]] = htmlmod.unescape(attrs.get("href", ""))
+        alt_map[route] = found
+        base_route = english_route(route)
+        cur_locale = meta["locale"]
+        for loc in localizable:
+            if loc == cur_locale:
+                continue
+            loc_route = base_route if loc == "en" else "/" + loc + base_route
+            expected_href = origin_base + loc_route
+            actual = found.get(loc)
+            if actual is None:
+                url_contract["hreflang_missing"] += 1
+                continue
+            if actual != expected_href:
+                url_contract["hreflang_wrong_url"] += 1
+            if file_for_url(urllib.parse.urlsplit(actual).path) is None:
+                url_contract["hreflang_target_missing"] += 1
+        for loc in found:
+            if loc not in localizable:
+                url_contract["hreflang_nonexpected_locale"] += 1
+    # Reciprocal hreflang relationship check
+    for route, found in alt_map.items():
+        loc = route.split("/")[1] if route.split("/")[1:2] and route.split("/")[1] in ("ja", "ko", "zh") else "en"
+        base_route = english_route(route)
+        for target_loc, href in found.items():
+            if target_loc not in localizable:
+                continue
+            target_route = base_route if target_loc == "en" else "/" + target_loc + base_route
+            back = alt_map.get(target_route, {})
+            if loc not in back:
+                url_contract["hreflang_nonreciprocal"] += 1
+    if (PUBLIC / "sitemap.xml").exists():
+        sm_urls = [htmlmod.unescape(u) for u in re.findall(r"<loc>([^<]+)</loc>", (PUBLIC / "sitemap.xml").read_text(encoding="utf-8", errors="replace"))]
+        url_contract["sitemap_expected"] = len(expected_canonicals)
+        url_contract["sitemap_actual"] = len(sm_urls)
+        urls_set = set(sm_urls)
+        url_contract["sitemap_missing"] = len(expected_canonicals - urls_set)
+        url_contract["sitemap_extra"] = len(urls_set - expected_canonicals)
+        url_contract["sitemap_duplicate"] = len(sm_urls) - len(urls_set)
+    report["checks"]["url_contract"] = url_contract
+    if url_contract["canonical_mismatches"]:
+        issues.append(f"canonical URL mismatches in {len(url_contract['canonical_mismatches'])} pages")
+    if url_contract["hreflang_missing"] or url_contract["hreflang_wrong_url"] or url_contract["hreflang_target_missing"] or url_contract["hreflang_nonreciprocal"]:
+        issues.append(f"hreflang issues: missing={url_contract['hreflang_missing']} wrong={url_contract['hreflang_wrong_url']} targets={url_contract['hreflang_target_missing']} nonreciprocal={url_contract['hreflang_nonreciprocal']}")
+    if url_contract["sitemap_missing"] or url_contract["sitemap_extra"] or url_contract["sitemap_duplicate"]:
+        issues.append(f"sitemap mismatch: missing={url_contract['sitemap_missing']} extra={url_contract['sitemap_extra']} duplicate={url_contract['sitemap_duplicate']}")
+    if not url_contract["not_found_present"] or url_contract["not_found_locale_variants"]:
+        issues.append("404 route/locale placement is wrong")
+
+    # Internal links and anchors (all occurrences categorized; same-origin absolute URLs included)
     if not args.skip_links:
         pages = list(html_files)
         if args.sample_links:
             step = max(1, len(pages) // args.sample_links)
             pages = pages[::step][: args.sample_links]
-        link_count = 0
+        counts = Counter()
         missing_links = []
         missing_anchors = []
+        base_violations = []
+        unique_destinations = set()
+        unique_paths = set()
+        anchor_targets = set()
+        external_hosts = Counter()
+        anchor_occurrences = 0
+        resolved_occurrences = 0
         for hp in pages:
             raw = hp.read_text(encoding="utf-8", errors="replace")
+            current_route = route_from_file(hp)
+            current_url = "https://local" + BASE + current_route
             for attr, val in re.findall(r'\b(href|src)="([^"]+)"', raw):
-                val = val.replace("&amp;", "&")
-                if not val or val.startswith(("#", "http://", "https://", "mailto:", "data:", "javascript:", "//")):
+                val = htmlmod.unescape(val)
+                if not val:
                     continue
-                if attr == "src" and val.startswith("data:"):
+                counts["occurrences_total"] += 1
+                counts[attr + "_occurrences"] += 1
+                if val.startswith("#"):
+                    counts["fragment_only_occurrences_checked"] += 1
+                    resolved_occurrences += 1
+                    frag = urllib.parse.urlsplit(val).fragment
+                    if frag:
+                        anchor_occurrences += 1
+                        target_id = current_route + "#" + frag
+                        anchor_targets.add(target_id)
+                        if frag not in id_cache.get(hp, set()):
+                            missing_anchors.append((current_route, val))
                     continue
-                link_count += 1
-                parts = urllib.parse.urlsplit(val)
-                path = parts.path
-                frag = parts.fragment
-                # allow known upstream external-style paths? all internal must resolve
+                parsed = urllib.parse.urlsplit(val)
+                scheme = parsed.scheme.lower()
+                if scheme in ("mailto", "data", "javascript", "tel"):
+                    counts["non_navigational_ignored"] += 1
+                    continue
+                if scheme in ("http", "https") or val.startswith("//"):
+                    if parsed.netloc != site_host:
+                        counts["external_occurrences_inventoried"] += 1
+                        external_hosts[parsed.netloc] += 1
+                        continue
+                    counts["same_origin_absolute_occurrences_checked"] += 1
+                    final = parsed
+                else:
+                    counts["local_internal_occurrences_checked"] += 1
+                    if val.startswith("/") and not val.startswith(BASE + "/") and val != BASE:
+                        if len(base_violations) < 20:
+                            base_violations.append((current_route, val))
+                        counts["base_path_violations"] += 1
+                    final = urllib.parse.urlsplit(urllib.parse.urljoin(current_url, val))
+                resolved_occurrences += 1
+                path = final.path
+                frag = final.fragment
+                unique_paths.add(path)
+                unique_destinations.add((path, frag))
                 target = file_for_url(path)
                 if target is None:
-                    missing_links.append((route_from_file(hp), val))
+                    if len(missing_links) < 100:
+                        missing_links.append((current_route, val))
+                    counts["missing_targets"] += 1
                     continue
                 if frag and target.suffix == ".html":
+                    anchor_occurrences += 1
+                    anchor_targets.add(str(target.relative_to(PUBLIC)) + "#" + frag)
                     ids = id_cache.get(target)
                     if ids is None:
                         raw2 = target.read_text(encoding="utf-8", errors="replace")
                         ids = set(ID_RE.findall(raw2))
                         id_cache[target] = ids
                     if frag not in ids:
-                        missing_anchors.append((route_from_file(hp), val))
+                        if len(missing_anchors) < 100:
+                            missing_anchors.append((current_route, val))
+                        counts["missing_anchors"] += 1
         report["checks"]["links"] = {
-            "pages_checked": len(pages), "links_checked": link_count,
-            "missing_targets": len(missing_links), "missing_anchors": len(missing_anchors),
-            "missing_target_sample": missing_links[:20], "missing_anchor_sample": missing_anchors[:20],
+            "pages_checked": len(pages),
+            "link_occurrences_total": counts["occurrences_total"],
+            "href_occurrences": counts["href_occurrences"],
+            "src_occurrences": counts["src_occurrences"],
+            "local_internal_occurrences_checked": counts["local_internal_occurrences_checked"],
+            "same_origin_absolute_occurrences_checked": counts["same_origin_absolute_occurrences_checked"],
+            "fragment_only_occurrences_checked": counts["fragment_only_occurrences_checked"],
+            "external_occurrences_inventoried": counts["external_occurrences_inventoried"],
+            "external_unique_hosts": len(external_hosts),
+            "non_navigational_ignored": counts["non_navigational_ignored"],
+            "links_checked": resolved_occurrences,
+            "unique_local_paths_inspected": len(unique_paths),
+            "unique_local_destinations_inspected": len(unique_destinations),
+            "anchor_occurrences_checked": anchor_occurrences,
+            "unique_anchor_targets_inspected": len(anchor_targets),
+            "missing_targets": counts["missing_targets"],
+            "missing_anchors": counts["missing_anchors"],
+            "base_path_violations": counts["base_path_violations"],
+            "missing_target_sample": missing_links[:20],
+            "missing_anchor_sample": missing_anchors[:20],
+            "base_path_violation_sample": base_violations[:20],
+            "external_hosts_top": external_hosts.most_common(20),
         }
         if missing_links:
             issues.append(f"{len(missing_links)} internal links point to missing targets (e.g. {missing_links[:3]})")
         if missing_anchors:
             issues.append(f"{len(missing_anchors)} internal links point to missing anchors (e.g. {missing_anchors[:3]})")
+        if base_violations:
+            issues.append(f"{counts['base_path_violations']} root-relative links omit the base path (e.g. {base_violations[:3]})")
 
     report["issues"] = issues
     report["warnings"] = warnings

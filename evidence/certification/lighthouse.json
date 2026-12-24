@@ -1,0 +1,1484 @@
+{
+  "generated": "2026-12-24T12:59:29.741Z",
+  "chrome": "/root/.cache/ms-playwright/chromium-1260/chrome-linux64/chrome",
+  "repeats": 3,
+  "methodology": "Lighthouse default mobile preset, sequential, same local nginx config; categories performance/accessibility/best-practices/seo",
+  "sites": {
+    "ts-upstream": {
+      "url": "http://127.0.0.1:8081/openai-agents-js/",
+      "mode": "ts",
+      "pages": {
+        "home": {
+          "url": "http://127.0.0.1:8081/openai-agents-js/",
+          "runs": [
+            {
+              "scores": {
+                "performance": 90,
+                "accessibility": 97,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 1201.7734,
+                "LCP_ms": 3474.6986000000006,
+                "TBT_ms": 92.11329999999998,
+                "CLS": 0.00004028038130413656,
+                "speed_index_ms": 1201.7734,
+                "transfer_bytes": 345686,
+                "mainthread_work_ms": 1312.2440000000015,
+                "bootup_ms": 83.12800000000001
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 91,
+                "accessibility": 97,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 1202.6952,
+                "LCP_ms": 3476.7723,
+                "TBT_ms": 54,
+                "CLS": 0.00004028038130413656,
+                "speed_index_ms": 1202.6952,
+                "transfer_bytes": 345744,
+                "mainthread_work_ms": 1058.8160000000012,
+                "bootup_ms": 63.948
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 90,
+                "accessibility": 97,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 1202.5663,
+                "LCP_ms": 3475.8284499999995,
+                "TBT_ms": 97.71685000000002,
+                "CLS": 0.00004028038130413656,
+                "speed_index_ms": 1202.5663,
+                "transfer_bytes": 345779,
+                "mainthread_work_ms": 1264.2200000000007,
+                "bootup_ms": 76.108
+              },
+              "lighthouse_version": "13.9.1"
+            }
+          ],
+          "median": {
+            "scores": {
+              "performance": 90,
+              "accessibility": 97,
+              "best-practices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "FCP_ms": 1202.5663,
+              "LCP_ms": 3475.8284499999995,
+              "TBT_ms": 92.11329999999998,
+              "CLS": 0.00004028038130413656,
+              "speed_index_ms": 1202.5663,
+              "transfer_bytes": 345744,
+              "mainthread_work_ms": 1264.2200000000007,
+              "bootup_ms": 76.108
+            }
+          }
+        },
+        "guide": {
+          "url": "http://127.0.0.1:8081/openai-agents-js/guides/quickstart/",
+          "runs": [
+            {
+              "scores": {
+                "performance": 93,
+                "accessibility": 96,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 1201.3005,
+                "LCP_ms": 2718.1415,
+                "TBT_ms": 197,
+                "CLS": 0,
+                "speed_index_ms": 1201.3005,
+                "transfer_bytes": 296403,
+                "mainthread_work_ms": 1411.2200000000014,
+                "bootup_ms": 103.34799999999998
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 92,
+                "accessibility": 96,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 1200.5679,
+                "LCP_ms": 1200.5679,
+                "TBT_ms": 44.216049999999996,
+                "CLS": 0.1779321120021308,
+                "speed_index_ms": 1200.5679,
+                "transfer_bytes": 296431,
+                "mainthread_work_ms": 1167.2240000000015,
+                "bootup_ms": 75.84800000000001
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 93,
+                "accessibility": 96,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 1201.1529,
+                "LCP_ms": 3170.9859500000002,
+                "TBT_ms": 97,
+                "CLS": 0,
+                "speed_index_ms": 1201.1529,
+                "transfer_bytes": 296487,
+                "mainthread_work_ms": 1239.9400000000016,
+                "bootup_ms": 75.596
+              },
+              "lighthouse_version": "13.9.1"
+            }
+          ],
+          "median": {
+            "scores": {
+              "performance": 93,
+              "accessibility": 96,
+              "best-practices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "FCP_ms": 1201.1529,
+              "LCP_ms": 2718.1415,
+              "TBT_ms": 97,
+              "CLS": 0,
+              "speed_index_ms": 1201.1529,
+              "transfer_bytes": 296431,
+              "mainthread_work_ms": 1239.9400000000016,
+              "bootup_ms": 75.84800000000001
+            }
+          }
+        },
+        "api": {
+          "url": "http://127.0.0.1:8081/openai-agents-js/openai/agents/classes/agent/",
+          "runs": [
+            {
+              "scores": {
+                "performance": 81,
+                "accessibility": 96,
+                "best-practices": 100,
+                "seo": 91
+              },
+              "metrics": {
+                "FCP_ms": 1200.21195,
+                "LCP_ms": 2568.7757,
+                "TBT_ms": 626.9999999999998,
+                "CLS": 0.0016253665216823183,
+                "speed_index_ms": 1200.21195,
+                "transfer_bytes": 307759,
+                "mainthread_work_ms": 2567.3679999999986,
+                "bootup_ms": 121.60000000000001
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 94,
+                "accessibility": 96,
+                "best-practices": 100,
+                "seo": 91
+              },
+              "metrics": {
+                "FCP_ms": 1201.3793,
+                "LCP_ms": 2713.9057000000003,
+                "TBT_ms": 151.31034999999997,
+                "CLS": 0.0004988756019915863,
+                "speed_index_ms": 1201.3793,
+                "transfer_bytes": 307759,
+                "mainthread_work_ms": 1535.672000000003,
+                "bootup_ms": 85.71599999999998
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 92,
+                "accessibility": 96,
+                "best-practices": 100,
+                "seo": 91
+              },
+              "metrics": {
+                "FCP_ms": 1202.3312,
+                "LCP_ms": 3170.5406,
+                "TBT_ms": 132.00000000000023,
+                "CLS": 0.0004988756019915863,
+                "speed_index_ms": 1202.3312,
+                "transfer_bytes": 307755,
+                "mainthread_work_ms": 1470.436000000002,
+                "bootup_ms": 67.31199999999997
+              },
+              "lighthouse_version": "13.9.1"
+            }
+          ],
+          "median": {
+            "scores": {
+              "performance": 92,
+              "accessibility": 96,
+              "best-practices": 100,
+              "seo": 91
+            },
+            "metrics": {
+              "FCP_ms": 1201.3793,
+              "LCP_ms": 2713.9057000000003,
+              "TBT_ms": 151.31034999999997,
+              "CLS": 0.0004988756019915863,
+              "speed_index_ms": 1201.3793,
+              "transfer_bytes": 307759,
+              "mainthread_work_ms": 1535.672000000003,
+              "bootup_ms": 85.71599999999998
+            }
+          }
+        }
+      }
+    },
+    "ts-faithful": {
+      "url": "http://127.0.0.1:8082/openai-agents-js/",
+      "mode": "ts",
+      "pages": {
+        "home": {
+          "url": "http://127.0.0.1:8082/openai-agents-js/",
+          "runs": [
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 100,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 751.9573,
+                "LCP_ms": 751.9573,
+                "TBT_ms": 32,
+                "CLS": 0,
+                "speed_index_ms": 751.9573,
+                "transfer_bytes": 303428,
+                "mainthread_work_ms": 612.8559999999999,
+                "bootup_ms": 17.348
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 100,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 765.1940999999999,
+                "LCP_ms": 765.1940999999999,
+                "TBT_ms": 15,
+                "CLS": 0,
+                "speed_index_ms": 765.1940999999999,
+                "transfer_bytes": 303428,
+                "mainthread_work_ms": 575.2160000000005,
+                "bootup_ms": 16.599999999999998
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 100,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 750.7724000000001,
+                "LCP_ms": 750.7724000000001,
+                "TBT_ms": 7,
+                "CLS": 0,
+                "speed_index_ms": 750.7724000000001,
+                "transfer_bytes": 303428,
+                "mainthread_work_ms": 655.9520000000005,
+                "bootup_ms": 47.61999999999999
+              },
+              "lighthouse_version": "13.9.1"
+            }
+          ],
+          "median": {
+            "scores": {
+              "performance": 100,
+              "accessibility": 100,
+              "best-practices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "FCP_ms": 751.9573,
+              "LCP_ms": 751.9573,
+              "TBT_ms": 15,
+              "CLS": 0,
+              "speed_index_ms": 751.9573,
+              "transfer_bytes": 303428,
+              "mainthread_work_ms": 612.8559999999999,
+              "bootup_ms": 17.348
+            }
+          }
+        },
+        "guide": {
+          "url": "http://127.0.0.1:8082/openai-agents-js/guides/quickstart/",
+          "runs": [
+            {
+              "scores": {
+                "performance": 97,
+                "accessibility": 100,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 768.3074999999999,
+                "LCP_ms": 768.3074999999999,
+                "TBT_ms": 186.42312500000003,
+                "CLS": 0,
+                "speed_index_ms": 768.3074999999999,
+                "transfer_bytes": 302520,
+                "mainthread_work_ms": 1019.5800000000002,
+                "bootup_ms": 28.231999999999996
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 100,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 763.5005000000001,
+                "LCP_ms": 763.5005000000001,
+                "TBT_ms": 41,
+                "CLS": 0,
+                "speed_index_ms": 763.5005000000001,
+                "transfer_bytes": 302520,
+                "mainthread_work_ms": 631.6480000000007,
+                "bootup_ms": 19.475999999999992
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 100,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 768.1353999999999,
+                "LCP_ms": 768.1353999999999,
+                "TBT_ms": 37,
+                "CLS": 0,
+                "speed_index_ms": 768.1353999999999,
+                "transfer_bytes": 302520,
+                "mainthread_work_ms": 563.8279999999999,
+                "bootup_ms": 16.563999999999993
+              },
+              "lighthouse_version": "13.9.1"
+            }
+          ],
+          "median": {
+            "scores": {
+              "performance": 100,
+              "accessibility": 100,
+              "best-practices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "FCP_ms": 768.1353999999999,
+              "LCP_ms": 768.1353999999999,
+              "TBT_ms": 41,
+              "CLS": 0,
+              "speed_index_ms": 768.1353999999999,
+              "transfer_bytes": 302520,
+              "mainthread_work_ms": 631.6480000000007,
+              "bootup_ms": 19.475999999999992
+            }
+          }
+        },
+        "api": {
+          "url": "http://127.0.0.1:8082/openai-agents-js/openai/agents/classes/agent/",
+          "runs": [
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 100,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 751.4821,
+                "LCP_ms": 751.4821,
+                "TBT_ms": 59.25895000000003,
+                "CLS": 0,
+                "speed_index_ms": 751.4821,
+                "transfer_bytes": 310450,
+                "mainthread_work_ms": 667.3040000000007,
+                "bootup_ms": 16.615999999999996
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 100,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 778.0612000000001,
+                "LCP_ms": 778.0612000000001,
+                "TBT_ms": 70,
+                "CLS": 0,
+                "speed_index_ms": 778.0612000000001,
+                "transfer_bytes": 310450,
+                "mainthread_work_ms": 731.5880000000006,
+                "bootup_ms": 14.604
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 100,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 751.1929,
+                "LCP_ms": 751.1929,
+                "TBT_ms": 86,
+                "CLS": 0,
+                "speed_index_ms": 751.1929,
+                "transfer_bytes": 310450,
+                "mainthread_work_ms": 733.9240000000004,
+                "bootup_ms": 26.956000000000007
+              },
+              "lighthouse_version": "13.9.1"
+            }
+          ],
+          "median": {
+            "scores": {
+              "performance": 100,
+              "accessibility": 100,
+              "best-practices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "FCP_ms": 751.4821,
+              "LCP_ms": 751.4821,
+              "TBT_ms": 70,
+              "CLS": 0,
+              "speed_index_ms": 751.4821,
+              "transfer_bytes": 310450,
+              "mainthread_work_ms": 731.5880000000006,
+              "bootup_ms": 16.615999999999996
+            }
+          }
+        }
+      }
+    },
+    "ts-agent": {
+      "url": "http://127.0.0.1:8083/openai-agents-js/",
+      "mode": "ts",
+      "pages": {
+        "home": {
+          "url": "http://127.0.0.1:8083/openai-agents-js/",
+          "runs": [
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 97,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 752.3552,
+                "LCP_ms": 752.3552,
+                "TBT_ms": 0,
+                "CLS": 0,
+                "speed_index_ms": 752.3552,
+                "transfer_bytes": 279273,
+                "mainthread_work_ms": 585.9680000000002,
+                "bootup_ms": 18.175999999999995
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 97,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 751.4405999999999,
+                "LCP_ms": 751.4405999999999,
+                "TBT_ms": 6,
+                "CLS": 0,
+                "speed_index_ms": 751.4405999999999,
+                "transfer_bytes": 279273,
+                "mainthread_work_ms": 583.2880000000002,
+                "bootup_ms": 14.363999999999999
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 97,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 769.2458999999999,
+                "LCP_ms": 769.2458999999999,
+                "TBT_ms": 22,
+                "CLS": 0,
+                "speed_index_ms": 769.2458999999999,
+                "transfer_bytes": 279273,
+                "mainthread_work_ms": 531.6200000000007,
+                "bootup_ms": 15.031999999999996
+              },
+              "lighthouse_version": "13.9.1"
+            }
+          ],
+          "median": {
+            "scores": {
+              "performance": 100,
+              "accessibility": 97,
+              "best-practices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "FCP_ms": 752.3552,
+              "LCP_ms": 752.3552,
+              "TBT_ms": 6,
+              "CLS": 0,
+              "speed_index_ms": 752.3552,
+              "transfer_bytes": 279273,
+              "mainthread_work_ms": 583.2880000000002,
+              "bootup_ms": 15.031999999999996
+            }
+          }
+        },
+        "guide": {
+          "url": "http://127.0.0.1:8083/openai-agents-js/guides/quickstart/",
+          "runs": [
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 100,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 750.9070999999999,
+                "LCP_ms": 750.9070999999999,
+                "TBT_ms": 0,
+                "CLS": 0,
+                "speed_index_ms": 750.9070999999999,
+                "transfer_bytes": 278383,
+                "mainthread_work_ms": 577.6560000000004,
+                "bootup_ms": 20.807999999999996
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 100,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 762.9591,
+                "LCP_ms": 762.9591,
+                "TBT_ms": 11,
+                "CLS": 0,
+                "speed_index_ms": 762.9591,
+                "transfer_bytes": 278383,
+                "mainthread_work_ms": 453.74800000000016,
+                "bootup_ms": 15.535999999999994
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 100,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 764.0391,
+                "LCP_ms": 764.0391,
+                "TBT_ms": 19,
+                "CLS": 0,
+                "speed_index_ms": 764.0391,
+                "transfer_bytes": 278383,
+                "mainthread_work_ms": 508.964,
+                "bootup_ms": 21.319999999999993
+              },
+              "lighthouse_version": "13.9.1"
+            }
+          ],
+          "median": {
+            "scores": {
+              "performance": 100,
+              "accessibility": 100,
+              "best-practices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "FCP_ms": 762.9591,
+              "LCP_ms": 762.9591,
+              "TBT_ms": 11,
+              "CLS": 0,
+              "speed_index_ms": 762.9591,
+              "transfer_bytes": 278383,
+              "mainthread_work_ms": 508.964,
+              "bootup_ms": 20.807999999999996
+            }
+          }
+        },
+        "api": {
+          "url": "http://127.0.0.1:8083/openai-agents-js/openai/agents/classes/agent/",
+          "runs": [
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 100,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 750.3842999999999,
+                "LCP_ms": 750.3842999999999,
+                "TBT_ms": 10.5,
+                "CLS": 0,
+                "speed_index_ms": 750.3842999999999,
+                "transfer_bytes": 286146,
+                "mainthread_work_ms": 748.0840000000002,
+                "bootup_ms": 17.783999999999995
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 100,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 750.4525000000001,
+                "LCP_ms": 750.4525000000001,
+                "TBT_ms": 51,
+                "CLS": 0,
+                "speed_index_ms": 750.4525000000001,
+                "transfer_bytes": 286146,
+                "mainthread_work_ms": 653.2120000000004,
+                "bootup_ms": 14.176
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 94,
+                "accessibility": 100,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 759.8221000000001,
+                "LCP_ms": 759.8221000000001,
+                "TBT_ms": 282.08895000000007,
+                "CLS": 0,
+                "speed_index_ms": 786.2533521628677,
+                "transfer_bytes": 286146,
+                "mainthread_work_ms": 1740.244000000001,
+                "bootup_ms": 53.74799999999998
+              },
+              "lighthouse_version": "13.9.1"
+            }
+          ],
+          "median": {
+            "scores": {
+              "performance": 100,
+              "accessibility": 100,
+              "best-practices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "FCP_ms": 750.4525000000001,
+              "LCP_ms": 750.4525000000001,
+              "TBT_ms": 51,
+              "CLS": 0,
+              "speed_index_ms": 750.4525000000001,
+              "transfer_bytes": 286146,
+              "mainthread_work_ms": 748.0840000000002,
+              "bootup_ms": 17.783999999999995
+            }
+          }
+        }
+      }
+    },
+    "py-upstream": {
+      "url": "http://127.0.0.1:8084/openai-agents-python/",
+      "mode": "py",
+      "pages": {
+        "home": {
+          "url": "http://127.0.0.1:8084/openai-agents-python/",
+          "runs": [
+            {
+              "scores": {
+                "performance": 98,
+                "accessibility": 90,
+                "best-practices": 96,
+                "seo": 82
+              },
+              "metrics": {
+                "FCP_ms": 1456.3686999999998,
+                "LCP_ms": 1456.3686999999998,
+                "TBT_ms": 135.9999999999999,
+                "CLS": 0,
+                "speed_index_ms": 1456.3686999999998,
+                "transfer_bytes": 3448913,
+                "mainthread_work_ms": 1919.59599999999,
+                "bootup_ms": 664.7559999999997
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 89,
+                "accessibility": 90,
+                "best-practices": 96,
+                "seo": 82
+              },
+              "metrics": {
+                "FCP_ms": 1517.6742,
+                "LCP_ms": 1517.6742,
+                "TBT_ms": 124.5,
+                "CLS": 0.19744326274136303,
+                "speed_index_ms": 1517.6742,
+                "transfer_bytes": 3448906,
+                "mainthread_work_ms": 1749.2239999999936,
+                "bootup_ms": 643.7960000000006
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 87,
+                "accessibility": 90,
+                "best-practices": 96,
+                "seo": 82
+              },
+              "metrics": {
+                "FCP_ms": 1559.9134999999999,
+                "LCP_ms": 1559.9134999999999,
+                "TBT_ms": 119,
+                "CLS": 0.221850513089235,
+                "speed_index_ms": 1559.9134999999999,
+                "transfer_bytes": 3448908,
+                "mainthread_work_ms": 1732.1479999999992,
+                "bootup_ms": 642.4600000000003
+              },
+              "lighthouse_version": "13.9.1"
+            }
+          ],
+          "median": {
+            "scores": {
+              "performance": 89,
+              "accessibility": 90,
+              "best-practices": 96,
+              "seo": 82
+            },
+            "metrics": {
+              "FCP_ms": 1517.6742,
+              "LCP_ms": 1517.6742,
+              "TBT_ms": 124.5,
+              "CLS": 0.19744326274136303,
+              "speed_index_ms": 1517.6742,
+              "transfer_bytes": 3448908,
+              "mainthread_work_ms": 1749.2239999999936,
+              "bootup_ms": 643.7960000000006
+            }
+          }
+        },
+        "guide": {
+          "url": "http://127.0.0.1:8084/openai-agents-python/agents/",
+          "runs": [
+            {
+              "scores": {
+                "performance": 90,
+                "accessibility": 90,
+                "best-practices": 96,
+                "seo": 82
+              },
+              "metrics": {
+                "FCP_ms": 1727.1234000000002,
+                "LCP_ms": 1727.1234000000002,
+                "TBT_ms": 211.5,
+                "CLS": 0.1404130214978346,
+                "speed_index_ms": 1727.1234000000002,
+                "transfer_bytes": 3392540,
+                "mainthread_work_ms": 1912.6839999999913,
+                "bootup_ms": 545.0800000000006
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 90,
+                "accessibility": 90,
+                "best-practices": 96,
+                "seo": 82
+              },
+              "metrics": {
+                "FCP_ms": 1728.1677,
+                "LCP_ms": 1728.1677,
+                "TBT_ms": 204.5,
+                "CLS": 0.1404130214978346,
+                "speed_index_ms": 1728.1677,
+                "transfer_bytes": 3392531,
+                "mainthread_work_ms": 1915.051999999991,
+                "bootup_ms": 514.6920000000003
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 90,
+                "accessibility": 90,
+                "best-practices": 96,
+                "seo": 82
+              },
+              "metrics": {
+                "FCP_ms": 1732.2161500000002,
+                "LCP_ms": 1732.2161500000002,
+                "TBT_ms": 221,
+                "CLS": 0.1404130214978346,
+                "speed_index_ms": 1732.2161500000002,
+                "transfer_bytes": 3392529,
+                "mainthread_work_ms": 1865.959999999993,
+                "bootup_ms": 518.7800000000005
+              },
+              "lighthouse_version": "13.9.1"
+            }
+          ],
+          "median": {
+            "scores": {
+              "performance": 90,
+              "accessibility": 90,
+              "best-practices": 96,
+              "seo": 82
+            },
+            "metrics": {
+              "FCP_ms": 1728.1677,
+              "LCP_ms": 1728.1677,
+              "TBT_ms": 211.5,
+              "CLS": 0.1404130214978346,
+              "speed_index_ms": 1728.1677,
+              "transfer_bytes": 3392531,
+              "mainthread_work_ms": 1912.6839999999913,
+              "bootup_ms": 518.7800000000005
+            }
+          }
+        },
+        "api": {
+          "url": "http://127.0.0.1:8084/openai-agents-python/ref/agent/",
+          "runs": [
+            {
+              "scores": {
+                "performance": 73,
+                "accessibility": 92,
+                "best-practices": 96,
+                "seo": 82
+              },
+              "metrics": {
+                "FCP_ms": 1907.5211,
+                "LCP_ms": 3323.6527499999997,
+                "TBT_ms": 628.7049999999999,
+                "CLS": 0.09120699790345464,
+                "speed_index_ms": 1907.5211,
+                "transfer_bytes": 3468843,
+                "mainthread_work_ms": 3206.5999999999913,
+                "bootup_ms": 636.0880000000004
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 72,
+                "accessibility": 92,
+                "best-practices": 96,
+                "seo": 82
+              },
+              "metrics": {
+                "FCP_ms": 1906.0235999999998,
+                "LCP_ms": 3324.1639999999993,
+                "TBT_ms": 694.6890000000001,
+                "CLS": 0.09120699790345464,
+                "speed_index_ms": 1906.0235999999998,
+                "transfer_bytes": 3468839,
+                "mainthread_work_ms": 3301.747999999982,
+                "bootup_ms": 682.0879999999985
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 73,
+                "accessibility": 92,
+                "best-practices": 96,
+                "seo": 82
+              },
+              "metrics": {
+                "FCP_ms": 1905.4262,
+                "LCP_ms": 3323.8974999999996,
+                "TBT_ms": 719.6199999999997,
+                "CLS": 0,
+                "speed_index_ms": 1905.4262,
+                "transfer_bytes": 3468906,
+                "mainthread_work_ms": 3438.703999999986,
+                "bootup_ms": 678.0760000000005
+              },
+              "lighthouse_version": "13.9.1"
+            }
+          ],
+          "median": {
+            "scores": {
+              "performance": 73,
+              "accessibility": 92,
+              "best-practices": 96,
+              "seo": 82
+            },
+            "metrics": {
+              "FCP_ms": 1906.0235999999998,
+              "LCP_ms": 3323.8974999999996,
+              "TBT_ms": 694.6890000000001,
+              "CLS": 0.09120699790345464,
+              "speed_index_ms": 1906.0235999999998,
+              "transfer_bytes": 3468843,
+              "mainthread_work_ms": 3301.747999999982,
+              "bootup_ms": 678.0760000000005
+            }
+          }
+        }
+      }
+    },
+    "py-faithful": {
+      "url": "http://127.0.0.1:8085/openai-agents-python/",
+      "mode": "py",
+      "pages": {
+        "home": {
+          "url": "http://127.0.0.1:8085/openai-agents-python/",
+          "runs": [
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 100,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 770.2501,
+                "LCP_ms": 770.2501,
+                "TBT_ms": 43.5,
+                "CLS": 0,
+                "speed_index_ms": 770.2501,
+                "transfer_bytes": 180589,
+                "mainthread_work_ms": 538.4760000000002,
+                "bootup_ms": 16.496
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 100,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 750.9971,
+                "LCP_ms": 750.9971,
+                "TBT_ms": 33,
+                "CLS": 0,
+                "speed_index_ms": 750.9971,
+                "transfer_bytes": 180589,
+                "mainthread_work_ms": 493.8480000000001,
+                "bootup_ms": 17.375999999999998
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 100,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 751.3405,
+                "LCP_ms": 751.3405,
+                "TBT_ms": 42,
+                "CLS": 0,
+                "speed_index_ms": 751.3405,
+                "transfer_bytes": 180589,
+                "mainthread_work_ms": 510.4720000000003,
+                "bootup_ms": 22.067999999999998
+              },
+              "lighthouse_version": "13.9.1"
+            }
+          ],
+          "median": {
+            "scores": {
+              "performance": 100,
+              "accessibility": 100,
+              "best-practices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "FCP_ms": 751.3405,
+              "LCP_ms": 751.3405,
+              "TBT_ms": 42,
+              "CLS": 0,
+              "speed_index_ms": 751.3405,
+              "transfer_bytes": 180589,
+              "mainthread_work_ms": 510.4720000000003,
+              "bootup_ms": 17.375999999999998
+            }
+          }
+        },
+        "guide": {
+          "url": "http://127.0.0.1:8085/openai-agents-python/agents/",
+          "runs": [
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 100,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 751.9462000000001,
+                "LCP_ms": 751.9462000000001,
+                "TBT_ms": 0,
+                "CLS": 0,
+                "speed_index_ms": 751.9462000000001,
+                "transfer_bytes": 187370,
+                "mainthread_work_ms": 580.2120000000001,
+                "bootup_ms": 14.015999999999995
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 100,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 751.7865999999999,
+                "LCP_ms": 751.7865999999999,
+                "TBT_ms": 62,
+                "CLS": 0,
+                "speed_index_ms": 751.7865999999999,
+                "transfer_bytes": 187370,
+                "mainthread_work_ms": 661.9520000000007,
+                "bootup_ms": 26.512
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 100,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 750.4466,
+                "LCP_ms": 750.4466,
+                "TBT_ms": 0,
+                "CLS": 0,
+                "speed_index_ms": 750.4466,
+                "transfer_bytes": 187370,
+                "mainthread_work_ms": 636.9439999999996,
+                "bootup_ms": 19.61999999999999
+              },
+              "lighthouse_version": "13.9.1"
+            }
+          ],
+          "median": {
+            "scores": {
+              "performance": 100,
+              "accessibility": 100,
+              "best-practices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "FCP_ms": 751.7865999999999,
+              "LCP_ms": 751.7865999999999,
+              "TBT_ms": 0,
+              "CLS": 0,
+              "speed_index_ms": 751.7865999999999,
+              "transfer_bytes": 187370,
+              "mainthread_work_ms": 636.9439999999996,
+              "bootup_ms": 19.61999999999999
+            }
+          }
+        },
+        "api": {
+          "url": "http://127.0.0.1:8085/openai-agents-python/ref/agent/",
+          "runs": [
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 100,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 773.3037999999999,
+                "LCP_ms": 773.3037999999999,
+                "TBT_ms": 53,
+                "CLS": 0,
+                "speed_index_ms": 773.3037999999999,
+                "transfer_bytes": 186882,
+                "mainthread_work_ms": 568.136,
+                "bootup_ms": 17.808
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 100,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 751.4812,
+                "LCP_ms": 751.4812,
+                "TBT_ms": 62,
+                "CLS": 0,
+                "speed_index_ms": 751.4812,
+                "transfer_bytes": 186882,
+                "mainthread_work_ms": 603.0680000000003,
+                "bootup_ms": 15.659999999999997
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 100,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 770.4345000000001,
+                "LCP_ms": 770.4345000000001,
+                "TBT_ms": 10.891375000000039,
+                "CLS": 0,
+                "speed_index_ms": 770.4345000000001,
+                "transfer_bytes": 186882,
+                "mainthread_work_ms": 723.5240000000007,
+                "bootup_ms": 21.064
+              },
+              "lighthouse_version": "13.9.1"
+            }
+          ],
+          "median": {
+            "scores": {
+              "performance": 100,
+              "accessibility": 100,
+              "best-practices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "FCP_ms": 770.4345000000001,
+              "LCP_ms": 770.4345000000001,
+              "TBT_ms": 53,
+              "CLS": 0,
+              "speed_index_ms": 770.4345000000001,
+              "transfer_bytes": 186882,
+              "mainthread_work_ms": 603.0680000000003,
+              "bootup_ms": 17.808
+            }
+          }
+        }
+      }
+    },
+    "py-agent": {
+      "url": "http://127.0.0.1:8086/openai-agents-python/",
+      "mode": "py",
+      "pages": {
+        "home": {
+          "url": "http://127.0.0.1:8086/openai-agents-python/",
+          "runs": [
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 100,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 766.5497,
+                "LCP_ms": 766.5497,
+                "TBT_ms": 47,
+                "CLS": 0,
+                "speed_index_ms": 766.5497,
+                "transfer_bytes": 158492,
+                "mainthread_work_ms": 633.1480000000007,
+                "bootup_ms": 21.859999999999992
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 100,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 752.1780000000001,
+                "LCP_ms": 752.1780000000001,
+                "TBT_ms": 28,
+                "CLS": 0,
+                "speed_index_ms": 752.1780000000001,
+                "transfer_bytes": 158492,
+                "mainthread_work_ms": 502.3560000000007,
+                "bootup_ms": 19.272
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 100,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 751.1940999999999,
+                "LCP_ms": 751.1940999999999,
+                "TBT_ms": 21,
+                "CLS": 0,
+                "speed_index_ms": 751.1940999999999,
+                "transfer_bytes": 158492,
+                "mainthread_work_ms": 477.7080000000005,
+                "bootup_ms": 16.659999999999997
+              },
+              "lighthouse_version": "13.9.1"
+            }
+          ],
+          "median": {
+            "scores": {
+              "performance": 100,
+              "accessibility": 100,
+              "best-practices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "FCP_ms": 752.1780000000001,
+              "LCP_ms": 752.1780000000001,
+              "TBT_ms": 28,
+              "CLS": 0,
+              "speed_index_ms": 752.1780000000001,
+              "transfer_bytes": 158492,
+              "mainthread_work_ms": 502.3560000000007,
+              "bootup_ms": 19.272
+            }
+          }
+        },
+        "guide": {
+          "url": "http://127.0.0.1:8086/openai-agents-python/agents/",
+          "runs": [
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 100,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 752.8162,
+                "LCP_ms": 752.8162,
+                "TBT_ms": 59,
+                "CLS": 0,
+                "speed_index_ms": 752.8162,
+                "transfer_bytes": 165240,
+                "mainthread_work_ms": 660.7560000000002,
+                "bootup_ms": 18.311999999999994
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 100,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 751.3542,
+                "LCP_ms": 751.3542,
+                "TBT_ms": 82,
+                "CLS": 0,
+                "speed_index_ms": 751.3542,
+                "transfer_bytes": 165240,
+                "mainthread_work_ms": 692.9160000000004,
+                "bootup_ms": 16.08
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 100,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 755.2248999999999,
+                "LCP_ms": 755.2248999999999,
+                "TBT_ms": 0,
+                "CLS": 0,
+                "speed_index_ms": 755.2248999999999,
+                "transfer_bytes": 165240,
+                "mainthread_work_ms": 682.0000000000002,
+                "bootup_ms": 17.604
+              },
+              "lighthouse_version": "13.9.1"
+            }
+          ],
+          "median": {
+            "scores": {
+              "performance": 100,
+              "accessibility": 100,
+              "best-practices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "FCP_ms": 752.8162,
+              "LCP_ms": 752.8162,
+              "TBT_ms": 59,
+              "CLS": 0,
+              "speed_index_ms": 752.8162,
+              "transfer_bytes": 165240,
+              "mainthread_work_ms": 682.0000000000002,
+              "bootup_ms": 17.604
+            }
+          }
+        },
+        "api": {
+          "url": "http://127.0.0.1:8086/openai-agents-python/ref/agent/",
+          "runs": [
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 96,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 751.9446,
+                "LCP_ms": 751.9446,
+                "TBT_ms": 45,
+                "CLS": 0,
+                "speed_index_ms": 751.9446,
+                "transfer_bytes": 164662,
+                "mainthread_work_ms": 566.0880000000002,
+                "bootup_ms": 19.156
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 96,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 752.7565,
+                "LCP_ms": 752.7565,
+                "TBT_ms": 49,
+                "CLS": 0,
+                "speed_index_ms": 752.7565,
+                "transfer_bytes": 164662,
+                "mainthread_work_ms": 580.9520000000008,
+                "bootup_ms": 15.875999999999998
+              },
+              "lighthouse_version": "13.9.1"
+            },
+            {
+              "scores": {
+                "performance": 100,
+                "accessibility": 96,
+                "best-practices": 100,
+                "seo": 100
+              },
+              "metrics": {
+                "FCP_ms": 751.145,
+                "LCP_ms": 751.145,
+                "TBT_ms": 42.5,
+                "CLS": 0,
+                "speed_index_ms": 751.145,
+                "transfer_bytes": 164662,
+                "mainthread_work_ms": 530.1280000000002,
+                "bootup_ms": 14.411999999999997
+              },
+              "lighthouse_version": "13.9.1"
+            }
+          ],
+          "median": {
+            "scores": {
+              "performance": 100,
+              "accessibility": 96,
+              "best-practices": 100,
+              "seo": 100
+            },
+            "metrics": {
+              "FCP_ms": 751.9446,
+              "LCP_ms": 751.9446,
+              "TBT_ms": 45,
+              "CLS": 0,
+              "speed_index_ms": 751.9446,
+              "transfer_bytes": 164662,
+              "mainthread_work_ms": 566.0880000000002,
+              "bootup_ms": 15.875999999999998
+            }
+          }
+        }
+      }
+    }
+  }
+}

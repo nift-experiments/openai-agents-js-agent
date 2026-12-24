@@ -43,7 +43,7 @@ $[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]$[site :=
   <div class="content-column">
     <main id="main" class="content">
       <article class="prose layout-$[d.layout]">
-@if(d.layout != "home"){<header class="page-header"><p class="eyebrow">$[d.layout == "api" ? html_escape(d.ui.api) : html_escape(d.ui.docs)]</p><h1>$[html_escape(d.title)]</h1>@if(d.description && d.layout == "guide"){<p class="lede">$[html_escape(d.description)]</p>}</header>}
+@if(d.layout != "home"){<header class="page-header"><p class="eyebrow">@if(d.layout == "api"){$[html_escape(d.ui.api)]} else {$[html_escape(d.ui.docs)]}</p><h1 id="_top">$[html_escape(d.title)]</h1></header>}
 $[d.body]
       </article>
 @if(d.toc.size() > 0){<aside class="toc" aria-label="$[attr_escape(d.ui.on_this_page)]"><p class="toc-title">$[html_escape(d.ui.on_this_page)]</p><nav>@for(h : d.toc){<a class="toc-link" style="--depth: $[h.depth]" href="#$[attr_escape(h.id)]">$[html_escape(h.text)]</a>}</nav></aside>}

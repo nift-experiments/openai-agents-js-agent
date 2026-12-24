@@ -1,0 +1,492 @@
+{
+  "project": "openai-agents-js",
+  "variant": "agent",
+  "timestamp": "2026-12-24T13:33:44Z",
+  "base_build": {
+    "cmd": [
+      "/root/campaign/repos/openai-agents-js-agent/.venv/bin/python",
+      "/root/campaign/nift-diff-irulgref/inc-base/scripts/build.py",
+      "--cold"
+    ],
+    "args": [
+      "--cold"
+    ],
+    "returncode": 0,
+    "seconds": 90.917,
+    "log": "/root/campaign/repos/openai-agents-js-agent/evidence/benchmarks/differential-logs/base-cold.log"
+  },
+  "base_files": 5166,
+  "mutations": {
+    "doc_edit": {
+      "incremental": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js-agent/.venv/bin/python",
+          "/root/campaign/nift-diff-irulgref/inc-doc_edit/scripts/build.py"
+        ],
+        "args": [],
+        "returncode": 0,
+        "seconds": 4.169,
+        "log": "/root/campaign/repos/openai-agents-js-agent/evidence/benchmarks/differential-logs/doc_edit-incremental.log"
+      },
+      "clean": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js-agent/.venv/bin/python",
+          "/root/campaign/nift-diff-irulgref/clean-doc_edit/scripts/build.py",
+          "--cold"
+        ],
+        "args": [
+          "--cold"
+        ],
+        "returncode": 0,
+        "seconds": 76.755,
+        "log": "/root/campaign/repos/openai-agents-js-agent/evidence/benchmarks/differential-logs/doc_edit-clean.log"
+      },
+      "comparison": {
+        "identical": true,
+        "added": [],
+        "removed": [],
+        "changed": [],
+        "counts": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0,
+          "files": 5166
+        }
+      },
+      "passed": true
+    },
+    "translation_edit": {
+      "incremental": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js-agent/.venv/bin/python",
+          "/root/campaign/nift-diff-irulgref/inc-translation_edit/scripts/build.py"
+        ],
+        "args": [],
+        "returncode": 0,
+        "seconds": 3.883,
+        "log": "/root/campaign/repos/openai-agents-js-agent/evidence/benchmarks/differential-logs/translation_edit-incremental.log"
+      },
+      "clean": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js-agent/.venv/bin/python",
+          "/root/campaign/nift-diff-irulgref/clean-translation_edit/scripts/build.py",
+          "--cold"
+        ],
+        "args": [
+          "--cold"
+        ],
+        "returncode": 0,
+        "seconds": 82.33,
+        "log": "/root/campaign/repos/openai-agents-js-agent/evidence/benchmarks/differential-logs/translation_edit-clean.log"
+      },
+      "comparison": {
+        "identical": true,
+        "added": [],
+        "removed": [],
+        "changed": [],
+        "counts": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0,
+          "files": 5166
+        }
+      },
+      "passed": true
+    },
+    "template_change": {
+      "incremental": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js-agent/.venv/bin/python",
+          "/root/campaign/nift-diff-irulgref/inc-template_change/scripts/build.py"
+        ],
+        "args": [],
+        "returncode": 0,
+        "seconds": 5.982,
+        "log": "/root/campaign/repos/openai-agents-js-agent/evidence/benchmarks/differential-logs/template_change-incremental.log"
+      },
+      "clean": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js-agent/.venv/bin/python",
+          "/root/campaign/nift-diff-irulgref/clean-template_change/scripts/build.py",
+          "--cold"
+        ],
+        "args": [
+          "--cold"
+        ],
+        "returncode": 0,
+        "seconds": 54.273,
+        "log": "/root/campaign/repos/openai-agents-js-agent/evidence/benchmarks/differential-logs/template_change-clean.log"
+      },
+      "comparison": {
+        "identical": true,
+        "added": [],
+        "removed": [],
+        "changed": [],
+        "counts": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0,
+          "files": 5166
+        }
+      },
+      "passed": true
+    },
+    "api_docstring_edit": {
+      "incremental": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js-agent/.venv/bin/python",
+          "/root/campaign/nift-diff-irulgref/inc-api_docstring_edit/scripts/build.py"
+        ],
+        "args": [],
+        "returncode": 0,
+        "seconds": 8.979,
+        "log": "/root/campaign/repos/openai-agents-js-agent/evidence/benchmarks/differential-logs/api_docstring_edit-incremental.log"
+      },
+      "clean": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js-agent/.venv/bin/python",
+          "/root/campaign/nift-diff-irulgref/clean-api_docstring_edit/scripts/build.py",
+          "--cold"
+        ],
+        "args": [
+          "--cold"
+        ],
+        "returncode": 0,
+        "seconds": 55.523,
+        "log": "/root/campaign/repos/openai-agents-js-agent/evidence/benchmarks/differential-logs/api_docstring_edit-clean.log"
+      },
+      "comparison": {
+        "identical": true,
+        "added": [],
+        "removed": [],
+        "changed": [],
+        "counts": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0,
+          "files": 5166
+        }
+      },
+      "passed": true
+    },
+    "api_signature_edit": {
+      "incremental": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js-agent/.venv/bin/python",
+          "/root/campaign/nift-diff-irulgref/inc-api_signature_edit/scripts/build.py"
+        ],
+        "args": [],
+        "returncode": 0,
+        "seconds": 9.482,
+        "log": "/root/campaign/repos/openai-agents-js-agent/evidence/benchmarks/differential-logs/api_signature_edit-incremental.log"
+      },
+      "clean": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js-agent/.venv/bin/python",
+          "/root/campaign/nift-diff-irulgref/clean-api_signature_edit/scripts/build.py",
+          "--cold"
+        ],
+        "args": [
+          "--cold"
+        ],
+        "returncode": 0,
+        "seconds": 57.813,
+        "log": "/root/campaign/repos/openai-agents-js-agent/evidence/benchmarks/differential-logs/api_signature_edit-clean.log"
+      },
+      "comparison": {
+        "identical": true,
+        "added": [],
+        "removed": [],
+        "changed": [],
+        "counts": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0,
+          "files": 5166
+        }
+      },
+      "passed": true
+    },
+    "add_public_api": {
+      "incremental": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js-agent/.venv/bin/python",
+          "/root/campaign/nift-diff-irulgref/inc-add_public_api/scripts/build.py"
+        ],
+        "args": [],
+        "returncode": 0,
+        "seconds": 8.597,
+        "log": "/root/campaign/repos/openai-agents-js-agent/evidence/benchmarks/differential-logs/add_public_api-incremental.log"
+      },
+      "clean": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js-agent/.venv/bin/python",
+          "/root/campaign/nift-diff-irulgref/clean-add_public_api/scripts/build.py",
+          "--cold"
+        ],
+        "args": [
+          "--cold"
+        ],
+        "returncode": 0,
+        "seconds": 54.819,
+        "log": "/root/campaign/repos/openai-agents-js-agent/evidence/benchmarks/differential-logs/add_public_api-clean.log"
+      },
+      "comparison": {
+        "identical": true,
+        "added": [],
+        "removed": [],
+        "changed": [],
+        "counts": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0,
+          "files": 5170
+        }
+      },
+      "passed": true
+    },
+    "same_mtime_doc_edit": {
+      "incremental": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js-agent/.venv/bin/python",
+          "/root/campaign/nift-diff-irulgref/inc-same_mtime_doc_edit/scripts/build.py"
+        ],
+        "args": [],
+        "returncode": 0,
+        "seconds": 3.338,
+        "log": "/root/campaign/repos/openai-agents-js-agent/evidence/benchmarks/differential-logs/same_mtime_doc_edit-incremental.log"
+      },
+      "clean": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js-agent/.venv/bin/python",
+          "/root/campaign/nift-diff-irulgref/clean-same_mtime_doc_edit/scripts/build.py",
+          "--cold"
+        ],
+        "args": [
+          "--cold"
+        ],
+        "returncode": 0,
+        "seconds": 57.25,
+        "log": "/root/campaign/repos/openai-agents-js-agent/evidence/benchmarks/differential-logs/same_mtime_doc_edit-clean.log"
+      },
+      "comparison": {
+        "identical": true,
+        "added": [],
+        "removed": [],
+        "changed": [],
+        "counts": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0,
+          "files": 5166
+        }
+      },
+      "passed": true
+    },
+    "renderer_change": {
+      "incremental": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js-agent/.venv/bin/python",
+          "/root/campaign/nift-diff-irulgref/inc-renderer_change/scripts/build.py"
+        ],
+        "args": [],
+        "returncode": 0,
+        "seconds": 18.826,
+        "log": "/root/campaign/repos/openai-agents-js-agent/evidence/benchmarks/differential-logs/renderer_change-incremental.log"
+      },
+      "clean": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js-agent/.venv/bin/python",
+          "/root/campaign/nift-diff-irulgref/clean-renderer_change/scripts/build.py",
+          "--cold"
+        ],
+        "args": [
+          "--cold"
+        ],
+        "returncode": 0,
+        "seconds": 50.768,
+        "log": "/root/campaign/repos/openai-agents-js-agent/evidence/benchmarks/differential-logs/renderer_change-clean.log"
+      },
+      "comparison": {
+        "identical": true,
+        "added": [],
+        "removed": [],
+        "changed": [],
+        "counts": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0,
+          "files": 5166
+        }
+      },
+      "passed": true
+    },
+    "add_then_remove_public_api": {
+      "add": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js-agent/.venv/bin/python",
+          "/root/campaign/nift-diff-irulgref/inc-add-remove/scripts/build.py"
+        ],
+        "args": [],
+        "returncode": 0,
+        "seconds": 11.448,
+        "log": "/root/campaign/repos/openai-agents-js-agent/evidence/benchmarks/differential-logs/add-remove-add.log"
+      },
+      "remove": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js-agent/.venv/bin/python",
+          "/root/campaign/nift-diff-irulgref/inc-add-remove/scripts/build.py"
+        ],
+        "args": [],
+        "returncode": 0,
+        "seconds": 12.225,
+        "log": "/root/campaign/repos/openai-agents-js-agent/evidence/benchmarks/differential-logs/add-remove-remove.log"
+      },
+      "restored_comparison": {
+        "identical": true,
+        "added": [],
+        "removed": [],
+        "changed": [],
+        "counts": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0,
+          "files": 5166
+        }
+      },
+      "passed": true
+    }
+  },
+  "recovery": {
+    "corrupted_output_verify_and_repair": {
+      "verify_returncode": 1,
+      "repair": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js-agent/.venv/bin/python",
+          "/root/campaign/nift-diff-irulgref/rec-corrupt/scripts/build.py",
+          "--repair-outputs"
+        ],
+        "args": [
+          "--repair-outputs"
+        ],
+        "returncode": 0,
+        "seconds": 6.111,
+        "log": "/root/campaign/repos/openai-agents-js-agent/evidence/benchmarks/differential-logs/corrupt-repair.log"
+      },
+      "comparison": {
+        "identical": true,
+        "added": [],
+        "removed": [],
+        "changed": [],
+        "counts": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0,
+          "files": 5166
+        }
+      },
+      "passed": true
+    },
+    "corrupted_output_fast_path": {
+      "build": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js-agent/.venv/bin/python",
+          "/root/campaign/nift-diff-irulgref/rec-corrupt-normal/scripts/build.py"
+        ],
+        "args": [],
+        "returncode": 0,
+        "seconds": 6.888,
+        "log": "/root/campaign/repos/openai-agents-js-agent/evidence/benchmarks/differential-logs/corrupt-normal.log"
+      },
+      "comparison": {
+        "identical": true,
+        "added": [],
+        "removed": [],
+        "changed": [],
+        "counts": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0,
+          "files": 5166
+        }
+      },
+      "passed": true
+    },
+    "missing_output": {
+      "build": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js-agent/.venv/bin/python",
+          "/root/campaign/nift-diff-irulgref/rec-missing/scripts/build.py"
+        ],
+        "args": [],
+        "returncode": 0,
+        "seconds": 4.869,
+        "log": "/root/campaign/repos/openai-agents-js-agent/evidence/benchmarks/differential-logs/missing-html.log"
+      },
+      "comparison": {
+        "identical": true,
+        "added": [],
+        "removed": [],
+        "changed": [],
+        "counts": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0,
+          "files": 5166
+        }
+      },
+      "passed": true
+    },
+    "partial_cache_and_search": {
+      "build": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js-agent/.venv/bin/python",
+          "/root/campaign/nift-diff-irulgref/rec-partial-cache/scripts/build.py"
+        ],
+        "args": [],
+        "returncode": 0,
+        "seconds": 5.843,
+        "log": "/root/campaign/repos/openai-agents-js-agent/evidence/benchmarks/differential-logs/partial-cache.log"
+      },
+      "comparison": {
+        "identical": true,
+        "added": [],
+        "removed": [],
+        "changed": [],
+        "counts": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0,
+          "files": 5166
+        }
+      },
+      "passed": true
+    },
+    "interrupted_build": {
+      "build": {
+        "cmd": [
+          "/root/campaign/repos/openai-agents-js-agent/.venv/bin/python",
+          "/root/campaign/nift-diff-irulgref/rec-interrupted/scripts/build.py"
+        ],
+        "args": [],
+        "returncode": 0,
+        "seconds": 5.309,
+        "log": "/root/campaign/repos/openai-agents-js-agent/evidence/benchmarks/differential-logs/interrupted-recovery.log"
+      },
+      "comparison": {
+        "identical": true,
+        "added": [],
+        "removed": [],
+        "changed": [],
+        "counts": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0,
+          "files": 5166
+        }
+      },
+      "passed": true
+    }
+  },
+  "passed": true
+}

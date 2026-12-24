@@ -1,0 +1,73 @@
+{
+  "reviewer_a": "Reviewer A (independent code/maintenance/security agent review): found no RCE/path-traversal path in reviewed production scripts and confirmed argument-array subprocess use and raw-import containment; identified high-severity false-pass risks in semantic/anchor certification gates (fixed) plus medium residual risks in cache-context validation, agent minifier whitespace heuristic, search synchronization, serving root/CPU/gzip caveats, scripted task/portability assertions and cloned helper drift. These are disclosed and partially hardened in final harnesses; no blanket security certification claimed.",
+  "reviewer_b": "Reviewer B (independent methodology/evidence agent review): verified defensibility of route parity, directional build-speed/memory improvement, architecture/independence and stated limitations; required explicit caveats for serving/compression/cache, browser/Lighthouse breadth, search latency floors/stale DOM, token-bag semantic classification/authored English scope, portability/agent-task scope, host/memory reporting and audit/licence scope. Final report text and evidence labels were narrowed accordingly; final ten-repetition evidence was synced after review.",
+  "reviewer_findings": {
+    "reviewer_a": "See discovery log in sessions; summary in reviewer_a and discrepancy_response.",
+    "reviewer_b": "See discovery log in sessions; summary in reviewer_b and discrepancy_response."
+  },
+  "discrepancy_response": [
+    {
+      "finding": "Reports claimed three upstream warm repeats while round-two JSON contained one cold + two warm.",
+      "investigation": "Round-two raw JSON/logs show cold first builds (JS 271.348 s, Python 257.749 s) plus two warm observations; the cold run was mislabelled.",
+      "result": "Final campaign ran 10 fresh warm observations per upstream: JS median 231.53 s (227.81–237.97), Python median 261.61 s (252.77–270.51); cold values in reports are labelled historical round-two references.",
+      "action": "Retain all raw observations in upstream-warm-cert.json; collector fails if either upstream does not have 10 successful warm rows.",
+      "evidence": "evidence/certification/upstream-warm-cert.json; lab report benchmark table"
+    },
+    {
+      "finding": "Published link totals disagreed with committed verification JSON.",
+      "investigation": "Stale hardcoded report numbers; hreflang changed from relative to absolute same-origin and old counter excluded it.",
+      "result": "Final verification reports link/anchor categories separately from canonical JSON; report tables derive counts programmatically.",
+      "action": "Removed hardcoded link totals; report distinguishes occurrences, internal/same-origin/fragment/external, unique destinations, anchor occurrences and missing counts.",
+      "evidence": "investigation/verification-report.json; evidence/certification/"
+    },
+    {
+      "finding": "TypeScript round-two evidence omitted browser/serving data cited by reports.",
+      "investigation": "Raw evidence existed only in working files.",
+      "result": "Final campaign regenerated and retained browser/axe, Lighthouse, serving, search, semantics, anchors, differential, agent-task, portability and audit evidence for all four repos.",
+      "action": "Sync canonical evidence into each repo evidence/certification/ and root openai-cert-work/evidence/cert/.",
+      "evidence": "evidence/certification/; openai-cert-work/evidence/cert/"
+    },
+    {
+      "finding": "Python report had stale contradictory figures, duplicated paragraphs and outdated limitation statements.",
+      "investigation": "Manual string patching of prior HTML left duplicates and mismatched numbers.",
+      "result": "Both lab reports are regenerated from final-summary.json with evidence-derived tables and qualified claims; historical findings retained.",
+      "action": "Generate reports only via make_lab_reports_cert.py; remove/rewrite stale claims and disclose current scope limits.",
+      "evidence": "make_lab_reports_cert.py; lab content/sites pages"
+    },
+    {
+      "finding": "Missing optional TypeDoc peer @a2a-js/sdk weakened A2A types; template/docstring/table/list defects existed in generated output.",
+      "investigation": "Page/object semantic comparisons found missing A2A types; HTML scans found literal template expressions, object-repr docstring leaks, raw table markdown, and list-interruption differences.",
+      "result": "Pinned @a2a-js/sdk 1.3.0; fixed templates, docstring renderer fallback, TypeDoc table/angle handling, CommonMark list interruption, Python overloads/aliases/documented members/anchors; added leak/URL checks.",
+      "action": "All four repos rebuilt cold and verify with 0 issues; semantic comparisons rerun.",
+      "evidence": "investigation/CERTIFICATION.md; scripts/verify.py; evidence/certification/"
+    },
+    {
+      "finding": "Authored/anchor comparison found Unicode JSX attribute mojibake, absent Python h1 IDs, duplicate-heading collision and TS slug double-hyphen loss.",
+      "investigation": "attrs parser decoded UTF-8 bytes via unicode_escape; slugify collapsed repeated hyphens; Python template had no h1 ID and no collision guard.",
+      "result": "Fixed safe JSX attribute parsing, preserved repeated hyphens in TS slugs, added MkDocs-style h1 IDs with collision/home handling and h1 anchor. Residual anchors disclosed: TS custom-home tab/UI IDs (44 across locales) and one translated Python concepts_1 heading ID; home title intentional.",
+      "action": "Rerun anchor comparison; record residuals rather than claiming exact anchor parity.",
+      "evidence": "evidence/certification/anchor-preservation.json; evidence/certification/authored-content-verification.json; KNOWN-DIVERGENCES.md"
+    },
+    {
+      "finding": "Independent Reviewer A found semantic/anchor gates could falsely pass and certification harness/serving/search/task issues.",
+      "investigation": "Reviewer A inspected production and helper scripts; identified skipped Python page failures, missing-base aggregation, anchor heading/missing-route handling, stale-DOM search waits, no-op Python nav mutation, misleading gzip curl fields, host-wide nginx/CPU, missing pass assertions.",
+      "result": "Fixed unresolved aggregation for pages+bases, anchor heading/route totals and optional fail gate, portability pass assertions, Python navigation mutation, and disclosed remaining cache-validation/minifier/search-wait/serving-scope limitations.",
+      "action": "Keep report limitations explicit; production scripts unchanged except previously fixed source defects; harness fixes copied to repositories.",
+      "evidence": "evidence/certification/reviews.json; scripts/semantic_verify.py; scripts/anchor_diff.py; scripts/portability_cert.py; scripts/agent_tasks.py"
+    },
+    {
+      "finding": "Independent Reviewer B found report claims exceeded measured scope (ten-repeat data absent locally at review time, serving/compression/cache caveats, browser/Lighthouse breadth, search latency floors, token-bag semantic method, portability/agent-task overclaims, memory/host/audit wording).",
+      "investigation": "Reviewer B reviewed scripts/evidence templates before final evidence sync; many gaps were evidence-location issues, while scope/wording findings were valid.",
+      "result": "Final evidence synced; collector fails closed on missing/!=10 benchmark observations; report text narrowed to measured coverage and caveats: serving root/warmup/gzip/CPU/drop caveats, browser subset/two viewports/light-theme axe, mobile simulated Lighthouse, search wait floors/small corpus, English authored semantic scope, relocated-only portability, scripted-skips/live-cohort limitation, distinct memory metrics, host split, audit/licence scope.",
+      "action": "Qualify all headline claims; retain independent review text and response table in both reports and reviews.json.",
+      "evidence": "evidence/certification/reviews.json; regenerated lab reports; README/CERTIFICATION.md"
+    },
+    {
+      "finding": "Temporary certification hosts were still active during report generation; provisioning docs described earlier hosts.",
+      "investigation": "Campaign intentionally kept hosts until final evidence pulled.",
+      "result": "Cleanup receipts and updated provisioning notes recorded after evidence retrieval and deletion.",
+      "action": "Delete both Linodes with API/CLI, verify absent, retain deletion/cost receipt; update repo evidence/PROVISIONING.md and STATUS.md.",
+      "evidence": "evidence/certification/cleanup.json; evidence/PROVISIONING.md"
+    }
+  ]
+}

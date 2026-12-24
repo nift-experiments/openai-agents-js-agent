@@ -1,0 +1,5119 @@
+{
+  "generated": "2026-12-24T12:40:20.248Z",
+  "engines": [
+    "chromium",
+    "firefox",
+    "webkit"
+  ],
+  "sites": {
+    "ts-upstream": {
+      "url": "http://127.0.0.1:8081/openai-agents-js/",
+      "mode": "ts",
+      "kind": "ts-upstream",
+      "engines": {
+        "chromium": {
+          "pages": {
+            "home": {
+              "id": "home",
+              "url": "http://127.0.0.1:8081/openai-agents-js/",
+              "structure": {
+                "title": "OpenAI Agents SDK TypeScript | OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "OpenAI Agents SDK  TypeScript"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 2,
+                "codeBlocks": 7,
+                "copyButtons": 0,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": false,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 5
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "color-contrast",
+                    "impact": "serious",
+                    "nodes": 23,
+                    "help": "Elements must meet minimum color contrast ratio thresholds"
+                  },
+                  {
+                    "id": "label-content-name-mismatch",
+                    "impact": "serious",
+                    "nodes": 1,
+                    "help": "Elements must have their visible text as part of their accessible name"
+                  }
+                ],
+                "incomplete": 1,
+                "passes": 36
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#_top"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "OpenAI Agents SDK",
+                    "outline": true,
+                    "href": "/openai-agents-js/"
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Search  CtrlK",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "A",
+                    "text": "Python SDK",
+                    "outline": true,
+                    "href": "https://github.com/openai/openai-agents-python"
+                  },
+                  {
+                    "tag": "SELECT",
+                    "text": "DarkLightAuto",
+                    "outline": true,
+                    "href": null
+                  }
+                ],
+                "search": {
+                  "results": 20,
+                  "close_escape": true
+                },
+                "copy": {
+                  "present": false
+                },
+                "darkMode": {
+                  "control": false
+                }
+              }
+            },
+            "guide": {
+              "id": "guide",
+              "url": "http://127.0.0.1:8081/openai-agents-js/guides/quickstart/",
+              "structure": {
+                "title": "Quickstart | OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Quickstart"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 0,
+                "codeBlocks": 10,
+                "copyButtons": 0,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": false,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "color-contrast",
+                    "impact": "serious",
+                    "nodes": 13,
+                    "help": "Elements must meet minimum color contrast ratio thresholds"
+                  },
+                  {
+                    "id": "label-content-name-mismatch",
+                    "impact": "serious",
+                    "nodes": 1,
+                    "help": "Elements must have their visible text as part of their accessible name"
+                  }
+                ],
+                "incomplete": 1,
+                "passes": 33
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#_top"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "OpenAI Agents SDK",
+                    "outline": true,
+                    "href": "/openai-agents-js/"
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Search  CtrlK",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "A",
+                    "text": "Python SDK",
+                    "outline": true,
+                    "href": "https://github.com/openai/openai-agents-python"
+                  },
+                  {
+                    "tag": "SELECT",
+                    "text": "DarkLightAuto",
+                    "outline": true,
+                    "href": null
+                  }
+                ],
+                "search": {
+                  "results": 20,
+                  "close_escape": true
+                },
+                "copy": {
+                  "present": false
+                },
+                "darkMode": {
+                  "control": false
+                }
+              }
+            },
+            "long": {
+              "id": "long",
+              "url": "http://127.0.0.1:8081/openai-agents-js/guides/agents/",
+              "structure": {
+                "title": "Agents | OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Agents"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 4,
+                "codeBlocks": 11,
+                "copyButtons": 0,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": false,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0,
+                "mobile": {
+                  "overflow": false,
+                  "scrollWidth": 390,
+                  "innerWidth": 390,
+                  "menuOpened": false
+                }
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "color-contrast",
+                    "impact": "serious",
+                    "nodes": 54,
+                    "help": "Elements must meet minimum color contrast ratio thresholds"
+                  },
+                  {
+                    "id": "label-content-name-mismatch",
+                    "impact": "serious",
+                    "nodes": 1,
+                    "help": "Elements must have their visible text as part of their accessible name"
+                  },
+                  {
+                    "id": "scrollable-region-focusable",
+                    "impact": "serious",
+                    "nodes": 1,
+                    "help": "Scrollable region must have keyboard access"
+                  }
+                ],
+                "incomplete": 2,
+                "passes": 34
+              },
+              "interactions": {}
+            },
+            "api": {
+              "id": "api",
+              "url": "http://127.0.0.1:8081/openai-agents-js/openai/agents/classes/agent/",
+              "structure": {
+                "title": "Agent | OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Agent"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 24,
+                "codeBlocks": 39,
+                "copyButtons": 0,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": false,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "color-contrast",
+                    "impact": "serious",
+                    "nodes": 100,
+                    "help": "Elements must meet minimum color contrast ratio thresholds"
+                  },
+                  {
+                    "id": "label-content-name-mismatch",
+                    "impact": "serious",
+                    "nodes": 1,
+                    "help": "Elements must have their visible text as part of their accessible name"
+                  }
+                ],
+                "incomplete": 2,
+                "passes": 34
+              },
+              "interactions": {}
+            },
+            "ja": {
+              "id": "ja",
+              "url": "http://127.0.0.1:8081/openai-agents-js/ja/guides/agents/",
+              "structure": {
+                "title": "エージェント | OpenAI Agents SDK",
+                "lang": "ja",
+                "h1": [
+                  "エージェント"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 4,
+                "codeBlocks": 11,
+                "copyButtons": 0,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": false,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "color-contrast",
+                    "impact": "serious",
+                    "nodes": 54,
+                    "help": "Elements must meet minimum color contrast ratio thresholds"
+                  },
+                  {
+                    "id": "label-content-name-mismatch",
+                    "impact": "serious",
+                    "nodes": 1,
+                    "help": "Elements must have their visible text as part of their accessible name"
+                  },
+                  {
+                    "id": "scrollable-region-focusable",
+                    "impact": "serious",
+                    "nodes": 1,
+                    "help": "Scrollable region must have keyboard access"
+                  }
+                ],
+                "incomplete": 2,
+                "passes": 34
+              },
+              "interactions": {}
+            },
+            "zh": {
+              "id": "zh",
+              "url": "http://127.0.0.1:8081/openai-agents-js/zh/guides/agents/",
+              "structure": {
+                "title": "智能体 | OpenAI Agents SDK",
+                "lang": "zh",
+                "h1": [
+                  "智能体"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 4,
+                "codeBlocks": 11,
+                "copyButtons": 0,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": false,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": null,
+              "interactions": {}
+            }
+          },
+          "errors": []
+        },
+        "firefox": {
+          "pages": {
+            "home": {
+              "id": "home",
+              "url": "http://127.0.0.1:8081/openai-agents-js/",
+              "structure": {
+                "title": "OpenAI Agents SDK TypeScript | OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "OpenAI Agents SDK  TypeScript"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 2,
+                "codeBlocks": 7,
+                "copyButtons": 0,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": false,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 5
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "color-contrast",
+                    "impact": "serious",
+                    "nodes": 23,
+                    "help": "Elements must meet minimum color contrast ratio thresholds"
+                  },
+                  {
+                    "id": "label-content-name-mismatch",
+                    "impact": "serious",
+                    "nodes": 1,
+                    "help": "Elements must have their visible text as part of their accessible name"
+                  }
+                ],
+                "incomplete": 1,
+                "passes": 36
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#_top"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "OpenAI Agents SDK",
+                    "outline": true,
+                    "href": "/openai-agents-js/"
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Search  CtrlK",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "A",
+                    "text": "Python SDK",
+                    "outline": true,
+                    "href": "https://github.com/openai/openai-agents-python"
+                  },
+                  {
+                    "tag": "SELECT",
+                    "text": "DarkLightAuto",
+                    "outline": true,
+                    "href": null
+                  }
+                ],
+                "search": {
+                  "results": 20,
+                  "close_escape": true
+                },
+                "copy": {
+                  "present": false
+                },
+                "darkMode": {
+                  "control": false
+                }
+              }
+            },
+            "guide": {
+              "id": "guide",
+              "url": "http://127.0.0.1:8081/openai-agents-js/guides/quickstart/",
+              "structure": {
+                "title": "Quickstart | OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Quickstart"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 0,
+                "codeBlocks": 10,
+                "copyButtons": 0,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": false,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "color-contrast",
+                    "impact": "serious",
+                    "nodes": 13,
+                    "help": "Elements must meet minimum color contrast ratio thresholds"
+                  },
+                  {
+                    "id": "label-content-name-mismatch",
+                    "impact": "serious",
+                    "nodes": 1,
+                    "help": "Elements must have their visible text as part of their accessible name"
+                  }
+                ],
+                "incomplete": 1,
+                "passes": 33
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#_top"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "OpenAI Agents SDK",
+                    "outline": true,
+                    "href": "/openai-agents-js/"
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Search  CtrlK",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "A",
+                    "text": "Python SDK",
+                    "outline": true,
+                    "href": "https://github.com/openai/openai-agents-python"
+                  },
+                  {
+                    "tag": "SELECT",
+                    "text": "DarkLightAuto",
+                    "outline": true,
+                    "href": null
+                  }
+                ],
+                "search": {
+                  "results": 20,
+                  "close_escape": true
+                },
+                "copy": {
+                  "present": false
+                },
+                "darkMode": {
+                  "control": false
+                }
+              }
+            },
+            "api": {
+              "id": "api",
+              "url": "http://127.0.0.1:8081/openai-agents-js/openai/agents/classes/agent/",
+              "structure": {
+                "title": "Agent | OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Agent"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 24,
+                "codeBlocks": 39,
+                "copyButtons": 0,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": false,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "color-contrast",
+                    "impact": "serious",
+                    "nodes": 100,
+                    "help": "Elements must meet minimum color contrast ratio thresholds"
+                  },
+                  {
+                    "id": "label-content-name-mismatch",
+                    "impact": "serious",
+                    "nodes": 1,
+                    "help": "Elements must have their visible text as part of their accessible name"
+                  }
+                ],
+                "incomplete": 2,
+                "passes": 34
+              },
+              "interactions": {}
+            }
+          },
+          "errors": []
+        },
+        "webkit": {
+          "pages": {
+            "home": {
+              "id": "home",
+              "url": "http://127.0.0.1:8081/openai-agents-js/",
+              "structure": {
+                "title": "OpenAI Agents SDK TypeScript | OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "OpenAI Agents SDK  TypeScript"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 2,
+                "codeBlocks": 7,
+                "copyButtons": 0,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": false,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 5
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "color-contrast",
+                    "impact": "serious",
+                    "nodes": 23,
+                    "help": "Elements must meet minimum color contrast ratio thresholds"
+                  },
+                  {
+                    "id": "label-content-name-mismatch",
+                    "impact": "serious",
+                    "nodes": 1,
+                    "help": "Elements must have their visible text as part of their accessible name"
+                  }
+                ],
+                "incomplete": 1,
+                "passes": 36
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#_top"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "OpenAI Agents SDK",
+                    "outline": true,
+                    "href": "/openai-agents-js/"
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Search  CtrlK",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "A",
+                    "text": "Python SDK",
+                    "outline": true,
+                    "href": "https://github.com/openai/openai-agents-python"
+                  },
+                  {
+                    "tag": "SELECT",
+                    "text": "DarkLightAuto",
+                    "outline": true,
+                    "href": null
+                  }
+                ],
+                "search": {
+                  "results": 20,
+                  "close_escape": true
+                },
+                "copy": {
+                  "present": false
+                },
+                "darkMode": {
+                  "control": false
+                }
+              }
+            },
+            "guide": {
+              "id": "guide",
+              "url": "http://127.0.0.1:8081/openai-agents-js/guides/quickstart/",
+              "structure": {
+                "title": "Quickstart | OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Quickstart"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 0,
+                "codeBlocks": 10,
+                "copyButtons": 0,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": false,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "color-contrast",
+                    "impact": "serious",
+                    "nodes": 12,
+                    "help": "Elements must meet minimum color contrast ratio thresholds"
+                  },
+                  {
+                    "id": "label-content-name-mismatch",
+                    "impact": "serious",
+                    "nodes": 1,
+                    "help": "Elements must have their visible text as part of their accessible name"
+                  }
+                ],
+                "incomplete": 1,
+                "passes": 33
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#_top"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "OpenAI Agents SDK",
+                    "outline": true,
+                    "href": "/openai-agents-js/"
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Search  CtrlK",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "A",
+                    "text": "Python SDK",
+                    "outline": true,
+                    "href": "https://github.com/openai/openai-agents-python"
+                  },
+                  {
+                    "tag": "SELECT",
+                    "text": "DarkLightAuto",
+                    "outline": true,
+                    "href": null
+                  }
+                ],
+                "search": {
+                  "results": 20,
+                  "close_escape": true
+                },
+                "copy": {
+                  "present": false
+                },
+                "darkMode": {
+                  "control": false
+                }
+              }
+            },
+            "api": {
+              "id": "api",
+              "url": "http://127.0.0.1:8081/openai-agents-js/openai/agents/classes/agent/",
+              "structure": {
+                "title": "Agent | OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Agent"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 24,
+                "codeBlocks": 39,
+                "copyButtons": 0,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": false,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "color-contrast",
+                    "impact": "serious",
+                    "nodes": 100,
+                    "help": "Elements must meet minimum color contrast ratio thresholds"
+                  },
+                  {
+                    "id": "label-content-name-mismatch",
+                    "impact": "serious",
+                    "nodes": 1,
+                    "help": "Elements must have their visible text as part of their accessible name"
+                  }
+                ],
+                "incomplete": 2,
+                "passes": 34
+              },
+              "interactions": {}
+            }
+          },
+          "errors": []
+        }
+      }
+    },
+    "ts-faithful": {
+      "url": "http://127.0.0.1:8082/openai-agents-js/",
+      "mode": "ts",
+      "kind": "nift",
+      "engines": {
+        "chromium": {
+          "pages": {
+            "home": {
+              "id": "home",
+              "url": "http://127.0.0.1:8082/openai-agents-js/",
+              "structure": {
+                "title": "OpenAI Agents SDK TypeScript · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "OpenAI Agents SDK"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 2,
+                "codeBlocks": 7,
+                "copyButtons": 7,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 1,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 10
+              },
+              "consoleErrors": [],
+              "pageErrors": [
+                "NotAllowedError: Failed to execute 'writeText' on 'Clipboard': Write permission denied."
+              ],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 32
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#main"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "TSOpenAI Agents SDKTypeScript · Nift experiment",
+                    "outline": true,
+                    "href": "/openai-agents-js/"
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Search /",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "SUMMARY",
+                    "text": "Language · en",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Theme",
+                    "outline": true,
+                    "href": null
+                  }
+                ],
+                "search": {
+                  "results": 20,
+                  "close_escape": true
+                },
+                "copy": {
+                  "present": true,
+                  "clicked": true
+                },
+                "darkMode": {
+                  "control": true,
+                  "theme": "dark"
+                }
+              }
+            },
+            "guide": {
+              "id": "guide",
+              "url": "http://127.0.0.1:8082/openai-agents-js/guides/quickstart/",
+              "structure": {
+                "title": "Quickstart · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Quickstart"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 0,
+                "codeBlocks": 10,
+                "copyButtons": 10,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 7,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [
+                "NotAllowedError: Failed to execute 'writeText' on 'Clipboard': Write permission denied."
+              ],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 25
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#main"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "TSOpenAI Agents SDKTypeScript · Nift experiment",
+                    "outline": true,
+                    "href": "/openai-agents-js/"
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Search /",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "SUMMARY",
+                    "text": "Language · en",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Theme",
+                    "outline": true,
+                    "href": null
+                  }
+                ],
+                "search": {
+                  "results": 20,
+                  "close_escape": true
+                },
+                "copy": {
+                  "present": true,
+                  "clicked": true
+                },
+                "darkMode": {
+                  "control": true,
+                  "theme": "light"
+                }
+              }
+            },
+            "long": {
+              "id": "long",
+              "url": "http://127.0.0.1:8082/openai-agents-js/guides/agents/",
+              "structure": {
+                "title": "Agents · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Agents"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 4,
+                "codeBlocks": 11,
+                "copyButtons": 11,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0,
+                "mobile": {
+                  "overflow": false,
+                  "scrollWidth": 390,
+                  "innerWidth": 390,
+                  "menuOpened": true
+                }
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 26
+              },
+              "interactions": {}
+            },
+            "api": {
+              "id": "api",
+              "url": "http://127.0.0.1:8082/openai-agents-js/openai/agents/classes/agent/",
+              "structure": {
+                "title": "Agent · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Agent"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 24,
+                "codeBlocks": 39,
+                "copyButtons": 39,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 1,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 26
+              },
+              "interactions": {}
+            },
+            "ja": {
+              "id": "ja",
+              "url": "http://127.0.0.1:8082/openai-agents-js/ja/guides/agents/",
+              "structure": {
+                "title": "エージェント · OpenAI Agents SDK",
+                "lang": "ja",
+                "h1": [
+                  "エージェント"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 4,
+                "codeBlocks": 11,
+                "copyButtons": 11,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 26
+              },
+              "interactions": {}
+            },
+            "zh": {
+              "id": "zh",
+              "url": "http://127.0.0.1:8082/openai-agents-js/zh/guides/agents/",
+              "structure": {
+                "title": "智能体 · OpenAI Agents SDK",
+                "lang": "zh",
+                "h1": [
+                  "智能体"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 4,
+                "codeBlocks": 11,
+                "copyButtons": 11,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": null,
+              "interactions": {}
+            }
+          },
+          "errors": []
+        },
+        "firefox": {
+          "pages": {
+            "home": {
+              "id": "home",
+              "url": "http://127.0.0.1:8082/openai-agents-js/",
+              "structure": {
+                "title": "OpenAI Agents SDK TypeScript · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "OpenAI Agents SDK"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 2,
+                "codeBlocks": 7,
+                "copyButtons": 7,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 1,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 10
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 32
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#main"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "TSOpenAI Agents SDKTypeScript · Nift experiment",
+                    "outline": true,
+                    "href": "/openai-agents-js/"
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Search /",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "SUMMARY",
+                    "text": "Language · en",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Theme",
+                    "outline": true,
+                    "href": null
+                  }
+                ],
+                "search": {
+                  "results": 20,
+                  "close_escape": true
+                },
+                "copy": {
+                  "present": true,
+                  "clicked": true
+                },
+                "darkMode": {
+                  "control": true,
+                  "theme": "dark"
+                }
+              }
+            },
+            "guide": {
+              "id": "guide",
+              "url": "http://127.0.0.1:8082/openai-agents-js/guides/quickstart/",
+              "structure": {
+                "title": "Quickstart · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Quickstart"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 0,
+                "codeBlocks": 10,
+                "copyButtons": 10,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 7,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 25
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#main"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "TSOpenAI Agents SDKTypeScript · Nift experiment",
+                    "outline": true,
+                    "href": "/openai-agents-js/"
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Search /",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "SUMMARY",
+                    "text": "Language · en",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Theme",
+                    "outline": true,
+                    "href": null
+                  }
+                ],
+                "search": {
+                  "results": 20,
+                  "close_escape": true
+                },
+                "copy": {
+                  "present": true,
+                  "clicked": true
+                },
+                "darkMode": {
+                  "control": true,
+                  "theme": "light"
+                }
+              }
+            },
+            "api": {
+              "id": "api",
+              "url": "http://127.0.0.1:8082/openai-agents-js/openai/agents/classes/agent/",
+              "structure": {
+                "title": "Agent · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Agent"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 24,
+                "codeBlocks": 39,
+                "copyButtons": 39,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 1,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 26
+              },
+              "interactions": {}
+            }
+          },
+          "errors": []
+        },
+        "webkit": {
+          "pages": {
+            "home": {
+              "id": "home",
+              "url": "http://127.0.0.1:8082/openai-agents-js/",
+              "structure": {
+                "title": "OpenAI Agents SDK TypeScript · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "OpenAI Agents SDK"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 2,
+                "codeBlocks": 7,
+                "copyButtons": 7,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 1,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 10
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 32
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#main"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "TSOpenAI Agents SDKTypeScript · Nift experiment",
+                    "outline": true,
+                    "href": "/openai-agents-js/"
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Search /",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "SUMMARY",
+                    "text": "Language · en",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Theme",
+                    "outline": true,
+                    "href": null
+                  }
+                ],
+                "search": {
+                  "results": 20,
+                  "close_escape": true
+                },
+                "copy": {
+                  "present": true,
+                  "clicked": true
+                },
+                "darkMode": {
+                  "control": true,
+                  "theme": "dark"
+                }
+              }
+            },
+            "guide": {
+              "id": "guide",
+              "url": "http://127.0.0.1:8082/openai-agents-js/guides/quickstart/",
+              "structure": {
+                "title": "Quickstart · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Quickstart"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 0,
+                "codeBlocks": 10,
+                "copyButtons": 10,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 7,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 25
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#main"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "TSOpenAI Agents SDKTypeScript · Nift experiment",
+                    "outline": true,
+                    "href": "/openai-agents-js/"
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Search /",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "SUMMARY",
+                    "text": "Language · en",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Theme",
+                    "outline": true,
+                    "href": null
+                  }
+                ],
+                "search": {
+                  "results": 20,
+                  "close_escape": true
+                },
+                "copy": {
+                  "present": true,
+                  "clicked": true
+                },
+                "darkMode": {
+                  "control": true,
+                  "theme": "light"
+                }
+              }
+            },
+            "api": {
+              "id": "api",
+              "url": "http://127.0.0.1:8082/openai-agents-js/openai/agents/classes/agent/",
+              "structure": {
+                "title": "Agent · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Agent"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 24,
+                "codeBlocks": 39,
+                "copyButtons": 39,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 1,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 26
+              },
+              "interactions": {}
+            }
+          },
+          "errors": []
+        }
+      }
+    },
+    "ts-agent": {
+      "url": "http://127.0.0.1:8083/openai-agents-js/",
+      "mode": "ts",
+      "kind": "nift",
+      "engines": {
+        "chromium": {
+          "pages": {
+            "home": {
+              "id": "home",
+              "url": "http://127.0.0.1:8083/openai-agents-js/",
+              "structure": {
+                "title": "OpenAI Agents SDK TypeScript · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "OpenAI Agents SDK"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 2,
+                "codeBlocks": 7,
+                "copyButtons": 7,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 10
+              },
+              "consoleErrors": [],
+              "pageErrors": [
+                "NotAllowedError: Failed to execute 'writeText' on 'Clipboard': Write permission denied."
+              ],
+              "failedRequests": [],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "color-contrast",
+                    "impact": "serious",
+                    "nodes": 3,
+                    "help": "Elements must meet minimum color contrast ratio thresholds"
+                  }
+                ],
+                "incomplete": 1,
+                "passes": 31
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#main"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "TSOpenAI Agents SDKTypeScript · agent build",
+                    "outline": true,
+                    "href": "/openai-agents-js/"
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Search /",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "SUMMARY",
+                    "text": "Language · en",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Theme",
+                    "outline": true,
+                    "href": null
+                  }
+                ],
+                "search": {
+                  "results": 20,
+                  "close_escape": true
+                },
+                "copy": {
+                  "present": true,
+                  "clicked": true
+                },
+                "darkMode": {
+                  "control": true,
+                  "theme": "dark"
+                }
+              }
+            },
+            "guide": {
+              "id": "guide",
+              "url": "http://127.0.0.1:8083/openai-agents-js/guides/quickstart/",
+              "structure": {
+                "title": "Quickstart · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Quickstart"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 0,
+                "codeBlocks": 10,
+                "copyButtons": 10,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [
+                "NotAllowedError: Failed to execute 'writeText' on 'Clipboard': Write permission denied."
+              ],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 24
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#main"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "TSOpenAI Agents SDKTypeScript · agent build",
+                    "outline": true,
+                    "href": "/openai-agents-js/"
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Search /",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "SUMMARY",
+                    "text": "Language · en",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Theme",
+                    "outline": true,
+                    "href": null
+                  }
+                ],
+                "search": {
+                  "results": 20,
+                  "close_escape": true
+                },
+                "copy": {
+                  "present": true,
+                  "clicked": true
+                },
+                "darkMode": {
+                  "control": true,
+                  "theme": "light"
+                }
+              }
+            },
+            "long": {
+              "id": "long",
+              "url": "http://127.0.0.1:8083/openai-agents-js/guides/agents/",
+              "structure": {
+                "title": "Agents · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Agents"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 4,
+                "codeBlocks": 11,
+                "copyButtons": 11,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0,
+                "mobile": {
+                  "overflow": false,
+                  "scrollWidth": 390,
+                  "innerWidth": 390,
+                  "menuOpened": true
+                }
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "color-contrast",
+                    "impact": "serious",
+                    "nodes": 1,
+                    "help": "Elements must meet minimum color contrast ratio thresholds"
+                  }
+                ],
+                "incomplete": 1,
+                "passes": 26
+              },
+              "interactions": {}
+            },
+            "api": {
+              "id": "api",
+              "url": "http://127.0.0.1:8083/openai-agents-js/openai/agents/classes/agent/",
+              "structure": {
+                "title": "Agent · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Agent"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 24,
+                "codeBlocks": 39,
+                "copyButtons": 39,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 26
+              },
+              "interactions": {}
+            },
+            "ja": {
+              "id": "ja",
+              "url": "http://127.0.0.1:8083/openai-agents-js/ja/guides/agents/",
+              "structure": {
+                "title": "エージェント · OpenAI Agents SDK",
+                "lang": "ja",
+                "h1": [
+                  "エージェント"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 4,
+                "codeBlocks": 11,
+                "copyButtons": 11,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "color-contrast",
+                    "impact": "serious",
+                    "nodes": 1,
+                    "help": "Elements must meet minimum color contrast ratio thresholds"
+                  }
+                ],
+                "incomplete": 1,
+                "passes": 26
+              },
+              "interactions": {}
+            },
+            "zh": {
+              "id": "zh",
+              "url": "http://127.0.0.1:8083/openai-agents-js/zh/guides/agents/",
+              "structure": {
+                "title": "智能体 · OpenAI Agents SDK",
+                "lang": "zh",
+                "h1": [
+                  "智能体"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 4,
+                "codeBlocks": 11,
+                "copyButtons": 11,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": null,
+              "interactions": {}
+            }
+          },
+          "errors": []
+        },
+        "firefox": {
+          "pages": {
+            "home": {
+              "id": "home",
+              "url": "http://127.0.0.1:8083/openai-agents-js/",
+              "structure": {
+                "title": "OpenAI Agents SDK TypeScript · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "OpenAI Agents SDK"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 2,
+                "codeBlocks": 7,
+                "copyButtons": 7,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 10
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "color-contrast",
+                    "impact": "serious",
+                    "nodes": 3,
+                    "help": "Elements must meet minimum color contrast ratio thresholds"
+                  }
+                ],
+                "incomplete": 1,
+                "passes": 31
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#main"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "TSOpenAI Agents SDKTypeScript · agent build",
+                    "outline": true,
+                    "href": "/openai-agents-js/"
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Search /",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "SUMMARY",
+                    "text": "Language · en",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Theme",
+                    "outline": true,
+                    "href": null
+                  }
+                ],
+                "search": {
+                  "results": 20,
+                  "close_escape": true
+                },
+                "copy": {
+                  "present": true,
+                  "clicked": true
+                },
+                "darkMode": {
+                  "control": true,
+                  "theme": "dark"
+                }
+              }
+            },
+            "guide": {
+              "id": "guide",
+              "url": "http://127.0.0.1:8083/openai-agents-js/guides/quickstart/",
+              "structure": {
+                "title": "Quickstart · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Quickstart"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 0,
+                "codeBlocks": 10,
+                "copyButtons": 10,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 24
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#main"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "TSOpenAI Agents SDKTypeScript · agent build",
+                    "outline": true,
+                    "href": "/openai-agents-js/"
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Search /",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "SUMMARY",
+                    "text": "Language · en",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Theme",
+                    "outline": true,
+                    "href": null
+                  }
+                ],
+                "search": {
+                  "results": 20,
+                  "close_escape": true
+                },
+                "copy": {
+                  "present": true,
+                  "clicked": true
+                },
+                "darkMode": {
+                  "control": true,
+                  "theme": "light"
+                }
+              }
+            },
+            "api": {
+              "id": "api",
+              "url": "http://127.0.0.1:8083/openai-agents-js/openai/agents/classes/agent/",
+              "structure": {
+                "title": "Agent · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Agent"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 24,
+                "codeBlocks": 39,
+                "copyButtons": 39,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 26
+              },
+              "interactions": {}
+            }
+          },
+          "errors": []
+        },
+        "webkit": {
+          "pages": {
+            "home": {
+              "id": "home",
+              "url": "http://127.0.0.1:8083/openai-agents-js/",
+              "structure": {
+                "title": "OpenAI Agents SDK TypeScript · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "OpenAI Agents SDK"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 2,
+                "codeBlocks": 7,
+                "copyButtons": 7,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 10
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "color-contrast",
+                    "impact": "serious",
+                    "nodes": 3,
+                    "help": "Elements must meet minimum color contrast ratio thresholds"
+                  }
+                ],
+                "incomplete": 1,
+                "passes": 31
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#main"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "TSOpenAI Agents SDKTypeScript · agent build",
+                    "outline": true,
+                    "href": "/openai-agents-js/"
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Search /",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "SUMMARY",
+                    "text": "Language · en",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Theme",
+                    "outline": true,
+                    "href": null
+                  }
+                ],
+                "search": {
+                  "results": 20,
+                  "close_escape": true
+                },
+                "copy": {
+                  "present": true,
+                  "clicked": true
+                },
+                "darkMode": {
+                  "control": true,
+                  "theme": "dark"
+                }
+              }
+            },
+            "guide": {
+              "id": "guide",
+              "url": "http://127.0.0.1:8083/openai-agents-js/guides/quickstart/",
+              "structure": {
+                "title": "Quickstart · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Quickstart"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 0,
+                "codeBlocks": 10,
+                "copyButtons": 10,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 24
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#main"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "TSOpenAI Agents SDKTypeScript · agent build",
+                    "outline": true,
+                    "href": "/openai-agents-js/"
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Search /",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "SUMMARY",
+                    "text": "Language · en",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Theme",
+                    "outline": true,
+                    "href": null
+                  }
+                ],
+                "search": {
+                  "results": 20,
+                  "close_escape": true
+                },
+                "copy": {
+                  "present": true,
+                  "clicked": true
+                },
+                "darkMode": {
+                  "control": true,
+                  "theme": "light"
+                }
+              }
+            },
+            "api": {
+              "id": "api",
+              "url": "http://127.0.0.1:8083/openai-agents-js/openai/agents/classes/agent/",
+              "structure": {
+                "title": "Agent · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Agent"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 24,
+                "codeBlocks": 39,
+                "copyButtons": 39,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 26
+              },
+              "interactions": {}
+            }
+          },
+          "errors": []
+        }
+      }
+    },
+    "py-upstream": {
+      "url": "http://127.0.0.1:8084/openai-agents-python/",
+      "mode": "py",
+      "kind": "py-upstream",
+      "engines": {
+        "chromium": {
+          "pages": {
+            "home": {
+              "id": "home",
+              "url": "http://127.0.0.1:8084/openai-agents-python/",
+              "structure": {
+                "title": "OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "OpenAI Agents SDK"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 1,
+                "codeBlocks": 3,
+                "copyButtons": 0,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 2,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": false,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "Failed to load resource: the server responded with a status of 404 (Not Found)"
+              ],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "color-contrast",
+                    "impact": "serious",
+                    "nodes": 4,
+                    "help": "Elements must meet minimum color contrast ratio thresholds"
+                  },
+                  {
+                    "id": "link-in-text-block",
+                    "impact": "serious",
+                    "nodes": 9,
+                    "help": "Links must be distinguishable without relying on color"
+                  }
+                ],
+                "incomplete": 0,
+                "passes": 30
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#openai-agents-sdk"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "",
+                    "outline": true,
+                    "href": "."
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "A",
+                    "text": "English",
+                    "outline": false,
+                    "href": "/openai-agents-python/"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "日本語",
+                    "outline": false,
+                    "href": "/openai-agents-python/ja/"
+                  }
+                ],
+                "search": {
+                  "results": 0,
+                  "close_escape": false
+                },
+                "copy": {
+                  "present": false
+                },
+                "darkMode": {
+                  "control": false
+                }
+              }
+            },
+            "guide": {
+              "id": "guide",
+              "url": "http://127.0.0.1:8084/openai-agents-python/quickstart/",
+              "structure": {
+                "title": "Quickstart - OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Quickstart"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 1,
+                "codeBlocks": 13,
+                "copyButtons": 0,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 2,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": false,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "Failed to load resource: the server responded with a status of 404 (Not Found)"
+              ],
+              "pageErrors": [],
+              "failedRequests": [
+                {
+                  "url": "http://127.0.0.1:8084/openai-agents-python/assets/javascripts/lunr/min/lunr.multi.min.js",
+                  "err": "net::ERR_ABORTED"
+                }
+              ],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "color-contrast",
+                    "impact": "serious",
+                    "nodes": 4,
+                    "help": "Elements must meet minimum color contrast ratio thresholds"
+                  },
+                  {
+                    "id": "link-in-text-block",
+                    "impact": "serious",
+                    "nodes": 10,
+                    "help": "Links must be distinguishable without relying on color"
+                  }
+                ],
+                "incomplete": 1,
+                "passes": 30
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#quickstart"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "",
+                    "outline": true,
+                    "href": ".."
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "A",
+                    "text": "English",
+                    "outline": false,
+                    "href": "./"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "日本語",
+                    "outline": false,
+                    "href": "../ja/quickstart/"
+                  }
+                ],
+                "search": {
+                  "results": 0,
+                  "close_escape": false
+                },
+                "copy": {
+                  "present": false
+                },
+                "darkMode": {
+                  "control": false
+                }
+              }
+            },
+            "agents": {
+              "id": "agents",
+              "url": "http://127.0.0.1:8084/openai-agents-python/agents/",
+              "structure": {
+                "title": "Agents - OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Agents"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 2,
+                "codeBlocks": 12,
+                "copyButtons": 0,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 2,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": false,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0,
+                "mobile": {
+                  "overflow": false,
+                  "scrollWidth": 390,
+                  "innerWidth": 390,
+                  "menuOpened": true
+                }
+              },
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "Failed to load resource: the server responded with a status of 404 (Not Found)"
+              ],
+              "pageErrors": [],
+              "failedRequests": [
+                {
+                  "url": "http://127.0.0.1:8084/openai-agents-python/assets/javascripts/lunr/min/lunr.multi.min.js",
+                  "err": "net::ERR_ABORTED"
+                }
+              ],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "color-contrast",
+                    "impact": "serious",
+                    "nodes": 11,
+                    "help": "Elements must meet minimum color contrast ratio thresholds"
+                  },
+                  {
+                    "id": "link-in-text-block",
+                    "impact": "serious",
+                    "nodes": 29,
+                    "help": "Links must be distinguishable without relying on color"
+                  }
+                ],
+                "incomplete": 1,
+                "passes": 30
+              },
+              "interactions": {}
+            },
+            "mermaid": {
+              "id": "mermaid",
+              "url": "http://127.0.0.1:8084/openai-agents-python/sandbox/guide/",
+              "structure": {
+                "title": "Concepts - OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Concepts"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 8,
+                "codeBlocks": 17,
+                "copyButtons": 0,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 3,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": false,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "Failed to load resource: the server responded with a status of 404 (Not Found)"
+              ],
+              "pageErrors": [],
+              "failedRequests": [
+                {
+                  "url": "http://127.0.0.1:8084/openai-agents-python/assets/javascripts/lunr/min/lunr.multi.min.js",
+                  "err": "net::ERR_ABORTED"
+                }
+              ],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "color-contrast",
+                    "impact": "serious",
+                    "nodes": 9,
+                    "help": "Elements must meet minimum color contrast ratio thresholds"
+                  },
+                  {
+                    "id": "link-in-text-block",
+                    "impact": "serious",
+                    "nodes": 31,
+                    "help": "Links must be distinguishable without relying on color"
+                  }
+                ],
+                "incomplete": 1,
+                "passes": 30
+              },
+              "interactions": {
+                "mermaid": {
+                  "blocks": 2,
+                  "svgs": 0,
+                  "runtime": false
+                },
+                "mermaidAfterWait": {
+                  "svgs": 0
+                }
+              }
+            },
+            "annotations": {
+              "id": "annotations",
+              "url": "http://127.0.0.1:8084/openai-agents-python/context/",
+              "structure": {
+                "title": "Context management - OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Context management"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 0,
+                "codeBlocks": 2,
+                "copyButtons": 0,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 2,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": false,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "Failed to load resource: the server responded with a status of 404 (Not Found)"
+              ],
+              "pageErrors": [],
+              "failedRequests": [
+                {
+                  "url": "http://127.0.0.1:8084/openai-agents-python/assets/javascripts/lunr/min/lunr.multi.min.js",
+                  "err": "net::ERR_ABORTED"
+                }
+              ],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "color-contrast",
+                    "impact": "serious",
+                    "nodes": 2,
+                    "help": "Elements must meet minimum color contrast ratio thresholds"
+                  },
+                  {
+                    "id": "link-in-text-block",
+                    "impact": "serious",
+                    "nodes": 8,
+                    "help": "Links must be distinguishable without relying on color"
+                  },
+                  {
+                    "id": "link-name",
+                    "impact": "serious",
+                    "nodes": 5,
+                    "help": "Links must have discernible text"
+                  }
+                ],
+                "incomplete": 2,
+                "passes": 28
+              },
+              "interactions": {
+                "annotations": {
+                  "markers": 5,
+                  "tooltips": 0
+                }
+              }
+            },
+            "api": {
+              "id": "api",
+              "url": "http://127.0.0.1:8084/openai-agents-python/ref/agent/",
+              "structure": {
+                "title": "Agent - OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Agents"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 14,
+                "codeBlocks": 66,
+                "copyButtons": 0,
+                "duplicateIds": [
+                  "__span-0-1",
+                  "__codelineno-0-1",
+                  "__span-0-2",
+                  "__codelineno-0-2",
+                  "__span-0-3",
+                  "__codelineno-0-3",
+                  "__span-0-284",
+                  "__codelineno-0-284",
+                  "__span-0-285",
+                  "__codelineno-0-285"
+                ],
+                "imagesMissingAlt": 0,
+                "images": 2,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": false,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "Failed to load resource: the server responded with a status of 404 (Not Found)"
+              ],
+              "pageErrors": [],
+              "failedRequests": [
+                {
+                  "url": "http://127.0.0.1:8084/openai-agents-python/assets/javascripts/lunr/min/lunr.multi.min.js",
+                  "err": "net::ERR_ABORTED"
+                }
+              ],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "link-in-text-block",
+                    "impact": "serious",
+                    "nodes": 3,
+                    "help": "Links must be distinguishable without relying on color"
+                  }
+                ],
+                "incomplete": 1,
+                "passes": 32
+              },
+              "interactions": {}
+            },
+            "ja": {
+              "id": "ja",
+              "url": "http://127.0.0.1:8084/openai-agents-python/ja/agents/",
+              "structure": {
+                "title": "エージェント - OpenAI Agents SDK",
+                "lang": "ja",
+                "h1": [
+                  "エージェント"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 2,
+                "codeBlocks": 12,
+                "copyButtons": 0,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 2,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": false,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "Failed to load resource: the server responded with a status of 404 (Not Found)"
+              ],
+              "pageErrors": [],
+              "failedRequests": [
+                {
+                  "url": "http://127.0.0.1:8084/openai-agents-python/assets/javascripts/lunr/min/lunr.multi.min.js",
+                  "err": "net::ERR_ABORTED"
+                }
+              ],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "color-contrast",
+                    "impact": "serious",
+                    "nodes": 11,
+                    "help": "Elements must meet minimum color contrast ratio thresholds"
+                  },
+                  {
+                    "id": "link-in-text-block",
+                    "impact": "serious",
+                    "nodes": 28,
+                    "help": "Links must be distinguishable without relying on color"
+                  }
+                ],
+                "incomplete": 1,
+                "passes": 30
+              },
+              "interactions": {}
+            },
+            "zh": {
+              "id": "zh",
+              "url": "http://127.0.0.1:8084/openai-agents-python/zh/agents/",
+              "structure": {
+                "title": "智能体 - OpenAI Agents SDK",
+                "lang": "zh",
+                "h1": [
+                  "智能体"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 2,
+                "codeBlocks": 12,
+                "copyButtons": 0,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 2,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": false,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "Failed to load resource: the server responded with a status of 404 (Not Found)"
+              ],
+              "pageErrors": [],
+              "failedRequests": [
+                {
+                  "url": "http://127.0.0.1:8084/openai-agents-python/assets/javascripts/lunr/min/lunr.multi.min.js",
+                  "err": "net::ERR_ABORTED"
+                }
+              ],
+              "axe": null,
+              "interactions": {}
+            }
+          },
+          "errors": []
+        },
+        "firefox": {
+          "pages": {
+            "home": {
+              "id": "home",
+              "url": "http://127.0.0.1:8084/openai-agents-python/",
+              "structure": {
+                "title": "OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "OpenAI Agents SDK"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 1,
+                "codeBlocks": 3,
+                "copyButtons": 0,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 2,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": false,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "color-contrast",
+                    "impact": "serious",
+                    "nodes": 4,
+                    "help": "Elements must meet minimum color contrast ratio thresholds"
+                  },
+                  {
+                    "id": "link-in-text-block",
+                    "impact": "serious",
+                    "nodes": 9,
+                    "help": "Links must be distinguishable without relying on color"
+                  }
+                ],
+                "incomplete": 0,
+                "passes": 30
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#openai-agents-sdk"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "",
+                    "outline": true,
+                    "href": "."
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "A",
+                    "text": "English",
+                    "outline": false,
+                    "href": "/openai-agents-python/"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "日本語",
+                    "outline": false,
+                    "href": "/openai-agents-python/ja/"
+                  }
+                ],
+                "search": {
+                  "results": 0,
+                  "close_escape": false
+                },
+                "copy": {
+                  "present": false
+                },
+                "darkMode": {
+                  "control": false
+                }
+              }
+            },
+            "guide": {
+              "id": "guide",
+              "url": "http://127.0.0.1:8084/openai-agents-python/quickstart/",
+              "structure": {
+                "title": "Quickstart - OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Quickstart"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 1,
+                "codeBlocks": 13,
+                "copyButtons": 0,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 2,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": false,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "color-contrast",
+                    "impact": "serious",
+                    "nodes": 4,
+                    "help": "Elements must meet minimum color contrast ratio thresholds"
+                  },
+                  {
+                    "id": "link-in-text-block",
+                    "impact": "serious",
+                    "nodes": 10,
+                    "help": "Links must be distinguishable without relying on color"
+                  }
+                ],
+                "incomplete": 1,
+                "passes": 30
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#quickstart"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "",
+                    "outline": true,
+                    "href": ".."
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "A",
+                    "text": "English",
+                    "outline": false,
+                    "href": "./"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "日本語",
+                    "outline": false,
+                    "href": "../ja/quickstart/"
+                  }
+                ],
+                "search": {
+                  "results": 0,
+                  "close_escape": false
+                },
+                "copy": {
+                  "present": false
+                },
+                "darkMode": {
+                  "control": false
+                }
+              }
+            },
+            "api": {
+              "id": "api",
+              "url": "http://127.0.0.1:8084/openai-agents-python/ref/agent/",
+              "structure": {
+                "title": "Agent - OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Agents"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 14,
+                "codeBlocks": 66,
+                "copyButtons": 0,
+                "duplicateIds": [
+                  "__span-0-1",
+                  "__codelineno-0-1",
+                  "__span-0-2",
+                  "__codelineno-0-2",
+                  "__span-0-3",
+                  "__codelineno-0-3",
+                  "__span-0-284",
+                  "__codelineno-0-284",
+                  "__span-0-285",
+                  "__codelineno-0-285"
+                ],
+                "imagesMissingAlt": 0,
+                "images": 2,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": false,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "link-in-text-block",
+                    "impact": "serious",
+                    "nodes": 3,
+                    "help": "Links must be distinguishable without relying on color"
+                  }
+                ],
+                "incomplete": 1,
+                "passes": 32
+              },
+              "interactions": {}
+            }
+          },
+          "errors": []
+        },
+        "webkit": {
+          "pages": {
+            "home": {
+              "id": "home",
+              "url": "http://127.0.0.1:8084/openai-agents-python/",
+              "structure": {
+                "title": "OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "OpenAI Agents SDK"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 1,
+                "codeBlocks": 3,
+                "copyButtons": 0,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 2,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": false,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "Failed to load resource: the server responded with a status of 404 (Not Found)"
+              ],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "color-contrast",
+                    "impact": "serious",
+                    "nodes": 7,
+                    "help": "Elements must meet minimum color contrast ratio thresholds"
+                  },
+                  {
+                    "id": "link-in-text-block",
+                    "impact": "serious",
+                    "nodes": 9,
+                    "help": "Links must be distinguishable without relying on color"
+                  }
+                ],
+                "incomplete": 0,
+                "passes": 30
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#openai-agents-sdk"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "",
+                    "outline": true,
+                    "href": "."
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "A",
+                    "text": "English",
+                    "outline": false,
+                    "href": "/openai-agents-python/"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "日本語",
+                    "outline": false,
+                    "href": "/openai-agents-python/ja/"
+                  }
+                ],
+                "search": {
+                  "results": 0,
+                  "close_escape": false
+                },
+                "copy": {
+                  "present": false
+                },
+                "darkMode": {
+                  "control": false
+                }
+              }
+            },
+            "guide": {
+              "id": "guide",
+              "url": "http://127.0.0.1:8084/openai-agents-python/quickstart/",
+              "structure": {
+                "title": "Quickstart - OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Quickstart"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 1,
+                "codeBlocks": 13,
+                "copyButtons": 0,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 2,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": false,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "Failed to load resource: the server responded with a status of 404 (Not Found)"
+              ],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "color-contrast",
+                    "impact": "serious",
+                    "nodes": 4,
+                    "help": "Elements must meet minimum color contrast ratio thresholds"
+                  },
+                  {
+                    "id": "link-in-text-block",
+                    "impact": "serious",
+                    "nodes": 10,
+                    "help": "Links must be distinguishable without relying on color"
+                  }
+                ],
+                "incomplete": 1,
+                "passes": 30
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#quickstart"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "",
+                    "outline": true,
+                    "href": ".."
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "A",
+                    "text": "English",
+                    "outline": false,
+                    "href": "./"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "日本語",
+                    "outline": false,
+                    "href": "../ja/quickstart/"
+                  }
+                ],
+                "search": {
+                  "results": 0,
+                  "close_escape": false
+                },
+                "copy": {
+                  "present": false
+                },
+                "darkMode": {
+                  "control": false
+                }
+              }
+            },
+            "api": {
+              "id": "api",
+              "url": "http://127.0.0.1:8084/openai-agents-python/ref/agent/",
+              "structure": {
+                "title": "Agent - OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Agents"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 14,
+                "codeBlocks": 66,
+                "copyButtons": 0,
+                "duplicateIds": [
+                  "__span-0-1",
+                  "__codelineno-0-1",
+                  "__span-0-2",
+                  "__codelineno-0-2",
+                  "__span-0-3",
+                  "__codelineno-0-3",
+                  "__span-0-284",
+                  "__codelineno-0-284",
+                  "__span-0-285",
+                  "__codelineno-0-285"
+                ],
+                "imagesMissingAlt": 0,
+                "images": 2,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": false,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "Failed to load resource: the server responded with a status of 404 (Not Found)",
+                "Failed to load resource: the server responded with a status of 404 (Not Found)"
+              ],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "link-in-text-block",
+                    "impact": "serious",
+                    "nodes": 3,
+                    "help": "Links must be distinguishable without relying on color"
+                  }
+                ],
+                "incomplete": 1,
+                "passes": 32
+              },
+              "interactions": {}
+            }
+          },
+          "errors": []
+        }
+      }
+    },
+    "py-faithful": {
+      "url": "http://127.0.0.1:8085/openai-agents-python/",
+      "mode": "py",
+      "kind": "nift",
+      "engines": {
+        "chromium": {
+          "pages": {
+            "home": {
+              "id": "home",
+              "url": "http://127.0.0.1:8085/openai-agents-python/",
+              "structure": {
+                "title": "OpenAI Agents SDK · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "OpenAI Agents SDK"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 1,
+                "codeBlocks": 3,
+                "copyButtons": 3,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [
+                "NotAllowedError: Failed to execute 'writeText' on 'Clipboard': Write permission denied."
+              ],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 27
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#main"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "PyOpenAI Agents SDKPython · Nift experiment",
+                    "outline": true,
+                    "href": "/openai-agents-python/"
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Search /",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "SUMMARY",
+                    "text": "Language · en",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Theme",
+                    "outline": true,
+                    "href": null
+                  }
+                ],
+                "search": {
+                  "results": 20,
+                  "close_escape": true
+                },
+                "copy": {
+                  "present": true,
+                  "clicked": true
+                },
+                "darkMode": {
+                  "control": true,
+                  "theme": "dark"
+                }
+              }
+            },
+            "guide": {
+              "id": "guide",
+              "url": "http://127.0.0.1:8085/openai-agents-python/quickstart/",
+              "structure": {
+                "title": "Quickstart · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Quickstart"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 1,
+                "codeBlocks": 13,
+                "copyButtons": 13,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [
+                "NotAllowedError: Failed to execute 'writeText' on 'Clipboard': Write permission denied."
+              ],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 27
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#main"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "PyOpenAI Agents SDKPython · Nift experiment",
+                    "outline": true,
+                    "href": "/openai-agents-python/"
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Search /",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "SUMMARY",
+                    "text": "Language · en",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Theme",
+                    "outline": true,
+                    "href": null
+                  }
+                ],
+                "search": {
+                  "results": 20,
+                  "close_escape": true
+                },
+                "copy": {
+                  "present": true,
+                  "clicked": true
+                },
+                "darkMode": {
+                  "control": true,
+                  "theme": "light"
+                }
+              }
+            },
+            "agents": {
+              "id": "agents",
+              "url": "http://127.0.0.1:8085/openai-agents-python/agents/",
+              "structure": {
+                "title": "Agents · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Agents"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 2,
+                "codeBlocks": 12,
+                "copyButtons": 12,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0,
+                "mobile": {
+                  "overflow": false,
+                  "scrollWidth": 390,
+                  "innerWidth": 390,
+                  "menuOpened": true
+                }
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 27
+              },
+              "interactions": {}
+            },
+            "mermaid": {
+              "id": "mermaid",
+              "url": "http://127.0.0.1:8085/openai-agents-python/sandbox/guide/",
+              "structure": {
+                "title": "Concepts · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Concepts"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 8,
+                "codeBlocks": 19,
+                "copyButtons": 17,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 1,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "svg-img-alt",
+                    "impact": "serious",
+                    "nodes": 2,
+                    "help": "<svg> elements with an img or image role must have alternative text"
+                  }
+                ],
+                "incomplete": 1,
+                "passes": 31
+              },
+              "interactions": {
+                "mermaid": {
+                  "blocks": 4,
+                  "svgs": 2,
+                  "runtime": true
+                },
+                "mermaidAfterWait": {
+                  "svgs": 2
+                }
+              }
+            },
+            "annotations": {
+              "id": "annotations",
+              "url": "http://127.0.0.1:8085/openai-agents-python/context/",
+              "structure": {
+                "title": "Context management · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Context management"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 0,
+                "codeBlocks": 2,
+                "copyButtons": 2,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 1,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 28
+              },
+              "interactions": {
+                "annotations": {
+                  "markers": 10,
+                  "tooltips": 0
+                }
+              }
+            },
+            "api": {
+              "id": "api",
+              "url": "http://127.0.0.1:8085/openai-agents-python/ref/agent/",
+              "structure": {
+                "title": "Agents · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Agents"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 0,
+                "codeBlocks": 46,
+                "copyButtons": 46,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 6,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 25
+              },
+              "interactions": {}
+            },
+            "ja": {
+              "id": "ja",
+              "url": "http://127.0.0.1:8085/openai-agents-python/ja/agents/",
+              "structure": {
+                "title": "エージェント · OpenAI Agents SDK",
+                "lang": "ja",
+                "h1": [
+                  "エージェント"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 2,
+                "codeBlocks": 12,
+                "copyButtons": 12,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 27
+              },
+              "interactions": {}
+            },
+            "zh": {
+              "id": "zh",
+              "url": "http://127.0.0.1:8085/openai-agents-python/zh/agents/",
+              "structure": {
+                "title": "智能体 · OpenAI Agents SDK",
+                "lang": "zh",
+                "h1": [
+                  "智能体"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 2,
+                "codeBlocks": 12,
+                "copyButtons": 12,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": null,
+              "interactions": {}
+            }
+          },
+          "errors": []
+        },
+        "firefox": {
+          "pages": {
+            "home": {
+              "id": "home",
+              "url": "http://127.0.0.1:8085/openai-agents-python/",
+              "structure": {
+                "title": "OpenAI Agents SDK · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "OpenAI Agents SDK"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 1,
+                "codeBlocks": 3,
+                "copyButtons": 3,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 27
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#main"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "PyOpenAI Agents SDKPython · Nift experiment",
+                    "outline": true,
+                    "href": "/openai-agents-python/"
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Search /",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "SUMMARY",
+                    "text": "Language · en",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Theme",
+                    "outline": true,
+                    "href": null
+                  }
+                ],
+                "search": {
+                  "results": 20,
+                  "close_escape": true
+                },
+                "copy": {
+                  "present": true,
+                  "clicked": true
+                },
+                "darkMode": {
+                  "control": true,
+                  "theme": "dark"
+                }
+              }
+            },
+            "guide": {
+              "id": "guide",
+              "url": "http://127.0.0.1:8085/openai-agents-python/quickstart/",
+              "structure": {
+                "title": "Quickstart · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Quickstart"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 1,
+                "codeBlocks": 13,
+                "copyButtons": 13,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 27
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#main"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "PyOpenAI Agents SDKPython · Nift experiment",
+                    "outline": true,
+                    "href": "/openai-agents-python/"
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Search /",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "SUMMARY",
+                    "text": "Language · en",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Theme",
+                    "outline": true,
+                    "href": null
+                  }
+                ],
+                "search": {
+                  "results": 20,
+                  "close_escape": true
+                },
+                "copy": {
+                  "present": true,
+                  "clicked": true
+                },
+                "darkMode": {
+                  "control": true,
+                  "theme": "light"
+                }
+              }
+            },
+            "api": {
+              "id": "api",
+              "url": "http://127.0.0.1:8085/openai-agents-python/ref/agent/",
+              "structure": {
+                "title": "Agents · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Agents"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 0,
+                "codeBlocks": 46,
+                "copyButtons": 46,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 6,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 25
+              },
+              "interactions": {}
+            }
+          },
+          "errors": []
+        },
+        "webkit": {
+          "pages": {
+            "home": {
+              "id": "home",
+              "url": "http://127.0.0.1:8085/openai-agents-python/",
+              "structure": {
+                "title": "OpenAI Agents SDK · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "OpenAI Agents SDK"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 1,
+                "codeBlocks": 3,
+                "copyButtons": 3,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 27
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#main"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "PyOpenAI Agents SDKPython · Nift experiment",
+                    "outline": true,
+                    "href": "/openai-agents-python/"
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Search /",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "SUMMARY",
+                    "text": "Language · en",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Theme",
+                    "outline": true,
+                    "href": null
+                  }
+                ],
+                "search": {
+                  "results": 20,
+                  "close_escape": true
+                },
+                "copy": {
+                  "present": true,
+                  "clicked": true
+                },
+                "darkMode": {
+                  "control": true,
+                  "theme": "dark"
+                }
+              }
+            },
+            "guide": {
+              "id": "guide",
+              "url": "http://127.0.0.1:8085/openai-agents-python/quickstart/",
+              "structure": {
+                "title": "Quickstart · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Quickstart"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 1,
+                "codeBlocks": 13,
+                "copyButtons": 13,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 27
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#main"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "PyOpenAI Agents SDKPython · Nift experiment",
+                    "outline": true,
+                    "href": "/openai-agents-python/"
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Search /",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "SUMMARY",
+                    "text": "Language · en",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Theme",
+                    "outline": true,
+                    "href": null
+                  }
+                ],
+                "search": {
+                  "results": 20,
+                  "close_escape": true
+                },
+                "copy": {
+                  "present": true,
+                  "clicked": true
+                },
+                "darkMode": {
+                  "control": true,
+                  "theme": "light"
+                }
+              }
+            },
+            "api": {
+              "id": "api",
+              "url": "http://127.0.0.1:8085/openai-agents-python/ref/agent/",
+              "structure": {
+                "title": "Agents · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Agents"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 0,
+                "codeBlocks": 46,
+                "copyButtons": 46,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 6,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 25
+              },
+              "interactions": {}
+            }
+          },
+          "errors": []
+        }
+      }
+    },
+    "py-agent": {
+      "url": "http://127.0.0.1:8086/openai-agents-python/",
+      "mode": "py",
+      "kind": "nift",
+      "engines": {
+        "chromium": {
+          "pages": {
+            "home": {
+              "id": "home",
+              "url": "http://127.0.0.1:8086/openai-agents-python/",
+              "structure": {
+                "title": "OpenAI Agents SDK · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "OpenAI Agents SDK"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 1,
+                "codeBlocks": 3,
+                "copyButtons": 3,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [
+                "NotAllowedError: Failed to execute 'writeText' on 'Clipboard': Write permission denied."
+              ],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 27
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#main"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "PyOpenAI Agents SDKPython · agent build",
+                    "outline": true,
+                    "href": "/openai-agents-python/"
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Search /",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "SUMMARY",
+                    "text": "Language · en",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Theme",
+                    "outline": true,
+                    "href": null
+                  }
+                ],
+                "search": {
+                  "results": 20,
+                  "close_escape": true
+                },
+                "copy": {
+                  "present": true,
+                  "clicked": true
+                },
+                "darkMode": {
+                  "control": true,
+                  "theme": "dark"
+                }
+              }
+            },
+            "guide": {
+              "id": "guide",
+              "url": "http://127.0.0.1:8086/openai-agents-python/quickstart/",
+              "structure": {
+                "title": "Quickstart · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Quickstart"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 1,
+                "codeBlocks": 13,
+                "copyButtons": 13,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [
+                "NotAllowedError: Failed to execute 'writeText' on 'Clipboard': Write permission denied."
+              ],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 27
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#main"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "PyOpenAI Agents SDKPython · agent build",
+                    "outline": true,
+                    "href": "/openai-agents-python/"
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Search /",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "SUMMARY",
+                    "text": "Language · en",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Theme",
+                    "outline": true,
+                    "href": null
+                  }
+                ],
+                "search": {
+                  "results": 20,
+                  "close_escape": true
+                },
+                "copy": {
+                  "present": true,
+                  "clicked": true
+                },
+                "darkMode": {
+                  "control": true,
+                  "theme": "light"
+                }
+              }
+            },
+            "agents": {
+              "id": "agents",
+              "url": "http://127.0.0.1:8086/openai-agents-python/agents/",
+              "structure": {
+                "title": "Agents · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Agents"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 2,
+                "codeBlocks": 12,
+                "copyButtons": 12,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0,
+                "mobile": {
+                  "overflow": false,
+                  "scrollWidth": 390,
+                  "innerWidth": 390,
+                  "menuOpened": true
+                }
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 27
+              },
+              "interactions": {}
+            },
+            "mermaid": {
+              "id": "mermaid",
+              "url": "http://127.0.0.1:8086/openai-agents-python/sandbox/guide/",
+              "structure": {
+                "title": "Concepts · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Concepts"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 8,
+                "codeBlocks": 19,
+                "copyButtons": 17,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 1,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "svg-img-alt",
+                    "impact": "serious",
+                    "nodes": 2,
+                    "help": "<svg> elements with an img or image role must have alternative text"
+                  }
+                ],
+                "incomplete": 1,
+                "passes": 31
+              },
+              "interactions": {
+                "mermaid": {
+                  "blocks": 4,
+                  "svgs": 2,
+                  "runtime": true
+                },
+                "mermaidAfterWait": {
+                  "svgs": 2
+                }
+              }
+            },
+            "annotations": {
+              "id": "annotations",
+              "url": "http://127.0.0.1:8086/openai-agents-python/context/",
+              "structure": {
+                "title": "Context management · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Context management"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 0,
+                "codeBlocks": 2,
+                "copyButtons": 2,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 28
+              },
+              "interactions": {
+                "annotations": {
+                  "markers": 10,
+                  "tooltips": 0
+                }
+              }
+            },
+            "api": {
+              "id": "api",
+              "url": "http://127.0.0.1:8086/openai-agents-python/ref/agent/",
+              "structure": {
+                "title": "Agents · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Agents"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 0,
+                "codeBlocks": 46,
+                "copyButtons": 46,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 4,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "color-contrast",
+                    "impact": "serious",
+                    "nodes": 45,
+                    "help": "Elements must meet minimum color contrast ratio thresholds"
+                  }
+                ],
+                "incomplete": 1,
+                "passes": 25
+              },
+              "interactions": {}
+            },
+            "ja": {
+              "id": "ja",
+              "url": "http://127.0.0.1:8086/openai-agents-python/ja/agents/",
+              "structure": {
+                "title": "エージェント · OpenAI Agents SDK",
+                "lang": "ja",
+                "h1": [
+                  "エージェント"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 2,
+                "codeBlocks": 12,
+                "copyButtons": 12,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 27
+              },
+              "interactions": {}
+            },
+            "zh": {
+              "id": "zh",
+              "url": "http://127.0.0.1:8086/openai-agents-python/zh/agents/",
+              "structure": {
+                "title": "智能体 · OpenAI Agents SDK",
+                "lang": "zh",
+                "h1": [
+                  "智能体"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 2,
+                "codeBlocks": 12,
+                "copyButtons": 12,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": null,
+              "interactions": {}
+            }
+          },
+          "errors": []
+        },
+        "firefox": {
+          "pages": {
+            "home": {
+              "id": "home",
+              "url": "http://127.0.0.1:8086/openai-agents-python/",
+              "structure": {
+                "title": "OpenAI Agents SDK · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "OpenAI Agents SDK"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 1,
+                "codeBlocks": 3,
+                "copyButtons": 3,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 27
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#main"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "PyOpenAI Agents SDKPython · agent build",
+                    "outline": true,
+                    "href": "/openai-agents-python/"
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Search /",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "SUMMARY",
+                    "text": "Language · en",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Theme",
+                    "outline": true,
+                    "href": null
+                  }
+                ],
+                "search": {
+                  "results": 20,
+                  "close_escape": true
+                },
+                "copy": {
+                  "present": true,
+                  "clicked": true
+                },
+                "darkMode": {
+                  "control": true,
+                  "theme": "dark"
+                }
+              }
+            },
+            "guide": {
+              "id": "guide",
+              "url": "http://127.0.0.1:8086/openai-agents-python/quickstart/",
+              "structure": {
+                "title": "Quickstart · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Quickstart"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 1,
+                "codeBlocks": 13,
+                "copyButtons": 13,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 27
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#main"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "PyOpenAI Agents SDKPython · agent build",
+                    "outline": true,
+                    "href": "/openai-agents-python/"
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Search /",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "SUMMARY",
+                    "text": "Language · en",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Theme",
+                    "outline": true,
+                    "href": null
+                  }
+                ],
+                "search": {
+                  "results": 20,
+                  "close_escape": true
+                },
+                "copy": {
+                  "present": true,
+                  "clicked": true
+                },
+                "darkMode": {
+                  "control": true,
+                  "theme": "light"
+                }
+              }
+            },
+            "api": {
+              "id": "api",
+              "url": "http://127.0.0.1:8086/openai-agents-python/ref/agent/",
+              "structure": {
+                "title": "Agents · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Agents"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 0,
+                "codeBlocks": 46,
+                "copyButtons": 46,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 4,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "color-contrast",
+                    "impact": "serious",
+                    "nodes": 45,
+                    "help": "Elements must meet minimum color contrast ratio thresholds"
+                  }
+                ],
+                "incomplete": 1,
+                "passes": 25
+              },
+              "interactions": {}
+            }
+          },
+          "errors": []
+        },
+        "webkit": {
+          "pages": {
+            "home": {
+              "id": "home",
+              "url": "http://127.0.0.1:8086/openai-agents-python/",
+              "structure": {
+                "title": "OpenAI Agents SDK · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "OpenAI Agents SDK"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 1,
+                "codeBlocks": 3,
+                "copyButtons": 3,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 27
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#main"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "PyOpenAI Agents SDKPython · agent build",
+                    "outline": true,
+                    "href": "/openai-agents-python/"
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Search /",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "SUMMARY",
+                    "text": "Language · en",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Theme",
+                    "outline": true,
+                    "href": null
+                  }
+                ],
+                "search": {
+                  "results": 20,
+                  "close_escape": true
+                },
+                "copy": {
+                  "present": true,
+                  "clicked": true
+                },
+                "darkMode": {
+                  "control": true,
+                  "theme": "dark"
+                }
+              }
+            },
+            "guide": {
+              "id": "guide",
+              "url": "http://127.0.0.1:8086/openai-agents-python/quickstart/",
+              "structure": {
+                "title": "Quickstart · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Quickstart"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 1,
+                "codeBlocks": 13,
+                "copyButtons": 13,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 0,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [],
+                "incomplete": 1,
+                "passes": 27
+              },
+              "interactions": {
+                "keyboard": [
+                  {
+                    "tag": "A",
+                    "text": "Skip to content",
+                    "outline": true,
+                    "href": "#main"
+                  },
+                  {
+                    "tag": "A",
+                    "text": "PyOpenAI Agents SDKPython · agent build",
+                    "outline": true,
+                    "href": "/openai-agents-python/"
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Search /",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "SUMMARY",
+                    "text": "Language · en",
+                    "outline": true,
+                    "href": null
+                  },
+                  {
+                    "tag": "BUTTON",
+                    "text": "Theme",
+                    "outline": true,
+                    "href": null
+                  }
+                ],
+                "search": {
+                  "results": 20,
+                  "close_escape": true
+                },
+                "copy": {
+                  "present": true,
+                  "clicked": true
+                },
+                "darkMode": {
+                  "control": true,
+                  "theme": "light"
+                }
+              }
+            },
+            "api": {
+              "id": "api",
+              "url": "http://127.0.0.1:8086/openai-agents-python/ref/agent/",
+              "structure": {
+                "title": "Agents · OpenAI Agents SDK",
+                "lang": "en",
+                "h1": [
+                  "Agents"
+                ],
+                "h1_count": 1,
+                "scrollWidth": 1440,
+                "innerWidth": 1440,
+                "pageOverflow": false,
+                "tables": 0,
+                "codeBlocks": 46,
+                "copyButtons": 46,
+                "duplicateIds": [],
+                "imagesMissingAlt": 0,
+                "images": 0,
+                "scrollableWideCodeBlocks": 4,
+                "themeControl": true,
+                "searchControl": true,
+                "sidebar": true,
+                "navToggle": true,
+                "tabs": 0
+              },
+              "consoleErrors": [],
+              "pageErrors": [],
+              "failedRequests": [],
+              "axe": {
+                "violations": [
+                  {
+                    "id": "color-contrast",
+                    "impact": "serious",
+                    "nodes": 45,
+                    "help": "Elements must meet minimum color contrast ratio thresholds"
+                  }
+                ],
+                "incomplete": 1,
+                "passes": 25
+              },
+              "interactions": {}
+            }
+          },
+          "errors": []
+        }
+      }
+    }
+  }
+}

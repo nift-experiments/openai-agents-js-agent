@@ -12,6 +12,7 @@ Nift renders every published page from compact injected JSON contexts.
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import hashlib
 import json
 import os
@@ -82,7 +83,7 @@ def sha256_text(text: str) -> str:
     return sha256_bytes(text.encode("utf-8"))
 
 
-RENDERER_VERSION = (sha256_file(ROOT / "scripts" / "mdrender.py") + sha256_file(ROOT / "scripts" / "prepare.py"))[:16]
+RENDERER_VERSION = hashlib.sha256((sha256_file(ROOT / "scripts" / "mdrender.py") + sha256_file(ROOT / "scripts" / "prepare.py")).encode()).hexdigest()[:16]
 
 
 def write_if_changed(path: Path, text: str) -> bool:
@@ -165,66 +166,213 @@ def package_source_hash(packages: list[str]) -> str:
     return h.hexdigest()
 
 
+TS_IMPORT_RE = re.compile(r"""(?:from\s+|import\s*\(\s*|import\s+)['"]([^'"]+)['"]""")
+TS_PKGS = ["agents-core", "agents-openai", "agents-realtime", "agents", "agents-extensions"]
+TS_PKG_DEPS = {
+    "agents-core": [],
+    "agents-openai": ["agents-core"],
+    "agents-realtime": ["agents-core"],
+    "agents": ["agents-core", "agents-openai", "agents-realtime"],
+    "agents-extensions": ["agents-core", "agents"],
+}
+# Packages whose emitted declarations are required for TypeDoc type resolution.
+TS_DECL_NEEDED = ["agents-core", "agents-openai", "agents-realtime", "agents"]
+
+
+def package_files(pkg: str) -> dict[str, str]:
+    base = cfg.UPSTREAM / "packages" / pkg
+    out = {}
+    for sub in ["src", "package.json", "tsconfig.json"]:
+        pth = base / sub
+        if pth.is_file():
+            out[pth.relative_to(cfg.UPSTREAM).as_posix()] = sha256_file(pth)
+        elif pth.is_dir():
+            for f in sorted(pth.rglob("*")):
+                if f.is_file():
+                    out[f.relative_to(cfg.UPSTREAM).as_posix()] = sha256_file(f)
+    return out
+
+
+def resolve_ts_file(base: Path) -> Path | None:
+    cands = [base]
+    if base.suffix == ".js":
+        cands.insert(0, base.with_suffix(".ts"))
+        cands.append(base.with_suffix(".tsx"))
+    if base.suffix not in (".ts", ".tsx", ".d.ts", ".json"):
+        cands.extend([Path(str(base) + ".ts"), Path(str(base) + ".tsx"), base / "index.ts", base / "index.tsx"])
+    for c in cands:
+        if c.is_file():
+            return c
+    return None
+
+
+def ts_config_closure(entry_rel: str) -> set[str]:
+    entry = cfg.UPSTREAM / entry_rel
+    seen = set()
+    stack = [entry]
+    while stack:
+        f = stack.pop()
+        if not f.is_file():
+            f2 = resolve_ts_file(f)
+            if not f2:
+                continue
+            f = f2
+        try:
+            rel = f.relative_to(cfg.UPSTREAM).as_posix()
+        except Exception:
+            continue
+        if rel in seen:
+            continue
+        seen.add(rel)
+        if f.suffix not in (".ts", ".tsx"):
+            continue
+        text = f.read_text(encoding="utf-8", errors="replace")
+        for m in TS_IMPORT_RE.finditer(text):
+            spec = m.group(1)
+            if not spec.startswith("."):
+                continue
+            target = (f.parent / spec.split("?")[0]).resolve()
+            t = resolve_ts_file(target)
+            if t is not None:
+                stack.append(t)
+    return seen
+
+
+def compile_declarations(pkgs: set[str]) -> dict:
+    tsc = ROOT / "node_modules" / ".bin" / "tsc"
+    done = set()
+    timings = {}
+    pending = set(pkgs)
+    while pending:
+        ready = sorted(p for p in pending if all(d in done or d not in pkgs for d in TS_PKG_DEPS.get(p, [])))
+        if not ready:
+            ready = sorted(pending)
+        t0 = time.perf_counter()
+        def run_one(pkg):
+            tsconfig = cfg.UPSTREAM / "packages" / pkg / "tsconfig.json"
+            buildinfo = STATE / f"tsbuildinfo-{pkg}.json"
+            args = [str(tsc), "-p", str(tsconfig), "--emitDeclarationOnly", "--noCheck",
+                    "--incremental", "--tsBuildInfoFile", str(buildinfo), "--pretty", "false"]
+            proc = subprocess.run(args, cwd=ROOT, capture_output=True, text=True)
+            marker = cfg.UPSTREAM / "packages" / pkg / "dist" / "index.d.ts"
+            if not marker.exists():
+                raise RuntimeError(f"declaration emit failed for {pkg}: {proc.stdout[-2000:]}{proc.stderr[-2000:]}")
+            return pkg, proc.returncode
+        with concurrent.futures.ThreadPoolExecutor(max_workers=min(4, len(ready))) as ex:
+            for pkg, rc in ex.map(run_one, ready):
+                done.add(pkg)
+                pending.discard(pkg)
+        timings["compile_" + "_".join(ready)] = round(time.perf_counter() - t0, 3)
+    return timings
+
+
 def phase_api(manifest: dict, force: bool = False) -> dict:
     ensure_toolchain()
-    api_groups_state = manifest.setdefault("api_groups", {})
     timings = {}
-    changed_groups = []
-    pkg_hash_cache = {}
+    t_all = time.perf_counter()
+    prev_files = manifest.get("api_package_files", {})
+    current_files = {}
+    changed_by_pkg = {}
+    for pkg in TS_PKGS:
+        cf = package_files(pkg)
+        current_files[pkg] = cf
+        pf = prev_files.get(pkg, {})
+        changed = sorted(k for k in set(cf) | set(pf) if cf.get(k) != pf.get(k))
+        changed_by_pkg[pkg] = changed
+    pkg_changed = {p: bool(changed_by_pkg[p]) for p in TS_PKGS}
+    tsconfig_changed = {p: any(not rel.startswith("src/") for rel in changed_by_pkg[p]) for p in TS_PKGS}
 
-    def pkg_hash(pkg):
-        if pkg not in pkg_hash_cache:
-            pkg_hash_cache[pkg] = package_source_hash([pkg])
-        return pkg_hash_cache[pkg]
+    # Decide which TypeDoc entry configurations need to run.
+    closures = {}
+    selected_outs = []
+    selected_groups = {}
+    any_missing_out = False
+    for group, info in cfg.API_GROUPS.items():
+        group_changed_pkgs = [p for p in info["packages"] if pkg_changed.get(p)]
+        out_missing = any(not (TYPEdoc_DIR / o).exists() for o in info["outputs"])
+        if force or out_missing:
+            any_missing_out = True
+        if not (force or out_missing or group_changed_pkgs):
+            continue
+        for c in info["configs"]:
+            out = c["out"]; own = c["pkg"]; out_dir = TYPEdoc_DIR / out
+            run = bool(force or not out_dir.exists())
+            dep_changed = any(pkg_changed.get(p) for p in info["packages"] if p != own)
+            if dep_changed or tsconfig_changed.get(own):
+                run = True
+            elif pkg_changed.get(own):
+                if len(info["configs"]) == 1:
+                    run = True
+                else:
+                    if out not in closures:
+                        closures[out] = ts_config_closure(c["entry"])
+                    changed_own = set(changed_by_pkg[own])
+                    if any(rel in closures[out] for rel in changed_own):
+                        run = True
+            if run:
+                selected_outs.append(out)
+                selected_groups.setdefault(group, []).append(out)
 
-    pkg_json_hash = sha256_file(ROOT / "package.json")
-    script_hash = sha256_file(ROOT / "scripts" / "extract_api.mjs")
-    for group, info in cfg.API_GROUPS.items():
-        h = hashlib.sha256()
-        for pkg in sorted(info["packages"]):
-            h.update(pkg.encode()); h.update(pkg_hash(pkg).encode())
-        h.update(pkg_json_hash.encode()); h.update(script_hash.encode())
-        sh = h.hexdigest()
-        prev = api_groups_state.get(group, {})
-        outputs_present = all((TYPEdoc_DIR / o).exists() for o in info["outputs"])
-        if force or prev.get("source_hash") != sh or not outputs_present:
-            changed_groups.append(group)
-            api_groups_state[group] = {"source_hash": sh, "outputs": info["outputs"]}
-    if changed_groups:
-        elapsed, out, err = run_cmd(["node", "scripts/extract_api.mjs", *changed_groups])
-        timings["extract_api"] = elapsed
-    # Build current API file map from generated markdown
-    current = {}
-    for group, info in cfg.API_GROUPS.items():
-        for out_dir in info["outputs"]:
-            base = TYPEdoc_DIR / out_dir
-            if not base.exists():
-                continue
-            for p in sorted(base.rglob("*.md")):
-                rel = p.relative_to(TYPEdoc_DIR).as_posix()
-                # Match Starlight's published route set: namespace README files are omitted.
-                if "@openai/namespaces/" in rel and rel.endswith("/README.md"):
+    if selected_outs:
+        # Emit declarations only for packages changed (or missing) whose declarations are inputs.
+        to_compile = set()
+        for p in TS_DECL_NEEDED:
+            if pkg_changed.get(p) or force or not (cfg.UPSTREAM / "packages" / p / "dist" / "index.d.ts").exists():
+                to_compile.add(p)
+        if to_compile:
+            timings.update(compile_declarations(to_compile))
+        # Run one TypeDoc process per affected group (nested outputs stay within one process).
+        t0 = time.perf_counter()
+        def run_group(item):
+            group, outs = item
+            args = ["node", "scripts/extract_api.mjs", *[f"--only={o}" for o in outs]]
+            proc = subprocess.run(args, cwd=ROOT, capture_output=True, text=True)
+            if proc.returncode != 0:
+                raise RuntimeError(f"TypeDoc extraction failed for {group}: {proc.stdout[-2000:]}{proc.stderr[-4000:]}")
+            return group
+        with concurrent.futures.ThreadPoolExecutor(max_workers=min(5, len(selected_groups))) as ex:
+            list(ex.map(run_group, sorted(selected_groups.items())))
+        timings["extract_api"] = round(time.perf_counter() - t0, 3)
+
+    # Refresh API file map. On the no-change path reuse the existing map.
+    current_map = None
+    if selected_outs or force or not API_CURRENT.exists() or any_missing_out:
+        current = {}
+        for group, info in cfg.API_GROUPS.items():
+            for out_dir in info["outputs"]:
+                base = TYPEdoc_DIR / out_dir
+                if not base.exists():
                     continue
-                mount = rel[:-3]
-                if mount.endswith("/README"):
-                    mount = mount[: -len("/README")] + "/readme"
-                route_rel = mount.lower().replace("@", "")
-                if not route_rel.endswith("/index"):
-                    route_rel += "/index"
-                route_url = "/" + route_rel[: -len("index")]
-                if not route_url.endswith("/"):
-                    route_url += "/"
-                current[rel] = {
-                    "rel": rel,
-                    "group": group,
-                    "output": out_dir,
-                    "route_name": route_rel,
-                    "route": route_url,
-                    "hash": sha256_file(p),
-                    "title": api_title_for(rel),
-                }
-    save_json(API_CURRENT, current)
-    return {"changed_groups": changed_groups, "api_files": len(current), "timings": timings}
+                for f in sorted(base.rglob("*.md")):
+                    rel = f.relative_to(TYPEdoc_DIR).as_posix()
+                    if "@openai/namespaces/" in rel and rel.endswith("/README.md"):
+                        continue
+                    mount = rel[:-3]
+                    if mount.endswith("/README"):
+                        mount = mount[: -len("/README")] + "/readme"
+                    route_rel = mount.lower().replace("@", "")
+                    if not route_rel.endswith("/index"):
+                        route_rel += "/index"
+                    route_url = "/" + route_rel[: -len("index")]
+                    if not route_url.endswith("/"):
+                        route_url += "/"
+                    current[rel] = {"rel": rel, "group": group, "output": out_dir,
+                                    "route_name": route_rel, "route": route_url,
+                                    "hash": sha256_file(f), "title": api_title_for(rel)}
+        saved = save_json(API_CURRENT, current)
+        current_map = current
+    else:
+        current = load_json(API_CURRENT, {})
+        current_map = current
+        saved = False
+
+    pkg_state_changed = current_files != prev_files
+    if pkg_state_changed:
+        manifest["api_package_files"] = current_files
+    changed = bool(selected_outs or saved or pkg_state_changed)
+    timings["total"] = round(time.perf_counter() - t_all, 3)
+    return {"changed": changed, "changed_groups": sorted(selected_groups), "ran_outputs": selected_outs,
+            "api_files": len(current_map), "timings": timings}
 
 
 def api_title_for(rel: str) -> str:
@@ -422,11 +570,58 @@ def canonical_url(route: str) -> str:
     return cfg.SITE_ORIGIN.rstrip("/") + cfg.BASE + route
 
 
+def unescape_typedoc_angles(text: str) -> str:
+    """TypeDoc escapes angle brackets as \< and \>; Python-Markdown leaves the backslash."""
+    out = []
+    fence = None
+    for line in text.splitlines(True):
+        stripped = line.lstrip()
+        m = re.match(r"(\`{3,}|~{3,})", stripped)
+        if m:
+            marker = m.group(1)[0]
+            if fence is None:
+                fence = marker
+            elif fence == marker:
+                fence = None
+            out.append(line)
+            continue
+        if fence is not None:
+            out.append(line)
+        else:
+            out.append(line.replace("\\<", "&lt;").replace("\\>", "&gt;"))
+    return "".join(out)
+
+
+HTML_TABLE_RE = re.compile(r"(<table\b[^>]*>)(.*?)(</table>)", re.S | re.I)
+HTML_CELL_RE = re.compile(r"(<(td|th)\b[^>]*>)(.*?)(</\2>)", re.S | re.I)
+
+
+def render_typedoc_html_tables(text: str) -> str:
+    """TypeDoc emits raw HTML tables containing Markdown in cells; render cell Markdown explicitly."""
+    if "<table" not in text.lower():
+        return text
+
+    def render_cell(m):
+        open_tag, tag, inner, close_tag = m.group(1), m.group(2), m.group(3), m.group(4)
+        stripped = inner.strip()
+        if not stripped:
+            return open_tag + inner + close_tag
+        rendered = markdown_to_html_safe(stripped)
+        return open_tag + "\n" + rendered.strip() + "\n" + close_tag
+
+    def render_table(m):
+        return m.group(1) + HTML_CELL_RE.sub(render_cell, m.group(2)) + m.group(3)
+
+    return HTML_TABLE_RE.sub(render_table, text)
+
+
 def write_api_body(rel: str, info: dict, route_lookup: dict) -> dict:
     from mdrender import extract_plain_text, markdown_to_html, process_headings, rewrite_html_links
     src = TYPEdoc_DIR / rel
     text = src.read_text(encoding="utf-8")
     meta, body = split_frontmatter(text)
+    body = unescape_typedoc_angles(body)
+    body = render_typedoc_html_tables(body)
     html = markdown_to_html_safe(body)
     html = rewrite_html_links(html, rel, "en", route_lookup, cfg.MODE, cfg.BASE, cfg.LOCALES)
     html, headings = process_headings(html)

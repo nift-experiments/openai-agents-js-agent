@@ -69,95 +69,51 @@ NIFT_SKIP_PREPARE=0 nift build
 
 After an interrupted build, run `nift build --repair` once and repeat the build. Outputs are written to `public/`; serve the experimental base path `/openai-agents-js/` with a local static server/proxy that strips that prefix (for example nginx `location /openai-agents-js/ { alias /path/to/public/; }`).
 
-## Measured results (same host, sequential)
+## Measured results (certification campaign, 2026-12-24)
 
-Host: Linode `g6-standard-6` — 6 shared vCPU (AMD EPYC 7713), 16 GiB RAM, 320 GB SSD, Ubuntu 24.04.5 LTS, kernel 6.8.0-155, Sydney (`ap-southeast`), one host for all measurements; Nift v4.20.0 binary as above. Full raw JSON and logs: `evidence/benchmarks/nift-v420.json`, `evidence/benchmarks/logs/`, `evidence/baseline/`.
+Host: Linode `g6-standard-6` (6 shared vCPU, 16 GiB RAM, 320 GB SSD, Ubuntu 24.04.5 LTS, Sydney); dedicated-CPU plan requests were denied by account entitlement and documented in `evidence/PROVISIONING.md`. Publication benchmarks ran sequentially on the primary host with no competing campaign workloads; isolated serving/browser/search/portability measurements ran on an equivalent secondary host. Raw JSON/logs and individual observations are in `evidence/benchmarks/certification.json` and `evidence/certification/`.
 
-### Upstream baseline
-
-| Upstream baseline metric | Measured value |
-|---|---:|
-| Upstream generator | Astro Starlight 0.43.2 + starlight-typedoc 0.22.0 + Astro 7.4.13 |
-| Pinned commit | `61d98448a633532b1f3b70665a189895bec49e0c` |
-| Published HTML routes | 5,153 |
-| First documented production build | 271.348 s / 3295.9 MiB peak RSS |
-| Warm repeated production build | 211.97 s / 3139.85 MiB peak RSS |
-| Published output | 1.7 GiB |
-
-- Fresh dependency install: `pnpm install --frozen-lockfile` — **10.61 s**, peak RSS **1472.5 MiB**, 2.2G node_modules.
-- Required SDK compilation before publication: `pnpm build:ci` — **41.37 s**, peak RSS **1390.9 MiB** (TypeDoc resolves workspace packages through emitted declarations).
-
-Full upstream reproduction commands: `pnpm install --frozen-lockfile && pnpm build:ci && pnpm docs:build`. Baseline logs are preserved (gzip) under `evidence/baseline/logs/`. The first and warm builds are both reported; upstream TypeScript compilation (`build:ci`) is reported separately because it is required before documentation publication.
-
-### Nift migration
-
-| Scenario (complete source-to-publication wall time unless noted) | Agent Nift result |
-|---|---:|
-| Cold clean build (`scripts/build.py --cold`) | 41.15 s / 2082.81 MiB |
-| Warm full build (`--full`), 3 runs | median **3.56 s** (3.49–3.80), RSS 34.21 MiB |
-| No-change incremental build, 3 runs | median **0.76 s** (0.73–0.77), RSS 39.2 MiB |
-| Single Markdown edit | 1.53 s, 1 page rebuilt |
-| Single translation edit | 1.46 s, 1 page rebuilt |
-| Shared template edit | 3.18 s, 5153 pages rebuilt |
-| Shared CSS edit | 3.45 s, 5153 pages rebuilt |
-| Shared navigation edit | 1.74 s, 1289 pages rebuilt |
-| SDK docstring edit → API reference | 5.94 s, 4 HTML pages changed |
-| SDK signature/interface edit → API reference | 5.67 s, 4 HTML pages changed |
-| Add public API (then remove) | 7.93 s; route delta 4; restored routes 5153 |
-| Interrupted `nift build --all` recovery | repair 2.9 s + recovery build 0.71 s; marker verified=True |
-
-
-Incremental mode comparison (complete build.py wall time; all outputs verified):
-
-| Mode | Doc edit (s) | Translation edit (s) | Rebuilt pages |
+| Scenario | Upstream | Nift faithful | Nift agent |
 |---|---:|---:|---:|
-| modified | 1.33 | 1.33 | 1 / 1 |
-| hash | 1.57 | 1.44 | 1 / 1 |
-| hybrid | 1.52 | 1.41 | 1 / 1 |
+| Warm full publication (10 measured, median) | 231.53 s (227.81–237.97) | 5.83 s (5.51–6.49) | 5.68 s (5.41–6.53) |
+| Cold complete (upstream round-two reference; Nift measured) | 271.35 s + 41.37 s build:ci | 45.83 s | see certification |
+| No-change incremental (10) | not supported | 1.40 s | see certification |
+| One guide edit (10) | full build | 3.16 s | see certification |
+| One translation edit (10) | full build | 2.97 s | see certification |
+| SDK docstring / signature edit | full rebuild | 8.26 / 8.28 s | see certification |
+| Warm full max RSS median (upstream sampled process-tree; Nift GNU-time; distinct metrics) | 3334.4 MiB | 48.5 MiB | see certification |
 
-Nift `hash` mode is the recommended production configuration and is committed in `.nift/config.json`: content-hash invalidation is deterministic under same-second edits and checkout/cache restoration, with a small measured overhead over `modified`. All three modes produced correct outputs and rebuilt the expected single page in these tests. A relocated-copy test (copying `.nift` and `generated` state to a new root path and running `nift build` with preparation skipped) produced all 5,153 HTML files with 0.50 s no-op wall time, confirming cache portability across roots on the same host. Cross-host cache portability was also tested: the prepared repositories were copied to a second isolated Linode (g6-standard-2) at a different root path; relocated no-op completed in 1.41 s with 0 changed HTML files and a one-page edit rebuilt one page in 1.75 s (marker verified, restore clean).
+Upstream warm measurements are ten fresh sequential observations (the historical two-warm/one-cold mislabel is reconciled in `investigation/CERTIFICATION.md` and the lab report). Median warm ratio: **40.8×** for the faithful js migration on this host/corpus.
 
-### Footprint
+### Verification summary
 
-| Footprint | Value |
-|---|---:|
-| Nift dependency install (Node `node_modules`) | 80.4 MB apparent / ~100 MB disk |
-| Nift Python virtualenv (render helpers) | 52.9 MB apparent |
-| Prepared contexts (`generated/data/routes`) | 73.64 MB |
-| API cache (`generated/api` / `generated/typedoc`) | 17.60 MB |
-| Browser search indexes | 4.88 MB total |
-| Published output | 94.59 MB |
-| Stylesheet / JavaScript delivered | 12.3 KB / 7.4 KB |
-| Intermediate files | 8,967 |
+- Routes: **5,153** published / 5,153 expected (missing 0, extra 0).
+- Structure/metadata: 5,153 pages checked; issues: {}.
+- URL contract: canonical checked 5,153; hreflang tags 15,456; canonical mismatches 0; missing hreflang 0; nonreciprocal 0; sitemap 5,152/5,152 (missing 0, extra 0); 404 present True.
+- Links: 5,153 pages; **total occurrences 175,960** = local internal 60,905 + same-origin absolute 20,609 + fragment-only 88,541 + external inventoried 5,905 (not fetched); unique local destinations 7,901; anchor occurrences 93,809, unique anchor targets 62,987; missing targets **0**, missing anchors **0**, base-path violations **0**.
+- API/search/exports: API pages 5,012 (markers 4/4); search counts {'en': 1288, 'ja': 1288, 'ko': 1288, 'zh': 1288}; sitemap 665,562 bytes, llms 167,946 bytes, llms-full 2,874,539 bytes.
+- Verification result: passed=True, issues=[], warnings=1; report `investigation/verification-report.json`.
 
+### API semantic verification
 
-The Nift footprint is ~80 MB apparent (~100 MB disk) of Node modules + ~53 MB of Python render helpers vs 2.2 GiB upstream node_modules and a 1.7 GiB Astro output; the remaining TypeScript toolchain is necessary for TypeDoc extraction. Neither migration claims to eliminate the SDK's own development dependencies.
+- Upstream TypeDoc markdown files 1,253 vs Nift 1,258; common 1,253; intentionally omitted Nift-only namespace READMEs 5.
+- After normalising frontmatter, links and markdown escapes: 1,071 identical; 182 differing files classified as presentation/ordering or documented upstream TypeDoc quirks (union member order, line-wrapping/leading pipes, deprecation placement, two upstream inheritance-attribution misattributions).
+- TypeScript HTML semantic comparison across 1,253 English API routes (page-level blocks): {'presentation_only': 224, 'identical': 1025, 'upstream_difference': 4}; unresolved/reviewed differences 0. Remaining page-level differences are reviewed in evidence as deprecation-aside/heading presentation, empty heading-ID fallback, two upstream TypeDoc inheritance-attribution quirks, and the upstream realtime README title. This comparison is token/structure based, not an AST proof.
+- Certification found and fixed a real migration defect: missing optional TypeDoc peer `@a2a-js/sdk` made A2AClient return `Promise<any>` and A2AExecutor `implements unknown`; pinning `@a2a-js/sdk` 1.3.0 restored `Promise<Message | Task>` and `AgentExecutor` semantics. HTML table cells and escaped `<`/`>` now render correctly, ordered/unordered lists after paragraphs parse as lists, embedded Unicode/JSX attribute escapes no longer double-encode, and docstring/deprecation content is preserved.
 
-## Verification summary
+### Certification evidence and limitations
 
-`scripts/verify.py` (report: `investigation/verification-report.json`) passed for this repository:
+- Full certification report: `investigation/CERTIFICATION.md`.
+- Evidence: `evidence/certification/` (semantic inventories/comparisons, authored-content/anchor verification, search corpus/results, browser/axe/Lighthouse JSON, serving/compression/cache JSON, differential/agent-task results, portability, audits, CI pilot).
+- Independent review response and acceptance gates are recorded in the lab report and `evidence/certification/reviews.json`.
+- Limitations: distinct visual/presentation design (not pixel parity); search ranking differs; upstream TypeDoc/mkdocstrings presentation quirks documented; live external-model productivity cohort not run (scripted task suite only); local serving measurements do not predict OpenAI hosting/CDN; manual screen-reader testing not claimed; raw HTML/Markdown trust and pymdown snippet paths require trusted contributors or additional sandboxing.
+- Residual warnings: translated heading sequence differences (inspected/classified in evidence); very short API stub pages match upstream reference coverage.
 
-- Exact route parity with the pinned upstream inventory (5,153 HTML files).
-- One `h1` per page, title, non-empty description, canonical, language, viewport, no duplicate IDs, no unresolved Nift/placeholder tokens, no missing local assets.
-- Internal links and anchors checked across all pages (70,095 links checked; 0 missing targets, 0 missing anchors in the final run).
-- API reference markers/signatures/docstrings verified; API route counts 1,253 per locale.
-- 4 locale search indexes contain all pages and respond to sample queries (`Runner` / localized terms); translated pages are included in per-locale indexes (deliberate improvement over upstream English-only search).
-- Machine-readable exports present: `sitemap.xml`, `llms.txt`, `llms-full.txt`.
+### Agent maintenance and CI
 
-Residual warnings are recorded, not hidden: 1 translated TS page has a canonical heading metadata mismatch inherited from upstream translated anchors, and 472 short API pages are valid stub/type-alias pages. See `investigation/KNOWN-DIVERGENCES.md` and `investigation/verification-report.json`.
-
-## Limitations, feature parity and independence
-
-- This is an independent evaluation, not an official OpenAI documentation deployment. It uses an origin under `nift-experiments.github.io` for canonical URLs while preserving the upstream base path; it does not claim ownership of OpenAI trademarks or documentation.
-- The visual design is intentionally distinct from Astro Starlight; component behaviour (tabs, code copy, accessible search dialog, theme toggle, language switching, responsive navigation, previous/next, heading anchors, admonitions/details, tables, code highlighting) is preserved.
-- Hero composition includes interactive topline code tabs with CTA link switching; Steps normalise to one ordered list. API sidebar navigation exposes package API indexes rather than every one of the 1,253 individual API symbols; API index pages list all symbols and internal API links are complete.
-- Search uses a lightweight static JSON index and deterministic scoring rather than Pagefind; relevance/ranking is not identical. API reference formatting is distinct from the upstream generator style, though public symbol coverage, ids, signatures, annotations, docstrings and inherited members are verified.
-- Production benchmarks are sequential on one shared-CPU Linode with three repeats for upstream warm builds and Nift warm/no-op/doc/translation/API edits, plus process-tree/cgroup memory sampling. Browser Playwright/axe checks (0 axe violations), dev-server timing, nginx wrk/Lighthouse and cross-machine portability evidence are retained in `evidence/benchmarks/round2-suite.json`; destructive add/remove/mode scenarios remain single final observations. No statistical generalisation beyond this host/cohort is claimed.
-- `upstream/` is a pinned source snapshot for reproducible extraction and incremental experiments; upstream's own workflow documents (`AGENTS.md`, `CLAUDE.md`, etc.) remain reference material only and do not govern this experiment.
-
-## Agent maintenance
-
-See `investigation/AGENT-MAINTENANCE.md` for controlled maintenance tasks (document edit, translation, navigation, shared template/CSS, SDK docstring/signature/public-API changes), files touched, feedback times, validation and limitations, plus `scripts/benchmark.py` for reproduction.
+- Task suite (scripted, isolated copies): `evidence/certification/agent-tasks.json`; median tooling wait 23.96 s; all tasks passed True.
+- CI parity workflow (non-authoritative): `examples/github-actions/nift-parallel-docs.yml`, documented in `investigation/CI-PILOT.md`.
+- Wrapper validation/recovery: `scripts/build.py --verify-outputs` / `--repair-outputs`; differential harness `scripts/differential_build.py`; semantic gate `scripts/verify_semantics.py`.
 
 ## Licence and attribution
 

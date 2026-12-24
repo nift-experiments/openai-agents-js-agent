@@ -1,0 +1,588 @@
+{
+  "ts": [
+    {
+      "id": "ts-en-agent",
+      "locale": "en",
+      "query": "Agent",
+      "type": "exact_identifier",
+      "expected": [
+        "/openai/agents/classes/agent/",
+        "/openai/agents-core/classes/agent/"
+      ]
+    },
+    {
+      "id": "ts-en-agent-config",
+      "locale": "en",
+      "query": "AgentConfiguration",
+      "type": "exact_identifier",
+      "expected": [
+        "/openai/agents/interfaces/agentconfiguration/",
+        "/openai/agents-core/interfaces/agentconfiguration/"
+      ]
+    },
+    {
+      "id": "ts-en-agent-partial",
+      "locale": "en",
+      "query": "AgentConf",
+      "type": "partial_identifier",
+      "expected": [
+        "/openai/agents/interfaces/agentconfiguration/",
+        "/openai/agents-core/interfaces/agentconfiguration/"
+      ]
+    },
+    {
+      "id": "ts-en-agent-hooks",
+      "locale": "en",
+      "query": "AgentHooks",
+      "type": "exact_identifier",
+      "expected": [
+        "/openai/agents/classes/agenthooks/",
+        "/openai/agents-core/classes/agenthooks/"
+      ]
+    },
+    {
+      "id": "ts-en-runner",
+      "locale": "en",
+      "query": "Runner",
+      "type": "fq_api_name",
+      "expected": [
+        "/openai/agents-core/classes/runner/",
+        "/openai/agents/classes/runner/",
+        "/guides/running-agents/"
+      ]
+    },
+    {
+      "id": "ts-en-runner-run",
+      "locale": "en",
+      "query": "Runner.run",
+      "type": "fq_api_name",
+      "expected": [
+        "/openai/agents/classes/runner/",
+        "/openai/agents-core/classes/runner/",
+        "/guides/running-agents/"
+      ]
+    },
+    {
+      "id": "ts-en-realtime",
+      "locale": "en",
+      "query": "RealtimeSession",
+      "type": "exact_identifier",
+      "expected": [
+        "/openai/agents/realtime/classes/realtimesession/",
+        "/openai/agents-realtime/classes/realtimesession/"
+      ]
+    },
+    {
+      "id": "ts-en-handoff",
+      "locale": "en",
+      "query": "handoff",
+      "type": "multiword",
+      "expected": [
+        "/guides/handoffs/",
+        "/openai/agents/classes/handoff/",
+        "/openai/agents-core/classes/handoff/"
+      ]
+    },
+    {
+      "id": "ts-en-mcp",
+      "locale": "en",
+      "query": "MCP servers",
+      "type": "common_question",
+      "expected": [
+        "/guides/mcp/"
+      ]
+    },
+    {
+      "id": "ts-en-guardrails",
+      "locale": "en",
+      "query": "guardrails",
+      "type": "common_question",
+      "expected": [
+        "/guides/guardrails/"
+      ]
+    },
+    {
+      "id": "ts-en-streaming",
+      "locale": "en",
+      "query": "streaming events",
+      "type": "common_question",
+      "expected": [
+        "/guides/streaming/"
+      ]
+    },
+    {
+      "id": "ts-en-create-agent",
+      "locale": "en",
+      "query": "how do I create an agent",
+      "type": "common_question",
+      "expected": [
+        "/guides/agents/",
+        "/guides/quickstart/"
+      ]
+    },
+    {
+      "id": "ts-en-sessions",
+      "locale": "en",
+      "query": "sessions",
+      "type": "common_question",
+      "expected": [
+        "/guides/sessions/"
+      ]
+    },
+    {
+      "id": "ts-en-tools",
+      "locale": "en",
+      "query": "tools",
+      "type": "common_question",
+      "expected": [
+        "/guides/tools/"
+      ]
+    },
+    {
+      "id": "ts-en-human",
+      "locale": "en",
+      "query": "human in the loop",
+      "type": "multiword",
+      "expected": [
+        "/guides/human-in-the-loop/"
+      ]
+    },
+    {
+      "id": "ts-en-results",
+      "locale": "en",
+      "query": "results",
+      "type": "common_question",
+      "expected": [
+        "/guides/results/"
+      ]
+    },
+    {
+      "id": "ts-en-case",
+      "locale": "en",
+      "query": "AGENT CONFIGURATION",
+      "type": "case_punctuation",
+      "expected": [
+        "/openai/agents/interfaces/agentconfiguration/",
+        "/openai/agents-core/interfaces/agentconfiguration/"
+      ]
+    },
+    {
+      "id": "ts-en-punct",
+      "locale": "en",
+      "query": "AgentConfiguration?",
+      "type": "case_punctuation",
+      "expected": [
+        "/openai/agents/interfaces/agentconfiguration/",
+        "/openai/agents-core/interfaces/agentconfiguration/"
+      ]
+    },
+    {
+      "id": "ts-en-deprecated",
+      "locale": "en",
+      "query": "outputModalities",
+      "type": "deprecated_name",
+      "expected": [
+        "/openai/agents-realtime/type-aliases/realtimeclientmessage/",
+        "/openai/agents/realtime/type-aliases/realtimeclientmessage/",
+        "/openai/agents-realtime/type-aliases/realtimetransporteventtypes/",
+        "/openai/agents/realtime/type-aliases/realtimetransporteventtypes/"
+      ]
+    },
+    {
+      "id": "ts-en-nomatch",
+      "locale": "en",
+      "query": "zzzznotfoundterm",
+      "type": "no_match",
+      "expected": []
+    },
+    {
+      "id": "ts-ja-agents",
+      "locale": "ja",
+      "query": "エージェント",
+      "type": "localized_term",
+      "expected": [
+        "/ja/guides/agents/"
+      ]
+    },
+    {
+      "id": "ts-ja-quickstart",
+      "locale": "ja",
+      "query": "クイックスタート",
+      "type": "localized_term",
+      "expected": [
+        "/ja/guides/quickstart/"
+      ]
+    },
+    {
+      "id": "ts-ja-handoffs",
+      "locale": "ja",
+      "query": "ハンドオフ",
+      "type": "localized_term",
+      "expected": [
+        "/ja/guides/handoffs/"
+      ]
+    },
+    {
+      "id": "ts-ja-tools",
+      "locale": "ja",
+      "query": "ツール",
+      "type": "localized_term",
+      "expected": [
+        "/ja/guides/tools/"
+      ]
+    },
+    {
+      "id": "ts-ko-agents",
+      "locale": "ko",
+      "query": "에이전트",
+      "type": "localized_term",
+      "expected": [
+        "/ko/guides/agents/"
+      ]
+    },
+    {
+      "id": "ts-ko-quickstart",
+      "locale": "ko",
+      "query": "빠른 시작",
+      "type": "localized_term",
+      "expected": [
+        "/ko/guides/quickstart/"
+      ]
+    },
+    {
+      "id": "ts-ko-handoffs",
+      "locale": "ko",
+      "query": "핸드오프",
+      "type": "localized_term",
+      "expected": [
+        "/ko/guides/handoffs/"
+      ]
+    },
+    {
+      "id": "ts-ko-tools",
+      "locale": "ko",
+      "query": "도구",
+      "type": "localized_term",
+      "expected": [
+        "/ko/guides/tools/"
+      ]
+    },
+    {
+      "id": "ts-zh-agents",
+      "locale": "zh",
+      "query": "智能体",
+      "type": "localized_term",
+      "expected": [
+        "/zh/guides/agents/"
+      ]
+    },
+    {
+      "id": "ts-zh-quickstart",
+      "locale": "zh",
+      "query": "快速开始",
+      "type": "localized_term",
+      "expected": [
+        "/zh/guides/quickstart/"
+      ]
+    },
+    {
+      "id": "ts-zh-handoffs",
+      "locale": "zh",
+      "query": "交接",
+      "type": "localized_term",
+      "expected": [
+        "/zh/guides/handoffs/"
+      ]
+    },
+    {
+      "id": "ts-zh-tools",
+      "locale": "zh",
+      "query": "工具",
+      "type": "localized_term",
+      "expected": [
+        "/zh/guides/tools/"
+      ]
+    }
+  ],
+  "py": [
+    {
+      "id": "py-en-agent",
+      "locale": "en",
+      "query": "Agent",
+      "type": "exact_identifier",
+      "expected": [
+        "/ref/agent/"
+      ]
+    },
+    {
+      "id": "py-en-agent-clone",
+      "locale": "en",
+      "query": "Agent.clone",
+      "type": "fq_api_name",
+      "expected": [
+        "/ref/agent/"
+      ]
+    },
+    {
+      "id": "py-en-runner",
+      "locale": "en",
+      "query": "Runner",
+      "type": "exact_identifier",
+      "expected": [
+        "/ref/run/",
+        "/running_agents/"
+      ]
+    },
+    {
+      "id": "py-en-runconfig",
+      "locale": "en",
+      "query": "RunConfig",
+      "type": "exact_identifier",
+      "expected": [
+        "/ref/run/",
+        "/ref/run_config/"
+      ]
+    },
+    {
+      "id": "py-en-runconfig-partial",
+      "locale": "en",
+      "query": "RunCon",
+      "type": "partial_identifier",
+      "expected": [
+        "/ref/run/",
+        "/ref/run_config/"
+      ]
+    },
+    {
+      "id": "py-en-handoff",
+      "locale": "en",
+      "query": "handoff",
+      "type": "multiword",
+      "expected": [
+        "/handoffs/",
+        "/ref/handoffs/"
+      ]
+    },
+    {
+      "id": "py-en-mcp",
+      "locale": "en",
+      "query": "MCP servers",
+      "type": "common_question",
+      "expected": [
+        "/mcp/"
+      ]
+    },
+    {
+      "id": "py-en-guardrails",
+      "locale": "en",
+      "query": "guardrails",
+      "type": "common_question",
+      "expected": [
+        "/guardrails/"
+      ]
+    },
+    {
+      "id": "py-en-streaming",
+      "locale": "en",
+      "query": "streaming",
+      "type": "common_question",
+      "expected": [
+        "/streaming/"
+      ]
+    },
+    {
+      "id": "py-en-quickstart",
+      "locale": "en",
+      "query": "how do I create an agent",
+      "type": "common_question",
+      "expected": [
+        "/agents/",
+        "/quickstart/"
+      ]
+    },
+    {
+      "id": "py-en-sessions",
+      "locale": "en",
+      "query": "sessions",
+      "type": "common_question",
+      "expected": [
+        "/sessions/"
+      ]
+    },
+    {
+      "id": "py-en-tools",
+      "locale": "en",
+      "query": "tools",
+      "type": "common_question",
+      "expected": [
+        "/tools/"
+      ]
+    },
+    {
+      "id": "py-en-human",
+      "locale": "en",
+      "query": "human in the loop",
+      "type": "multiword",
+      "expected": [
+        "/human_in_the_loop/"
+      ]
+    },
+    {
+      "id": "py-en-results",
+      "locale": "en",
+      "query": "results",
+      "type": "common_question",
+      "expected": [
+        "/results/"
+      ]
+    },
+    {
+      "id": "py-en-case",
+      "locale": "en",
+      "query": "RUNCONFIG",
+      "type": "case_punctuation",
+      "expected": [
+        "/ref/run/",
+        "/ref/run_config/"
+      ]
+    },
+    {
+      "id": "py-en-punct",
+      "locale": "en",
+      "query": "RunConfig?",
+      "type": "case_punctuation",
+      "expected": [
+        "/ref/run/",
+        "/ref/run_config/"
+      ]
+    },
+    {
+      "id": "py-en-deprecated",
+      "locale": "en",
+      "query": "saved_prompts_deprecated",
+      "type": "deprecated_name",
+      "expected": [
+        "/agents/",
+        "/ref/agent/",
+        "/models/",
+        "/ref/models/openai_responses/",
+        "/ref/models/openai_chatcompletions/"
+      ]
+    },
+    {
+      "id": "py-en-nomatch",
+      "locale": "en",
+      "query": "zzzznotfoundterm",
+      "type": "no_match",
+      "expected": []
+    },
+    {
+      "id": "py-ja-agents",
+      "locale": "ja",
+      "query": "エージェント",
+      "type": "localized_term",
+      "expected": [
+        "/ja/agents/"
+      ]
+    },
+    {
+      "id": "py-ja-quickstart",
+      "locale": "ja",
+      "query": "クイックスタート",
+      "type": "localized_term",
+      "expected": [
+        "/ja/quickstart/"
+      ]
+    },
+    {
+      "id": "py-ja-handoffs",
+      "locale": "ja",
+      "query": "ハンドオフ",
+      "type": "localized_term",
+      "expected": [
+        "/ja/handoffs/"
+      ]
+    },
+    {
+      "id": "py-ja-tools",
+      "locale": "ja",
+      "query": "ツール",
+      "type": "localized_term",
+      "expected": [
+        "/ja/tools/"
+      ]
+    },
+    {
+      "id": "py-ko-agents",
+      "locale": "ko",
+      "query": "에이전트",
+      "type": "localized_term",
+      "expected": [
+        "/ko/agents/"
+      ]
+    },
+    {
+      "id": "py-ko-quickstart",
+      "locale": "ko",
+      "query": "빠른 시작",
+      "type": "localized_term",
+      "expected": [
+        "/ko/quickstart/"
+      ]
+    },
+    {
+      "id": "py-ko-handoffs",
+      "locale": "ko",
+      "query": "핸드오프",
+      "type": "localized_term",
+      "expected": [
+        "/ko/handoffs/"
+      ]
+    },
+    {
+      "id": "py-ko-tools",
+      "locale": "ko",
+      "query": "도구",
+      "type": "localized_term",
+      "expected": [
+        "/ko/tools/"
+      ]
+    },
+    {
+      "id": "py-zh-agents",
+      "locale": "zh",
+      "query": "智能体",
+      "type": "localized_term",
+      "expected": [
+        "/zh/agents/"
+      ]
+    },
+    {
+      "id": "py-zh-quickstart",
+      "locale": "zh",
+      "query": "快速入门",
+      "type": "localized_term",
+      "expected": [
+        "/zh/quickstart/"
+      ]
+    },
+    {
+      "id": "py-zh-handoffs",
+      "locale": "zh",
+      "query": "任务转移",
+      "type": "localized_term",
+      "expected": [
+        "/zh/handoffs/"
+      ]
+    },
+    {
+      "id": "py-zh-tools",
+      "locale": "zh",
+      "query": "工具",
+      "type": "localized_term",
+      "expected": [
+        "/zh/tools/"
+      ]
+    }
+  ]
+}

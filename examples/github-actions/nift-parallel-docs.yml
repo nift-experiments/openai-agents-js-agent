@@ -1,0 +1,82 @@
+# Non-authoritative parallel documentation pilot for openai/openai-agents-js.
+# It never uploads to the official Pages deployment; artifacts are separate.
+name: Nift documentation parallel pilot (non-authoritative)
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'docs/src/content/docs/**'
+      - 'packages/**'
+      - 'scripts/nift/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nift-parallel-docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  nift-parallel-docs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned Nift v4.20.0
+        run: |
+          curl -fsSL -o /tmp/nift-4.20.0-linux-x86_64.tar.gz \
+            https://github.com/nift-dev/nift/releases/download/v4.20.0/nift-4.20.0-linux-x86_64.tar.gz
+          echo '8e553fcd559757a136ee124a912a464640cffc7d1957c2b208d8cd253b888f0e  /tmp/nift-4.20.0-linux-x86_64.tar.gz' | sha256sum -c -
+          tar -xzf /tmp/nift-4.20.0-linux-x86_64.tar.gz -C /tmp
+          install -m 0755 /tmp/nift-4.20.0-linux-x86_64/nift /usr/local/bin/nift
+          nift --version
+      - name: Restore Nift dependency and extraction caches
+        uses: actions/cache@v4
+        with:
+          path: |
+            .nift-cache/node_modules
+            .nift-cache/typedoc
+            .nift-cache/tsbuildinfo
+          key: nift-pilot-${{ runner.os }}-node24-${{ hashFiles('package.json', 'upstream/pnpm-lock.yaml', 'scripts/*.py', 'scripts/*.mjs', 'templates/page.html', '.nift/config.json') }}
+          restore-keys: nift-pilot-${{ runner.os }}-node24-
+      - name: Install pinned Nift dependencies
+        run: |
+          mkdir -p node_modules
+          if [ -d .nift-cache/node_modules ]; then cp -a .nift-cache/node_modules/. node_modules/; fi
+          npm ci --ignore-scripts --no-audit --no-fund
+          mkdir -p node_modules/@openai
+          for p in agents agents-core agents-openai agents-realtime agents-extensions; do
+            ln -sfn ../../upstream/packages/$p node_modules/@openai/$p
+          done
+          python3 -m venv .venv
+          .venv/bin/pip install -r requirements.txt
+      - name: Build parallel Nift publication
+        run: .venv/bin/python scripts/build.py --cold
+      - name: Verify routes, links, anchors, search and metadata
+        run: .venv/bin/python scripts/verify.py
+      - name: Save reproducible caches (never output)
+        if: always()
+        run: |
+          mkdir -p .nift-cache
+          rm -rf .nift-cache/node_modules && cp -a node_modules .nift-cache/node_modules
+          rm -rf .nift-cache/typedoc && cp -a generated/typedoc .nift-cache/typedoc || true
+          mkdir -p .nift-cache/tsbuildinfo && cp generated/state/tsbuildinfo-*.json .nift-cache/tsbuildinfo/ || true
+      - name: Upload non-authoritative preview artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: nift-openai-agents-js-preview
+          path: |
+            public/
+            investigation/verification-report.json
+            generated/build-report.json
+          retention-days: 14
+          if-no-files-found: error

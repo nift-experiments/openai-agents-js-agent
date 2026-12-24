@@ -209,11 +209,86 @@ def nift_fingerprint() -> str:
     ndir = GEN / "site" / "nav"
     if ndir.exists():
         files += sorted(x for x in ndir.rglob("*") if x.is_file())
+    sdir = ROOT / "scripts"
+    if sdir.exists():
+        files += sorted(x for x in sdir.rglob("*") if x.is_file() and "__pycache__" not in x.parts)
+    for extra in ("package.json", "requirements.txt", "upstream/pnpm-lock.yaml", "upstream/uv.lock"):
+        ep = ROOT / extra
+        if ep.is_file():
+            files.append(ep)
     for f in files:
         if f.is_file():
             h.update(str(f.relative_to(ROOT)).encode())
             h.update(f.read_bytes())
     return h.hexdigest()
+
+
+def public_file_stats():
+    out = {}
+    if not PUBLIC.exists():
+        return out
+    for p in sorted(PUBLIC.rglob("*")):
+        if p.is_file() and not p.is_symlink():
+            st = p.stat()
+            out[p.relative_to(PUBLIC).as_posix()] = [st.st_size, st.st_mtime_ns]
+    return out
+
+
+def hash_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def verify_outputs(marker: dict, check_hashes: bool = False):
+    stats = public_file_stats()
+    prev_stats = marker.get("output_stats") or {}
+    prev_hashes = marker.get("output_hashes") or {}
+    mismatched = set()
+    for rel, val in prev_stats.items():
+        if stats.get(rel) != val:
+            mismatched.add(rel)
+    if check_hashes:
+        for rel, val in prev_hashes.items():
+            if rel in mismatched:
+                continue
+            p = PUBLIC / rel
+            if not p.is_file():
+                mismatched.add(rel)
+            elif hash_file(p) != val:
+                mismatched.add(rel)
+    return {
+        "checked_files": len(prev_stats),
+        "hashed_files": len(prev_hashes) if check_hashes else 0,
+        "mismatched": sorted(mismatched),
+        "mismatched_count": len(mismatched),
+        "extra_files": sorted(set(stats) - set(prev_stats)),
+    }
+
+
+def update_output_marker(prev_marker: dict, fingerprint: str) -> dict:
+    stats = public_file_stats()
+    prev_stats = prev_marker.get("output_stats") or {}
+    prev_hashes = prev_marker.get("output_hashes") or {}
+    hashes = {}
+    rehashed = 0
+    for rel, stat in stats.items():
+        old_stat = prev_stats.get(rel)
+        old_hash = prev_hashes.get(rel)
+        if old_hash and old_stat == stat:
+            hashes[rel] = old_hash
+        else:
+            hashes[rel] = hash_file(PUBLIC / rel)
+            rehashed += 1
+    return {
+        "fingerprint": fingerprint,
+        "timestamp": time.time(),
+        "output_stats": stats,
+        "output_hashes": hashes,
+        "rehashed_files": rehashed,
+    }
 
 
 def outputs_present() -> bool:
@@ -239,6 +314,8 @@ def main():
     ap.add_argument("--skip-exports", action="store_true")
     ap.add_argument("--no-report", action="store_true")
     ap.add_argument("--profile", action="store_true", help="emit detailed stage timings")
+    ap.add_argument("--verify-outputs", action="store_true", help="verify published output hashes against the cached output marker")
+    ap.add_argument("--repair-outputs", action="store_true", help="verify outputs and repair mismatched or corrupted published files")
     args = ap.parse_args()
     total0 = time.perf_counter()
     report = {"pipeline": cfg.VARIANT, "project": cfg.PROJECT, "nift_manifest": "r2"}
@@ -276,11 +353,49 @@ def main():
     nift_marker = GEN / "state" / "nift-ok.json"
     fp = None
     nift_skipped = False
-    if not (args.cold or args.full or args.force or args.skip_prepare):
-        prep_changed = bool(report.get("prepare", {}).get("rendered", 0) or route_set_changed
-                            or report.get("prepare", {}).get("manifest_changed"))
+    recovery_needed = False
+    search_recovery = False
+    exports_recovery = False
+    marker = prepare.load_json(nift_marker, {}) if hasattr(prepare, "load_json") else {}
+    prev_marker = dict(marker) if isinstance(marker, dict) else {}
+    if args.verify_outputs or args.repair_outputs:
+        verification = verify_outputs(marker, check_hashes=True)
+        report["output_verification"] = verification
+        if verification["mismatched"] and args.repair_outputs:
+            for rel in verification["mismatched"]:
+                try:
+                    (PUBLIC / rel).unlink()
+                except FileNotFoundError:
+                    pass
+            recovery_needed = True
+            search_recovery = any(rel.startswith("search/") for rel in verification["mismatched"])
+            exports_recovery = any(rel in ("sitemap.xml", "llms.txt", "llms-full.txt") for rel in verification["mismatched"])
+        if args.verify_outputs and not args.repair_outputs:
+            if not args.no_report:
+                STATE.mkdir(parents=True, exist_ok=True)
+                write_if_changed(GEN / "build-report.json", json.dumps(report, indent=2) + "\n")
+            print(json.dumps(report, indent=2))
+            return 1 if verification["mismatched"] else 0
+    prep_changed = bool(report.get("prepare", {}).get("rendered", 0) or route_set_changed
+                        or report.get("prepare", {}).get("manifest_changed"))
+    # Cheap output-stat validation runs on every non-cold build, including builds
+    # where preparation changed other pages, so externally modified/corrupted
+    # outputs are repaired rather than silently retained.
+    if not args.cold and not recovery_needed and marker.get("output_stats"):
+        verification = verify_outputs(marker, check_hashes=False)
+        if verification["mismatched"]:
+            report["output_recovery"] = {"mode": "fast-stat-mismatch", "mismatched": verification["mismatched"][:50],
+                                         "mismatched_count": verification["mismatched_count"]}
+            for rel in verification["mismatched"]:
+                try:
+                    (PUBLIC / rel).unlink()
+                except FileNotFoundError:
+                    pass
+            recovery_needed = True
+            search_recovery = any(rel.startswith("search/") for rel in verification["mismatched"])
+            exports_recovery = any(rel in ("sitemap.xml", "llms.txt", "llms-full.txt") for rel in verification["mismatched"])
+    if not (args.cold or args.full or args.force or args.skip_prepare or recovery_needed):
         fp = nift_fingerprint()
-        marker = prepare.load_json(nift_marker, {}) if hasattr(prepare, "load_json") else {}
         if (not prep_changed and marker.get("fingerprint") == fp
                 and (ROOT / ".nift" / "public").exists() and outputs_present()):
             nift_skipped = True
@@ -289,28 +404,39 @@ def main():
         report["nift_skipped"] = True
     else:
         t0 = time.perf_counter()
-        proc = run([nift_bin(), "build", *(["--all"] if args.full or args.cold else [])],
+        force_all = args.full or args.cold or recovery_needed
+        proc = run([nift_bin(), "build", *(["--all"] if force_all else [])],
                    env={"NIFT_SKIP_PREPARE": "1"}, check=False)
         if proc.returncode != 0:
             sys.exit(proc.returncode)
         report["nift_build_seconds"] = round(time.perf_counter() - t0, 3)
+        if recovery_needed:
+            report["nift_recovery_full_republish"] = True
         if fp is None:
             fp = nift_fingerprint()
-        if hasattr(prepare, "save_json"):
-            prepare.save_json(nift_marker, {"fingerprint": fp, "timestamp": time.time()})
-        else:
-            STATE.mkdir(parents=True, exist_ok=True)
-            nift_marker.write_text(json.dumps({"fingerprint": fp, "timestamp": time.time()}))
     if not args.skip_search:
-        report["search"] = build_search.build(locales=search_locales if not (args.force or args.cold) else None, report=False)
+        if search_recovery:
+            report["search"] = build_search.build(force=True, report=False)
+        else:
+            report["search"] = build_search.build(locales=search_locales if not (args.force or args.cold) else None, report=False)
     else:
         report["search"] = {"seconds": 0.0, "skipped": True}
     if not args.skip_exports:
         report["exports"] = publish_exports(routes_changed=route_set_changed,
-                                            full_export=english_changed or args.cold or args.force,
-                                            force=args.force or args.cold)
+                                            full_export=english_changed or args.cold or args.force or recovery_needed,
+                                            force=args.force or args.cold or exports_recovery or recovery_needed)
     else:
         report["exports"] = {"seconds": 0.0, "skipped": True}
+    if not nift_skipped or recovery_needed:
+        if fp is None:
+            fp = nift_fingerprint()
+        updated = update_output_marker(prev_marker, fp)
+        report["output_marker"] = {"files": len(updated["output_stats"]), "rehashed_files": updated["rehashed_files"]}
+        if hasattr(prepare, "save_json"):
+            prepare.save_json(nift_marker, updated)
+        else:
+            STATE.mkdir(parents=True, exist_ok=True)
+            nift_marker.write_text(json.dumps(updated, separators=(",", ":")))
     report["total_seconds"] = round(time.perf_counter() - total0, 3)
     if args.profile or args.cold or args.full or args.force:
         files = sum(1 for p in PUBLIC.rglob("*") if p.is_file()) if PUBLIC.exists() else 0

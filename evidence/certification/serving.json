@@ -1,0 +1,3499 @@
+{
+  "generated": "2026-12-24T12:18:00Z",
+  "methodology": "nginx static serving; wrk max throughput; Go rateload fixed arrival rate; gzip on/off; warm and dropped filesystem cache",
+  "sites": {
+    "ts-upstream": {
+      "label": "TypeScript upstream Astro Starlight",
+      "base": "http://127.0.0.1:8081/openai-agents-js",
+      "urls": {
+        "home": "http://127.0.0.1:8081/openai-agents-js/",
+        "guide": "http://127.0.0.1:8081/openai-agents-js/guides/quickstart/",
+        "api": "http://127.0.0.1:8081/openai-agents-js/openai/agents/classes/agent/"
+      },
+      "status": {
+        "home": {
+          "status": "200",
+          "bytes": 356239
+        },
+        "guide": {
+          "status": "200",
+          "bytes": 367215
+        },
+        "api": {
+          "status": "200",
+          "bytes": 488075
+        }
+      },
+      "wrk": {
+        "home": {
+          "c16": {
+            "requests_per_sec": 17019.49,
+            "transfer_per_sec_kb": 5924454.4,
+            "latency_ms": null,
+            "p50_ms": null,
+            "p99_ms": 2.72,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      5.65GB"
+          },
+          "c64": {
+            "requests_per_sec": 20177.17,
+            "transfer_per_sec_kb": 7025459.2,
+            "latency_ms": 2.36,
+            "p50_ms": 2.09,
+            "p99_ms": 6.36,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      6.70GB"
+          },
+          "c256": {
+            "requests_per_sec": 21652.41,
+            "transfer_per_sec_kb": 7539261.44,
+            "latency_ms": 8.19,
+            "p50_ms": 7.38,
+            "p99_ms": 21.44,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      7.19GB"
+          }
+        },
+        "guide": {
+          "c16": {
+            "requests_per_sec": 15224.66,
+            "transfer_per_sec_kb": 5463080.96,
+            "latency_ms": 0.9,
+            "p50_ms": null,
+            "p99_ms": 2.77,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      5.21GB"
+          },
+          "c64": {
+            "requests_per_sec": 19963.0,
+            "transfer_per_sec_kb": 7161774.08,
+            "latency_ms": 2.39,
+            "p50_ms": 2.12,
+            "p99_ms": 6.51,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      6.83GB"
+          },
+          "c256": {
+            "requests_per_sec": 18197.55,
+            "transfer_per_sec_kb": 6532628.48,
+            "latency_ms": 9.6,
+            "p50_ms": 8.39,
+            "p99_ms": 26.52,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      6.23GB"
+          }
+        },
+        "api": {
+          "c16": {
+            "requests_per_sec": 13201.7,
+            "transfer_per_sec_kb": 6291456.0,
+            "latency_ms": 1.05,
+            "p50_ms": 0.9,
+            "p99_ms": 2.77,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      6.00GB"
+          },
+          "c64": {
+            "requests_per_sec": 15400.67,
+            "transfer_per_sec_kb": 7340032.0,
+            "latency_ms": 3.17,
+            "p50_ms": 2.7,
+            "p99_ms": 11.81,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      7.00GB"
+          },
+          "c256": {
+            "requests_per_sec": 15922.26,
+            "transfer_per_sec_kb": 7591690.24,
+            "latency_ms": 11.03,
+            "p50_ms": 9.84,
+            "p99_ms": 28.74,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      7.24GB"
+          }
+        }
+      },
+      "fixed_rate": {
+        "mixed_100": {
+          "qps_target": 100,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 401,
+          "successes": 401,
+          "errors": 0,
+          "statuses": {
+            "200": 401
+          },
+          "bytes": 161988647,
+          "bytes_per_sec": 40497161.75,
+          "achieved_rps": 100.25,
+          "latency_ms": {
+            "max": 1.332,
+            "mean": 0.36446882793017454,
+            "min": 0.185,
+            "p50": 0.317,
+            "p90": 0.556,
+            "p95": 0.644,
+            "p99": 0.842,
+            "p999": 0.936
+          },
+          "error_sample": [],
+          "cpu_utilization": 1.6123614376889472,
+          "paths": [
+            "http://127.0.0.1:8081/openai-agents-js/",
+            "http://127.0.0.1:8081/openai-agents-js/guides/quickstart/",
+            "http://127.0.0.1:8081/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 403961.7132169576
+        },
+        "mixed_500": {
+          "qps_target": 500,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 2001,
+          "successes": 2001,
+          "errors": 0,
+          "statuses": {
+            "200": 2001
+          },
+          "bytes": 808089843,
+          "bytes_per_sec": 202022460.75,
+          "achieved_rps": 500.25,
+          "latency_ms": {
+            "max": 4.175,
+            "mean": 0.281648175912044,
+            "min": 0.161,
+            "p50": 0.236,
+            "p90": 0.425,
+            "p95": 0.471,
+            "p99": 0.755,
+            "p999": 2.558
+          },
+          "error_sample": [],
+          "cpu_utilization": 8.38971583220568,
+          "paths": [
+            "http://127.0.0.1:8081/openai-agents-js/",
+            "http://127.0.0.1:8081/openai-agents-js/guides/quickstart/",
+            "http://127.0.0.1:8081/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 403843
+        },
+        "mixed_1000": {
+          "qps_target": 1000,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 4002,
+          "successes": 4002,
+          "errors": 0,
+          "statuses": {
+            "200": 4002
+          },
+          "bytes": 1616179686,
+          "bytes_per_sec": 404044921.5,
+          "achieved_rps": 1000.5,
+          "latency_ms": {
+            "max": 3.171,
+            "mean": 0.2777876061969021,
+            "min": 0.155,
+            "p50": 0.244,
+            "p90": 0.425,
+            "p95": 0.454,
+            "p99": 0.549,
+            "p999": 1.058
+          },
+          "error_sample": [],
+          "cpu_utilization": 12.591304347826082,
+          "paths": [
+            "http://127.0.0.1:8081/openai-agents-js/",
+            "http://127.0.0.1:8081/openai-agents-js/guides/quickstart/",
+            "http://127.0.0.1:8081/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 403843
+        },
+        "mixed_2500": {
+          "qps_target": 2500,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 8678,
+          "successes": 8678,
+          "errors": 0,
+          "statuses": {
+            "200": 8678
+          },
+          "bytes": 3504465322,
+          "bytes_per_sec": 876116330.5,
+          "achieved_rps": 2169.5,
+          "latency_ms": {
+            "max": 2.356,
+            "mean": 0.24422989168011183,
+            "min": 0.113,
+            "p50": 0.214,
+            "p90": 0.385,
+            "p95": 0.418,
+            "p99": 0.507,
+            "p999": 1.236
+          },
+          "error_sample": [],
+          "cpu_utilization": 24.322446143154963,
+          "paths": [
+            "http://127.0.0.1:8081/openai-agents-js/",
+            "http://127.0.0.1:8081/openai-agents-js/guides/quickstart/",
+            "http://127.0.0.1:8081/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 403833.29361604055
+        },
+        "mixed_5000": {
+          "qps_target": 5000,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 19726,
+          "successes": 19726,
+          "errors": 0,
+          "statuses": {
+            "200": 19726
+          },
+          "bytes": 7966170390,
+          "bytes_per_sec": 1991542597.5,
+          "achieved_rps": 4931.5,
+          "latency_ms": {
+            "max": 4.12,
+            "mean": 0.220871388015817,
+            "min": 0.089,
+            "p50": 0.187,
+            "p90": 0.367,
+            "p95": 0.411,
+            "p99": 0.551,
+            "p999": 1.197
+          },
+          "error_sample": [],
+          "cpu_utilization": 48.0353982300885,
+          "paths": [
+            "http://127.0.0.1:8081/openai-agents-js/",
+            "http://127.0.0.1:8081/openai-agents-js/guides/quickstart/",
+            "http://127.0.0.1:8081/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 403841.14316130994
+        },
+        "api_100": {
+          "qps_target": 100,
+          "duration_s": 5,
+          "warmup_s": 2,
+          "requests": 501,
+          "successes": 501,
+          "errors": 0,
+          "statuses": {
+            "200": 501
+          },
+          "bytes": 244525575,
+          "bytes_per_sec": 48905115,
+          "achieved_rps": 100.2,
+          "latency_ms": {
+            "max": 0.888,
+            "mean": 0.31669860279441125,
+            "min": 0.178,
+            "p50": 0.274,
+            "p90": 0.5,
+            "p95": 0.542,
+            "p99": 0.694,
+            "p999": 0.885
+          },
+          "error_sample": [],
+          "cpu_utilization": 1.5340364333652934,
+          "paths": [
+            "http://127.0.0.1:8081/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 488075
+        },
+        "api_500": {
+          "qps_target": 500,
+          "duration_s": 5,
+          "warmup_s": 2,
+          "requests": 2479,
+          "successes": 2479,
+          "errors": 0,
+          "statuses": {
+            "200": 2479
+          },
+          "bytes": 1209937925,
+          "bytes_per_sec": 241987585,
+          "achieved_rps": 495.8,
+          "latency_ms": {
+            "max": 9.934,
+            "mean": 0.3396034691407826,
+            "min": 0.158,
+            "p50": 0.233,
+            "p90": 0.431,
+            "p95": 0.511,
+            "p99": 2.801,
+            "p999": 7.99
+          },
+          "error_sample": [],
+          "cpu_utilization": 8.878729547641962,
+          "paths": [
+            "http://127.0.0.1:8081/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 488075
+        },
+        "api_1000": {
+          "qps_target": 1000,
+          "duration_s": 5,
+          "warmup_s": 2,
+          "requests": 5001,
+          "successes": 5001,
+          "errors": 0,
+          "statuses": {
+            "200": 5001
+          },
+          "bytes": 2440863075,
+          "bytes_per_sec": 488172615,
+          "achieved_rps": 1000.2,
+          "latency_ms": {
+            "max": 2.84,
+            "mean": 0.24348530293941353,
+            "min": 0.134,
+            "p50": 0.21,
+            "p90": 0.401,
+            "p95": 0.43,
+            "p99": 0.517,
+            "p999": 0.858
+          },
+          "error_sample": [],
+          "cpu_utilization": 12.255639097744364,
+          "paths": [
+            "http://127.0.0.1:8081/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 488075
+        },
+        "api_2500": {
+          "qps_target": 2500,
+          "duration_s": 5,
+          "warmup_s": 2,
+          "requests": 12114,
+          "successes": 12114,
+          "errors": 0,
+          "statuses": {
+            "200": 12114
+          },
+          "bytes": 5912540550,
+          "bytes_per_sec": 1182508110,
+          "achieved_rps": 2422.8,
+          "latency_ms": {
+            "max": 3.546,
+            "mean": 0.24126886247316925,
+            "min": 0.119,
+            "p50": 0.216,
+            "p90": 0.354,
+            "p95": 0.417,
+            "p99": 0.511,
+            "p999": 1.379
+          },
+          "error_sample": [],
+          "cpu_utilization": 29.01660280970626,
+          "paths": [
+            "http://127.0.0.1:8081/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 488075
+        },
+        "api_5000": {
+          "qps_target": 5000,
+          "duration_s": 5,
+          "warmup_s": 2,
+          "requests": 24790,
+          "successes": 24790,
+          "errors": 0,
+          "statuses": {
+            "200": 24790
+          },
+          "bytes": 12099379250,
+          "bytes_per_sec": 2419875850,
+          "achieved_rps": 4958,
+          "latency_ms": {
+            "max": 2.513,
+            "mean": 0.2120720855183549,
+            "min": 0.085,
+            "p50": 0.183,
+            "p90": 0.346,
+            "p95": 0.393,
+            "p99": 0.562,
+            "p999": 1.166
+          },
+          "error_sample": [],
+          "cpu_utilization": 52.365292183152036,
+          "paths": [
+            "http://127.0.0.1:8081/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 488075
+        }
+      },
+      "compression": {
+        "curl": {
+          "home": {
+            "status": "200",
+            "bytes": 356239
+          },
+          "guide": {
+            "status": "200",
+            "bytes": 367215
+          },
+          "api": {
+            "status": "200",
+            "bytes": 488075
+          }
+        },
+        "fixed_rate_1000_no_gzip_header": {
+          "qps_target": 1000,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 4001,
+          "successes": 4001,
+          "errors": 0,
+          "statuses": {
+            "200": 4001
+          },
+          "bytes": 1615691611,
+          "bytes_per_sec": 403922902.75,
+          "achieved_rps": 1000.25,
+          "latency_ms": {
+            "max": 3.175,
+            "mean": 0.2506248437890539,
+            "min": 0.153,
+            "p50": 0.219,
+            "p90": 0.391,
+            "p95": 0.425,
+            "p99": 0.52,
+            "p999": 1.377
+          },
+          "error_sample": [],
+          "cpu_utilization": 12.352941176470589,
+          "paths": [
+            "http://127.0.0.1:8081/openai-agents-js/",
+            "http://127.0.0.1:8081/openai-agents-js/guides/quickstart/",
+            "http://127.0.0.1:8081/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 403821.9472631842
+        },
+        "fixed_rate_1000_gzip": {
+          "qps_target": 1000,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 3992,
+          "successes": 3992,
+          "errors": 0,
+          "statuses": {
+            "200": 3992
+          },
+          "bytes": 195654508,
+          "bytes_per_sec": 48913627,
+          "achieved_rps": 998,
+          "latency_ms": {
+            "max": 5.843,
+            "mean": 1.944667835671341,
+            "min": 1.355,
+            "p50": 1.748,
+            "p90": 2.61,
+            "p95": 3.473,
+            "p99": 4.405,
+            "p999": 5.538
+          },
+          "error_sample": [],
+          "cpu_utilization": 49.844774060020704,
+          "paths": [
+            "http://127.0.0.1:8081/openai-agents-js/",
+            "http://127.0.0.1:8081/openai-agents-js/guides/quickstart/",
+            "http://127.0.0.1:8081/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": true,
+          "compression_ratio_bytes_per_request": 49011.6503006012
+        }
+      },
+      "cache": {
+        "warm_500": {
+          "qps_target": 500,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 2005,
+          "successes": 2005,
+          "errors": 0,
+          "statuses": {
+            "200": 2005
+          },
+          "bytes": 857367795,
+          "bytes_per_sec": 214341948.75,
+          "achieved_rps": 501.25,
+          "latency_ms": {
+            "max": 3.279,
+            "mean": 0.2714793017456357,
+            "min": 0.161,
+            "p50": 0.219,
+            "p90": 0.416,
+            "p95": 0.485,
+            "p99": 0.836,
+            "p999": 2.742
+          },
+          "error_sample": [],
+          "cpu_utilization": 8.097992514460707,
+          "paths": [
+            "http://127.0.0.1:8081/openai-agents-js/openai/agents/classes/agent/",
+            "http://127.0.0.1:8081/openai-agents-js/guides/quickstart/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 427614.8603491272
+        },
+        "cold_500": {
+          "qps_target": 500,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 1763,
+          "successes": 1763,
+          "errors": 0,
+          "statuses": {
+            "200": 1763
+          },
+          "bytes": 753998565,
+          "bytes_per_sec": 188499641.25,
+          "achieved_rps": 440.75,
+          "latency_ms": {
+            "max": 2661.656,
+            "mean": 1.9310119115144642,
+            "min": 0.159,
+            "p50": 0.277,
+            "p90": 0.528,
+            "p95": 0.758,
+            "p99": 3.857,
+            "p999": 12.627
+          },
+          "error_sample": [],
+          "cpu_utilization": 8.733624454148469,
+          "paths": [
+            "http://127.0.0.1:8081/openai-agents-js/openai/agents/classes/agent/",
+            "http://127.0.0.1:8081/openai-agents-js/guides/quickstart/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 427679.27680090757
+        }
+      }
+    },
+    "ts-faithful": {
+      "label": "TypeScript Nift faithful",
+      "base": "http://127.0.0.1:8082/openai-agents-js",
+      "urls": {
+        "home": "http://127.0.0.1:8082/openai-agents-js/",
+        "guide": "http://127.0.0.1:8082/openai-agents-js/guides/quickstart/",
+        "api": "http://127.0.0.1:8082/openai-agents-js/openai/agents/classes/agent/"
+      },
+      "status": {
+        "home": {
+          "status": "200",
+          "bytes": 30025
+        },
+        "guide": {
+          "status": "200",
+          "bytes": 32169
+        },
+        "api": {
+          "status": "200",
+          "bytes": 81375
+        }
+      },
+      "wrk": {
+        "home": {
+          "c16": {
+            "requests_per_sec": 52403.01,
+            "transfer_per_sec_kb": 1551892.48,
+            "latency_ms": null,
+            "p50_ms": null,
+            "p99_ms": 1.89,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      1.48GB"
+          },
+          "c64": {
+            "requests_per_sec": 65840.69,
+            "transfer_per_sec_kb": 1950351.36,
+            "latency_ms": 0.97,
+            "p50_ms": null,
+            "p99_ms": 4.16,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      1.86GB"
+          },
+          "c256": {
+            "requests_per_sec": 73728.82,
+            "transfer_per_sec_kb": 2181038.08,
+            "latency_ms": 2.98,
+            "p50_ms": 3.0,
+            "p99_ms": 7.97,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      2.08GB"
+          }
+        },
+        "guide": {
+          "c16": {
+            "requests_per_sec": 52615.24,
+            "transfer_per_sec_kb": 1667235.84,
+            "latency_ms": null,
+            "p50_ms": null,
+            "p99_ms": 2.03,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      1.59GB"
+          },
+          "c64": {
+            "requests_per_sec": 70916.38,
+            "transfer_per_sec_kb": 2243952.64,
+            "latency_ms": 0.91,
+            "p50_ms": null,
+            "p99_ms": 3.84,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      2.14GB"
+          },
+          "c256": {
+            "requests_per_sec": 62784.61,
+            "transfer_per_sec_kb": 1992294.4,
+            "latency_ms": 3.58,
+            "p50_ms": 3.43,
+            "p99_ms": 11.87,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      1.90GB"
+          }
+        },
+        "api": {
+          "c16": {
+            "requests_per_sec": 37003.58,
+            "transfer_per_sec_kb": 2946498.56,
+            "latency_ms": null,
+            "p50_ms": null,
+            "p99_ms": 10.26,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      2.81GB"
+          },
+          "c64": {
+            "requests_per_sec": 45094.93,
+            "transfer_per_sec_kb": 3596615.68,
+            "latency_ms": 1.93,
+            "p50_ms": 0.88,
+            "p99_ms": 31.15,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      3.43GB"
+          },
+          "c256": {
+            "requests_per_sec": 47083.22,
+            "transfer_per_sec_kb": 3753902.08,
+            "latency_ms": 4.48,
+            "p50_ms": 3.98,
+            "p99_ms": 24.8,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      3.58GB"
+          }
+        }
+      },
+      "fixed_rate": {
+        "mixed_100": {
+          "qps_target": 100,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 401,
+          "successes": 401,
+          "errors": 0,
+          "statuses": {
+            "200": 401
+          },
+          "bytes": 19208221,
+          "bytes_per_sec": 4802055.25,
+          "achieved_rps": 100.25,
+          "latency_ms": {
+            "max": 1.899,
+            "mean": 0.31425436408977564,
+            "min": 0.172,
+            "p50": 0.267,
+            "p90": 0.48,
+            "p95": 0.535,
+            "p99": 0.713,
+            "p999": 1.487
+          },
+          "error_sample": [],
+          "cpu_utilization": 1.1741026501174145,
+          "paths": [
+            "http://127.0.0.1:8082/openai-agents-js/",
+            "http://127.0.0.1:8082/openai-agents-js/guides/quickstart/",
+            "http://127.0.0.1:8082/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 47900.80049875312
+        },
+        "mixed_500": {
+          "qps_target": 500,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 2002,
+          "successes": 2002,
+          "errors": 0,
+          "statuses": {
+            "200": 2002
+          },
+          "bytes": 95792692,
+          "bytes_per_sec": 23948173,
+          "achieved_rps": 500.5,
+          "latency_ms": {
+            "max": 0.918,
+            "mean": 0.2523661338661335,
+            "min": 0.158,
+            "p50": 0.219,
+            "p90": 0.413,
+            "p95": 0.452,
+            "p99": 0.529,
+            "p999": 0.74
+          },
+          "error_sample": [],
+          "cpu_utilization": 3.8328729281768004,
+          "paths": [
+            "http://127.0.0.1:8082/openai-agents-js/",
+            "http://127.0.0.1:8082/openai-agents-js/guides/quickstart/",
+            "http://127.0.0.1:8082/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 47848.4975024975
+        },
+        "mixed_1000": {
+          "qps_target": 1000,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 3993,
+          "successes": 3993,
+          "errors": 0,
+          "statuses": {
+            "200": 3993
+          },
+          "bytes": 191090339,
+          "bytes_per_sec": 47772584.75,
+          "achieved_rps": 998.25,
+          "latency_ms": {
+            "max": 2.296,
+            "mean": 0.2399023290758836,
+            "min": 0.126,
+            "p50": 0.207,
+            "p90": 0.393,
+            "p95": 0.427,
+            "p99": 0.533,
+            "p999": 0.967
+          },
+          "error_sample": [],
+          "cpu_utilization": 7.460097154753642,
+          "paths": [
+            "http://127.0.0.1:8082/openai-agents-js/",
+            "http://127.0.0.1:8082/openai-agents-js/guides/quickstart/",
+            "http://127.0.0.1:8082/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 47856.333333333336
+        },
+        "mixed_2500": {
+          "qps_target": 2500,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 6242,
+          "successes": 6242,
+          "errors": 0,
+          "statuses": {
+            "200": 6242
+          },
+          "bytes": 298737064,
+          "bytes_per_sec": 74684266,
+          "achieved_rps": 1560.5,
+          "latency_ms": {
+            "max": 3.015,
+            "mean": 0.2357685036847172,
+            "min": 0.136,
+            "p50": 0.206,
+            "p90": 0.381,
+            "p95": 0.418,
+            "p99": 0.49,
+            "p999": 1.015
+          },
+          "error_sample": [],
+          "cpu_utilization": 9.47476828012358,
+          "paths": [
+            "http://127.0.0.1:8082/openai-agents-js/",
+            "http://127.0.0.1:8082/openai-agents-js/guides/quickstart/",
+            "http://127.0.0.1:8082/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 47859.1900032041
+        },
+        "mixed_5000": {
+          "qps_target": 5000,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 17432,
+          "successes": 17432,
+          "errors": 0,
+          "statuses": {
+            "200": 17432
+          },
+          "bytes": 834247290,
+          "bytes_per_sec": 208561822.5,
+          "achieved_rps": 4358,
+          "latency_ms": {
+            "max": 28.5,
+            "mean": 0.40555237494263235,
+            "min": 0.101,
+            "p50": 0.216,
+            "p90": 0.448,
+            "p95": 0.754,
+            "p99": 5.249,
+            "p999": 18.031
+          },
+          "error_sample": [],
+          "cpu_utilization": 34.34912222590262,
+          "paths": [
+            "http://127.0.0.1:8082/openai-agents-js/",
+            "http://127.0.0.1:8082/openai-agents-js/guides/quickstart/",
+            "http://127.0.0.1:8082/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 47857.23324919688
+        },
+        "api_100": {
+          "qps_target": 100,
+          "duration_s": 5,
+          "warmup_s": 2,
+          "requests": 501,
+          "successes": 501,
+          "errors": 0,
+          "statuses": {
+            "200": 501
+          },
+          "bytes": 40768875,
+          "bytes_per_sec": 8153775,
+          "achieved_rps": 100.2,
+          "latency_ms": {
+            "max": 8.277,
+            "mean": 0.42698602794411133,
+            "min": 0.178,
+            "p50": 0.327,
+            "p90": 0.593,
+            "p95": 0.732,
+            "p99": 1.05,
+            "p999": 8.003
+          },
+          "error_sample": [],
+          "cpu_utilization": 5.158912943344085,
+          "paths": [
+            "http://127.0.0.1:8082/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 81375
+        },
+        "api_500": {
+          "qps_target": 500,
+          "duration_s": 5,
+          "warmup_s": 2,
+          "requests": 2502,
+          "successes": 2502,
+          "errors": 0,
+          "statuses": {
+            "200": 2502
+          },
+          "bytes": 203600250,
+          "bytes_per_sec": 40720050,
+          "achieved_rps": 500.4,
+          "latency_ms": {
+            "max": 3.732,
+            "mean": 0.2549620303756996,
+            "min": 0.152,
+            "p50": 0.225,
+            "p90": 0.396,
+            "p95": 0.44,
+            "p99": 0.547,
+            "p999": 0.881
+          },
+          "error_sample": [],
+          "cpu_utilization": 4.250614250614248,
+          "paths": [
+            "http://127.0.0.1:8082/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 81375
+        },
+        "api_1000": {
+          "qps_target": 1000,
+          "duration_s": 5,
+          "warmup_s": 2,
+          "requests": 4995,
+          "successes": 4995,
+          "errors": 0,
+          "statuses": {
+            "200": 4995
+          },
+          "bytes": 406468125,
+          "bytes_per_sec": 81293625,
+          "achieved_rps": 999,
+          "latency_ms": {
+            "max": 2.614,
+            "mean": 0.2375259259259261,
+            "min": 0.137,
+            "p50": 0.203,
+            "p90": 0.395,
+            "p95": 0.43,
+            "p99": 0.511,
+            "p999": 1.516
+          },
+          "error_sample": [],
+          "cpu_utilization": 7.787698412698408,
+          "paths": [
+            "http://127.0.0.1:8082/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 81375
+        },
+        "api_2500": {
+          "qps_target": 2500,
+          "duration_s": 5,
+          "warmup_s": 2,
+          "requests": 7821,
+          "successes": 7821,
+          "errors": 0,
+          "statuses": {
+            "200": 7821
+          },
+          "bytes": 636433875,
+          "bytes_per_sec": 127286775,
+          "achieved_rps": 1564.2,
+          "latency_ms": {
+            "max": 4.139,
+            "mean": 0.23087188339087183,
+            "min": 0.121,
+            "p50": 0.199,
+            "p90": 0.39,
+            "p95": 0.428,
+            "p99": 0.494,
+            "p999": 0.8
+          },
+          "error_sample": [],
+          "cpu_utilization": 9.419035846724356,
+          "paths": [
+            "http://127.0.0.1:8082/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 81375
+        },
+        "api_5000": {
+          "qps_target": 5000,
+          "duration_s": 5,
+          "warmup_s": 2,
+          "requests": 23917,
+          "successes": 23917,
+          "errors": 0,
+          "statuses": {
+            "200": 23917
+          },
+          "bytes": 1946245875,
+          "bytes_per_sec": 389249175,
+          "achieved_rps": 4783.4,
+          "latency_ms": {
+            "max": 7.666,
+            "mean": 0.21138583434377503,
+            "min": 0.105,
+            "p50": 0.186,
+            "p90": 0.358,
+            "p95": 0.394,
+            "p99": 0.46,
+            "p999": 0.988
+          },
+          "error_sample": [],
+          "cpu_utilization": 30.303837953091683,
+          "paths": [
+            "http://127.0.0.1:8082/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 81375
+        }
+      },
+      "compression": {
+        "curl": {
+          "home": {
+            "status": "200",
+            "bytes": 30025
+          },
+          "guide": {
+            "status": "200",
+            "bytes": 32169
+          },
+          "api": {
+            "status": "200",
+            "bytes": 81375
+          }
+        },
+        "fixed_rate_1000_no_gzip_header": {
+          "qps_target": 1000,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 3386,
+          "successes": 3386,
+          "errors": 0,
+          "statuses": {
+            "200": 3386
+          },
+          "bytes": 162008026,
+          "bytes_per_sec": 40502006.5,
+          "achieved_rps": 846.5,
+          "latency_ms": {
+            "max": 29.824,
+            "mean": 0.662092144122859,
+            "min": 0.155,
+            "p50": 0.287,
+            "p90": 0.842,
+            "p95": 1.858,
+            "p99": 9.53,
+            "p999": 21.14
+          },
+          "error_sample": [],
+          "cpu_utilization": 20.519713261648743,
+          "paths": [
+            "http://127.0.0.1:8082/openai-agents-js/",
+            "http://127.0.0.1:8082/openai-agents-js/guides/quickstart/",
+            "http://127.0.0.1:8082/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 47846.43414057885
+        },
+        "fixed_rate_1000_gzip": {
+          "qps_target": 1000,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 3973,
+          "successes": 3973,
+          "errors": 0,
+          "statuses": {
+            "200": 3973
+          },
+          "bytes": 34621333,
+          "bytes_per_sec": 8655333.25,
+          "achieved_rps": 993.25,
+          "latency_ms": {
+            "max": 11.742,
+            "mean": 0.6637347092876913,
+            "min": 0.343,
+            "p50": 0.55,
+            "p90": 0.962,
+            "p95": 1.088,
+            "p99": 1.568,
+            "p999": 8.888
+          },
+          "error_sample": [],
+          "cpu_utilization": 20.276953511374874,
+          "paths": [
+            "http://127.0.0.1:8082/openai-agents-js/",
+            "http://127.0.0.1:8082/openai-agents-js/guides/quickstart/",
+            "http://127.0.0.1:8082/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": true,
+          "compression_ratio_bytes_per_request": 8714.153788069469
+        }
+      },
+      "cache": {
+        "warm_500": {
+          "qps_target": 500,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 1956,
+          "successes": 1956,
+          "errors": 0,
+          "statuses": {
+            "200": 1956
+          },
+          "bytes": 111046032,
+          "bytes_per_sec": 27761508,
+          "achieved_rps": 489,
+          "latency_ms": {
+            "max": 35.217,
+            "mean": 0.45188701431492845,
+            "min": 0.153,
+            "p50": 0.232,
+            "p90": 0.462,
+            "p95": 0.716,
+            "p99": 4.28,
+            "p999": 25.22
+          },
+          "error_sample": [],
+          "cpu_utilization": 11.90958164642375,
+          "paths": [
+            "http://127.0.0.1:8082/openai-agents-js/openai/agents/classes/agent/",
+            "http://127.0.0.1:8082/openai-agents-js/guides/quickstart/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 56772
+        },
+        "cold_500": {
+          "qps_target": 500,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 2003,
+          "successes": 2003,
+          "errors": 0,
+          "statuses": {
+            "200": 2003
+          },
+          "bytes": 113738919,
+          "bytes_per_sec": 28434729.75,
+          "achieved_rps": 500.75,
+          "latency_ms": {
+            "max": 3.665,
+            "mean": 0.2553290064902646,
+            "min": 0.157,
+            "p50": 0.219,
+            "p90": 0.411,
+            "p95": 0.457,
+            "p99": 0.595,
+            "p999": 0.868
+          },
+          "error_sample": [],
+          "cpu_utilization": 4.5610425240054875,
+          "paths": [
+            "http://127.0.0.1:8082/openai-agents-js/openai/agents/classes/agent/",
+            "http://127.0.0.1:8082/openai-agents-js/guides/quickstart/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 56784.28307538692
+        }
+      }
+    },
+    "ts-agent": {
+      "label": "TypeScript Nift agent",
+      "base": "http://127.0.0.1:8083/openai-agents-js",
+      "urls": {
+        "home": "http://127.0.0.1:8083/openai-agents-js/",
+        "guide": "http://127.0.0.1:8083/openai-agents-js/guides/quickstart/",
+        "api": "http://127.0.0.1:8083/openai-agents-js/openai/agents/classes/agent/"
+      },
+      "status": {
+        "home": {
+          "status": "200",
+          "bytes": 29892
+        },
+        "guide": {
+          "status": "200",
+          "bytes": 32120
+        },
+        "api": {
+          "status": "200",
+          "bytes": 80072
+        }
+      },
+      "wrk": {
+        "home": {
+          "c16": {
+            "requests_per_sec": 49879.47,
+            "transfer_per_sec_kb": 1468006.4,
+            "latency_ms": null,
+            "p50_ms": null,
+            "p99_ms": 2.05,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      1.40GB"
+          },
+          "c64": {
+            "requests_per_sec": 69303.16,
+            "transfer_per_sec_kb": 2044723.2,
+            "latency_ms": 0.96,
+            "p50_ms": null,
+            "p99_ms": 4.14,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      1.95GB"
+          },
+          "c256": {
+            "requests_per_sec": 76199.63,
+            "transfer_per_sec_kb": 2243952.64,
+            "latency_ms": 2.9,
+            "p50_ms": 2.86,
+            "p99_ms": 7.82,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      2.14GB"
+          }
+        },
+        "guide": {
+          "c16": {
+            "requests_per_sec": 50979.06,
+            "transfer_per_sec_kb": 1614807.04,
+            "latency_ms": null,
+            "p50_ms": null,
+            "p99_ms": 2.23,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      1.54GB"
+          },
+          "c64": {
+            "requests_per_sec": 68223.06,
+            "transfer_per_sec_kb": 2160066.56,
+            "latency_ms": 0.95,
+            "p50_ms": null,
+            "p99_ms": 4.06,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      2.06GB"
+          },
+          "c256": {
+            "requests_per_sec": 75857.62,
+            "transfer_per_sec_kb": 2401239.04,
+            "latency_ms": 2.91,
+            "p50_ms": 2.95,
+            "p99_ms": 7.56,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      2.29GB"
+          }
+        },
+        "api": {
+          "c16": {
+            "requests_per_sec": 38333.34,
+            "transfer_per_sec_kb": 3009413.12,
+            "latency_ms": null,
+            "p50_ms": null,
+            "p99_ms": 8.98,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      2.87GB"
+          },
+          "c64": {
+            "requests_per_sec": 46993.13,
+            "transfer_per_sec_kb": 3690987.52,
+            "latency_ms": 1.97,
+            "p50_ms": 0.87,
+            "p99_ms": 32.0,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      3.52GB"
+          },
+          "c256": {
+            "requests_per_sec": 49820.81,
+            "transfer_per_sec_kb": 3911188.48,
+            "latency_ms": 4.28,
+            "p50_ms": 3.84,
+            "p99_ms": 24.38,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      3.73GB"
+          }
+        }
+      },
+      "fixed_rate": {
+        "mixed_100": {
+          "qps_target": 100,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 401,
+          "successes": 401,
+          "errors": 0,
+          "statuses": {
+            "200": 401
+          },
+          "bytes": 19009364,
+          "bytes_per_sec": 4752341,
+          "achieved_rps": 100.25,
+          "latency_ms": {
+            "max": 10.188,
+            "mean": 0.5431022443890272,
+            "min": 0.175,
+            "p50": 0.371,
+            "p90": 0.658,
+            "p95": 1.046,
+            "p99": 4.055,
+            "p999": 9.863
+          },
+          "error_sample": [],
+          "cpu_utilization": 2.8846153846153855,
+          "paths": [
+            "http://127.0.0.1:8083/openai-agents-js/",
+            "http://127.0.0.1:8083/openai-agents-js/guides/quickstart/",
+            "http://127.0.0.1:8083/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 47404.897755610975
+        },
+        "mixed_500": {
+          "qps_target": 500,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 2002,
+          "successes": 2002,
+          "errors": 0,
+          "statuses": {
+            "200": 2002
+          },
+          "bytes": 94802148,
+          "bytes_per_sec": 23700537,
+          "achieved_rps": 500.5,
+          "latency_ms": {
+            "max": 1.234,
+            "mean": 0.24425024975024945,
+            "min": 0.153,
+            "p50": 0.208,
+            "p90": 0.404,
+            "p95": 0.443,
+            "p99": 0.558,
+            "p999": 0.731
+          },
+          "error_sample": [],
+          "cpu_utilization": 4.542349726775951,
+          "paths": [
+            "http://127.0.0.1:8083/openai-agents-js/",
+            "http://127.0.0.1:8083/openai-agents-js/guides/quickstart/",
+            "http://127.0.0.1:8083/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 47353.72027972028
+        },
+        "mixed_1000": {
+          "qps_target": 1000,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 3988,
+          "successes": 3988,
+          "errors": 0,
+          "statuses": {
+            "200": 3988
+          },
+          "bytes": 188859528,
+          "bytes_per_sec": 47214882,
+          "achieved_rps": 997,
+          "latency_ms": {
+            "max": 1.199,
+            "mean": 0.22896564694082294,
+            "min": 0.131,
+            "p50": 0.198,
+            "p90": 0.394,
+            "p95": 0.427,
+            "p99": 0.491,
+            "p999": 0.776
+          },
+          "error_sample": [],
+          "cpu_utilization": 7.408695652173913,
+          "paths": [
+            "http://127.0.0.1:8083/openai-agents-js/",
+            "http://127.0.0.1:8083/openai-agents-js/guides/quickstart/",
+            "http://127.0.0.1:8083/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 47356.95285857573
+        },
+        "mixed_2500": {
+          "qps_target": 2500,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 6222,
+          "successes": 6222,
+          "errors": 0,
+          "statuses": {
+            "200": 6222
+          },
+          "bytes": 294682216,
+          "bytes_per_sec": 73670554,
+          "achieved_rps": 1555.5,
+          "latency_ms": {
+            "max": 1.974,
+            "mean": 0.23330713596914174,
+            "min": 0.125,
+            "p50": 0.201,
+            "p90": 0.392,
+            "p95": 0.434,
+            "p99": 0.502,
+            "p999": 0.787
+          },
+          "error_sample": [],
+          "cpu_utilization": 8.72413793103448,
+          "paths": [
+            "http://127.0.0.1:8083/openai-agents-js/",
+            "http://127.0.0.1:8083/openai-agents-js/guides/quickstart/",
+            "http://127.0.0.1:8083/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 47361.333333333336
+        },
+        "mixed_5000": {
+          "qps_target": 5000,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 18960,
+          "successes": 18960,
+          "errors": 0,
+          "statuses": {
+            "200": 18960
+          },
+          "bytes": 897970880,
+          "bytes_per_sec": 224492720,
+          "achieved_rps": 4740,
+          "latency_ms": {
+            "max": 1.704,
+            "mean": 0.2111757383966261,
+            "min": 0.113,
+            "p50": 0.188,
+            "p90": 0.324,
+            "p95": 0.392,
+            "p99": 0.473,
+            "p999": 0.922
+          },
+          "error_sample": [],
+          "cpu_utilization": 27.507374631268434,
+          "paths": [
+            "http://127.0.0.1:8083/openai-agents-js/",
+            "http://127.0.0.1:8083/openai-agents-js/guides/quickstart/",
+            "http://127.0.0.1:8083/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 47361.333333333336
+        },
+        "api_100": {
+          "qps_target": 100,
+          "duration_s": 5,
+          "warmup_s": 2,
+          "requests": 501,
+          "successes": 501,
+          "errors": 0,
+          "statuses": {
+            "200": 501
+          },
+          "bytes": 40116072,
+          "bytes_per_sec": 8023214.4,
+          "achieved_rps": 100.2,
+          "latency_ms": {
+            "max": 0.741,
+            "mean": 0.29662475049900217,
+            "min": 0.168,
+            "p50": 0.26,
+            "p90": 0.456,
+            "p95": 0.519,
+            "p99": 0.598,
+            "p999": 0.688
+          },
+          "error_sample": [],
+          "cpu_utilization": 1.101796407185629,
+          "paths": [
+            "http://127.0.0.1:8083/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 80072
+        },
+        "api_500": {
+          "qps_target": 500,
+          "duration_s": 5,
+          "warmup_s": 2,
+          "requests": 2502,
+          "successes": 2502,
+          "errors": 0,
+          "statuses": {
+            "200": 2502
+          },
+          "bytes": 200340144,
+          "bytes_per_sec": 40068028.8,
+          "achieved_rps": 500.4,
+          "latency_ms": {
+            "max": 1.64,
+            "mean": 0.23246203037569957,
+            "min": 0.15,
+            "p50": 0.208,
+            "p90": 0.372,
+            "p95": 0.407,
+            "p99": 0.462,
+            "p999": 0.697
+          },
+          "error_sample": [],
+          "cpu_utilization": 5.605218651848276,
+          "paths": [
+            "http://127.0.0.1:8083/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 80072
+        },
+        "api_1000": {
+          "qps_target": 1000,
+          "duration_s": 5,
+          "warmup_s": 2,
+          "requests": 4995,
+          "successes": 4995,
+          "errors": 0,
+          "statuses": {
+            "200": 4995
+          },
+          "bytes": 399959640,
+          "bytes_per_sec": 79991928,
+          "achieved_rps": 999,
+          "latency_ms": {
+            "max": 2.858,
+            "mean": 0.2482690690690694,
+            "min": 0.135,
+            "p50": 0.222,
+            "p90": 0.391,
+            "p95": 0.43,
+            "p99": 0.509,
+            "p999": 0.939
+          },
+          "error_sample": [],
+          "cpu_utilization": 8.100697906281152,
+          "paths": [
+            "http://127.0.0.1:8083/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 80072
+        },
+        "api_2500": {
+          "qps_target": 2500,
+          "duration_s": 5,
+          "warmup_s": 2,
+          "requests": 7785,
+          "successes": 7785,
+          "errors": 0,
+          "statuses": {
+            "200": 7785
+          },
+          "bytes": 623360520,
+          "bytes_per_sec": 124672104,
+          "achieved_rps": 1557,
+          "latency_ms": {
+            "max": 3.593,
+            "mean": 0.23180732177263963,
+            "min": 0.105,
+            "p50": 0.202,
+            "p90": 0.387,
+            "p95": 0.425,
+            "p99": 0.505,
+            "p999": 0.929
+          },
+          "error_sample": [],
+          "cpu_utilization": 9.69325153374233,
+          "paths": [
+            "http://127.0.0.1:8083/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 80072
+        },
+        "api_5000": {
+          "qps_target": 5000,
+          "duration_s": 5,
+          "warmup_s": 2,
+          "requests": 23803,
+          "successes": 23803,
+          "errors": 0,
+          "statuses": {
+            "200": 23803
+          },
+          "bytes": 1905953816,
+          "bytes_per_sec": 381190763.2,
+          "achieved_rps": 4760.6,
+          "latency_ms": {
+            "max": 3.191,
+            "mean": 0.22631201949333946,
+            "min": 0.089,
+            "p50": 0.198,
+            "p90": 0.381,
+            "p95": 0.417,
+            "p99": 0.505,
+            "p999": 1.148
+          },
+          "error_sample": [],
+          "cpu_utilization": 31.760339342523856,
+          "paths": [
+            "http://127.0.0.1:8083/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 80072
+        }
+      },
+      "compression": {
+        "curl": {
+          "home": {
+            "status": "200",
+            "bytes": 29892
+          },
+          "guide": {
+            "status": "200",
+            "bytes": 32120
+          },
+          "api": {
+            "status": "200",
+            "bytes": 80072
+          }
+        },
+        "fixed_rate_1000_no_gzip_header": {
+          "qps_target": 1000,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 3991,
+          "successes": 3991,
+          "errors": 0,
+          "statuses": {
+            "200": 3991
+          },
+          "bytes": 189001612,
+          "bytes_per_sec": 47250403,
+          "achieved_rps": 997.75,
+          "latency_ms": {
+            "max": 0.933,
+            "mean": 0.24266574793284917,
+            "min": 0.148,
+            "p50": 0.21,
+            "p90": 0.413,
+            "p95": 0.444,
+            "p99": 0.528,
+            "p999": 0.729
+          },
+          "error_sample": [],
+          "cpu_utilization": 7.643979057591621,
+          "paths": [
+            "http://127.0.0.1:8083/openai-agents-js/",
+            "http://127.0.0.1:8083/openai-agents-js/guides/quickstart/",
+            "http://127.0.0.1:8083/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 47356.95615134051
+        },
+        "fixed_rate_1000_gzip": {
+          "qps_target": 1000,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 3987,
+          "successes": 3987,
+          "errors": 0,
+          "statuses": {
+            "200": 3987
+          },
+          "bytes": 34495524,
+          "bytes_per_sec": 8623881,
+          "achieved_rps": 996.75,
+          "latency_ms": {
+            "max": 2.825,
+            "mean": 0.608126160020066,
+            "min": 0.339,
+            "p50": 0.534,
+            "p90": 0.909,
+            "p95": 1.003,
+            "p99": 1.169,
+            "p999": 1.678
+          },
+          "error_sample": [],
+          "cpu_utilization": 14.067914067914067,
+          "paths": [
+            "http://127.0.0.1:8083/openai-agents-js/",
+            "http://127.0.0.1:8083/openai-agents-js/guides/quickstart/",
+            "http://127.0.0.1:8083/openai-agents-js/openai/agents/classes/agent/"
+          ],
+          "gzip": true,
+          "compression_ratio_bytes_per_request": 8652
+        }
+      },
+      "cache": {
+        "warm_500": {
+          "qps_target": 500,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 2002,
+          "successes": 2002,
+          "errors": 0,
+          "statuses": {
+            "200": 2002
+          },
+          "bytes": 112304192,
+          "bytes_per_sec": 28076048,
+          "achieved_rps": 500.5,
+          "latency_ms": {
+            "max": 1.174,
+            "mean": 0.23174375624375665,
+            "min": 0.154,
+            "p50": 0.203,
+            "p90": 0.391,
+            "p95": 0.433,
+            "p99": 0.495,
+            "p999": 0.845
+          },
+          "error_sample": [],
+          "cpu_utilization": 3.9027730229373447,
+          "paths": [
+            "http://127.0.0.1:8083/openai-agents-js/openai/agents/classes/agent/",
+            "http://127.0.0.1:8083/openai-agents-js/guides/quickstart/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 56096
+        },
+        "cold_500": {
+          "qps_target": 500,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 2002,
+          "successes": 2002,
+          "errors": 0,
+          "statuses": {
+            "200": 2002
+          },
+          "bytes": 112304192,
+          "bytes_per_sec": 28076048,
+          "achieved_rps": 500.5,
+          "latency_ms": {
+            "max": 3.067,
+            "mean": 0.2577037962037959,
+            "min": 0.149,
+            "p50": 0.223,
+            "p90": 0.411,
+            "p95": 0.462,
+            "p99": 0.579,
+            "p999": 1.477
+          },
+          "error_sample": [],
+          "cpu_utilization": 4.9829351535836235,
+          "paths": [
+            "http://127.0.0.1:8083/openai-agents-js/openai/agents/classes/agent/",
+            "http://127.0.0.1:8083/openai-agents-js/guides/quickstart/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 56096
+        }
+      }
+    },
+    "py-upstream": {
+      "label": "Python upstream MkDocs Material",
+      "base": "http://127.0.0.1:8084/openai-agents-python",
+      "urls": {
+        "home": "http://127.0.0.1:8084/openai-agents-python/",
+        "guide": "http://127.0.0.1:8084/openai-agents-python/agents/",
+        "api": "http://127.0.0.1:8084/openai-agents-python/ref/agent/"
+      },
+      "status": {
+        "home": {
+          "status": "200",
+          "bytes": 79777
+        },
+        "guide": {
+          "status": "200",
+          "bytes": 141241
+        },
+        "api": {
+          "status": "200",
+          "bytes": 743088
+        }
+      },
+      "wrk": {
+        "home": {
+          "c16": {
+            "requests_per_sec": 39047.64,
+            "transfer_per_sec_kb": 3051356.16,
+            "latency_ms": null,
+            "p50_ms": null,
+            "p99_ms": 3.27,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      2.91GB"
+          },
+          "c64": {
+            "requests_per_sec": 47461.21,
+            "transfer_per_sec_kb": 3711959.04,
+            "latency_ms": 1.95,
+            "p50_ms": null,
+            "p99_ms": 32.22,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      3.54GB"
+          },
+          "c256": {
+            "requests_per_sec": 48243.53,
+            "transfer_per_sec_kb": 3774873.6,
+            "latency_ms": 4.53,
+            "p50_ms": 3.84,
+            "p99_ms": 29.77,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      3.60GB"
+          }
+        },
+        "guide": {
+          "c16": {
+            "requests_per_sec": 27516.17,
+            "transfer_per_sec_kb": 3806330.88,
+            "latency_ms": null,
+            "p50_ms": null,
+            "p99_ms": 2.03,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      3.63GB"
+          },
+          "c64": {
+            "requests_per_sec": 32972.88,
+            "transfer_per_sec_kb": 4561305.6,
+            "latency_ms": 1.6,
+            "p50_ms": 1.24,
+            "p99_ms": 5.21,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      4.35GB"
+          },
+          "c256": {
+            "requests_per_sec": 33701.5,
+            "transfer_per_sec_kb": 4655677.44,
+            "latency_ms": 5.66,
+            "p50_ms": 5.2,
+            "p99_ms": 14.18,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      4.44GB"
+          }
+        },
+        "api": {
+          "c16": {
+            "requests_per_sec": 10295.8,
+            "transfer_per_sec_kb": 7476346.88,
+            "latency_ms": 1.27,
+            "p50_ms": 1.13,
+            "p99_ms": 3.17,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      7.13GB"
+          },
+          "c64": {
+            "requests_per_sec": 10140.57,
+            "transfer_per_sec_kb": 7361003.52,
+            "latency_ms": 4.63,
+            "p50_ms": 4.12,
+            "p99_ms": 12.72,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      7.02GB"
+          },
+          "c256": {
+            "requests_per_sec": 11804.8,
+            "transfer_per_sec_kb": 8566865.92,
+            "latency_ms": 13.69,
+            "p50_ms": 12.06,
+            "p99_ms": 36.81,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      8.17GB"
+          }
+        }
+      },
+      "fixed_rate": {
+        "mixed_100": {
+          "qps_target": 100,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 401,
+          "successes": 401,
+          "errors": 0,
+          "statuses": {
+            "200": 401
+          },
+          "bytes": 129110427,
+          "bytes_per_sec": 32277606.75,
+          "achieved_rps": 100.25,
+          "latency_ms": {
+            "max": 2.086,
+            "mean": 0.3245311720698253,
+            "min": 0.181,
+            "p50": 0.277,
+            "p90": 0.494,
+            "p95": 0.567,
+            "p99": 0.784,
+            "p999": 0.853
+          },
+          "error_sample": [],
+          "cpu_utilization": 1.4448924731182755,
+          "paths": [
+            "http://127.0.0.1:8084/openai-agents-python/",
+            "http://127.0.0.1:8084/openai-agents-python/agents/",
+            "http://127.0.0.1:8084/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 321971.1396508728
+        },
+        "mixed_500": {
+          "qps_target": 500,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 2001,
+          "successes": 2001,
+          "errors": 0,
+          "statuses": {
+            "200": 2001
+          },
+          "bytes": 643058702,
+          "bytes_per_sec": 160764675.5,
+          "achieved_rps": 500.25,
+          "latency_ms": {
+            "max": 3.572,
+            "mean": 0.24096951524237933,
+            "min": 0.155,
+            "p50": 0.211,
+            "p90": 0.361,
+            "p95": 0.416,
+            "p99": 0.557,
+            "p999": 1.636
+          },
+          "error_sample": [],
+          "cpu_utilization": 5.09993108201241,
+          "paths": [
+            "http://127.0.0.1:8084/openai-agents-python/",
+            "http://127.0.0.1:8084/openai-agents-python/agents/",
+            "http://127.0.0.1:8084/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 321368.6666666667
+        },
+        "mixed_1000": {
+          "qps_target": 1000,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 3995,
+          "successes": 3995,
+          "errors": 0,
+          "statuses": {
+            "200": 3995
+          },
+          "bytes": 1284109415,
+          "bytes_per_sec": 321027353.75,
+          "achieved_rps": 998.75,
+          "latency_ms": {
+            "max": 1.622,
+            "mean": 0.244672841051315,
+            "min": 0.119,
+            "p50": 0.213,
+            "p90": 0.4,
+            "p95": 0.434,
+            "p99": 0.524,
+            "p999": 0.948
+          },
+          "error_sample": [],
+          "cpu_utilization": 10.087565674255695,
+          "paths": [
+            "http://127.0.0.1:8084/openai-agents-python/",
+            "http://127.0.0.1:8084/openai-agents-python/agents/",
+            "http://127.0.0.1:8084/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 321429.14017521904
+        },
+        "mixed_2500": {
+          "qps_target": 2500,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 7626,
+          "successes": 7626,
+          "errors": 0,
+          "statuses": {
+            "200": 7626
+          },
+          "bytes": 2450757452,
+          "bytes_per_sec": 612689363,
+          "achieved_rps": 1906.5,
+          "latency_ms": {
+            "max": 3.023,
+            "mean": 0.24677956989247363,
+            "min": 0.107,
+            "p50": 0.212,
+            "p90": 0.4,
+            "p95": 0.438,
+            "p99": 0.567,
+            "p999": 1.241
+          },
+          "error_sample": [],
+          "cpu_utilization": 17.713479181369085,
+          "paths": [
+            "http://127.0.0.1:8084/openai-agents-python/",
+            "http://127.0.0.1:8084/openai-agents-python/agents/",
+            "http://127.0.0.1:8084/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 321368.6666666667
+        },
+        "mixed_5000": {
+          "qps_target": 5000,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 19366,
+          "successes": 19366,
+          "errors": 0,
+          "statuses": {
+            "200": 19366
+          },
+          "bytes": 6223384007,
+          "bytes_per_sec": 1555846001.75,
+          "achieved_rps": 4841.5,
+          "latency_ms": {
+            "max": 4.654,
+            "mean": 0.2423596509346267,
+            "min": 0.095,
+            "p50": 0.209,
+            "p90": 0.401,
+            "p95": 0.438,
+            "p99": 0.61,
+            "p999": 1.212
+          },
+          "error_sample": [],
+          "cpu_utilization": 44.32951606944957,
+          "paths": [
+            "http://127.0.0.1:8084/openai-agents-python/",
+            "http://127.0.0.1:8084/openai-agents-python/agents/",
+            "http://127.0.0.1:8084/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 321356.19162449654
+        },
+        "api_100": {
+          "qps_target": 100,
+          "duration_s": 5,
+          "warmup_s": 2,
+          "requests": 501,
+          "successes": 501,
+          "errors": 0,
+          "statuses": {
+            "200": 501
+          },
+          "bytes": 372287088,
+          "bytes_per_sec": 74457417.6,
+          "achieved_rps": 100.2,
+          "latency_ms": {
+            "max": 7.699,
+            "mean": 0.398696606786427,
+            "min": 0.193,
+            "p50": 0.335,
+            "p90": 0.592,
+            "p95": 0.652,
+            "p99": 0.83,
+            "p999": 1.547
+          },
+          "error_sample": [],
+          "cpu_utilization": 2.396357536544458,
+          "paths": [
+            "http://127.0.0.1:8084/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 743088
+        },
+        "api_500": {
+          "qps_target": 500,
+          "duration_s": 5,
+          "warmup_s": 2,
+          "requests": 2501,
+          "successes": 2501,
+          "errors": 0,
+          "statuses": {
+            "200": 2501
+          },
+          "bytes": 1858463088,
+          "bytes_per_sec": 371692617.6,
+          "achieved_rps": 500.2,
+          "latency_ms": {
+            "max": 3.111,
+            "mean": 0.2444454218312668,
+            "min": 0.159,
+            "p50": 0.218,
+            "p90": 0.366,
+            "p95": 0.422,
+            "p99": 0.524,
+            "p999": 1.654
+          },
+          "error_sample": [],
+          "cpu_utilization": 8.200343726982574,
+          "paths": [
+            "http://127.0.0.1:8084/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 743088
+        },
+        "api_1000": {
+          "qps_target": 1000,
+          "duration_s": 5,
+          "warmup_s": 2,
+          "requests": 4994,
+          "successes": 4994,
+          "errors": 0,
+          "statuses": {
+            "200": 4994
+          },
+          "bytes": 3710981472,
+          "bytes_per_sec": 742196294.4,
+          "achieved_rps": 998.8,
+          "latency_ms": {
+            "max": 3.39,
+            "mean": 0.2534539447336804,
+            "min": 0.131,
+            "p50": 0.223,
+            "p90": 0.401,
+            "p95": 0.439,
+            "p99": 0.56,
+            "p999": 1.187
+          },
+          "error_sample": [],
+          "cpu_utilization": 15.205410821643284,
+          "paths": [
+            "http://127.0.0.1:8084/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 743088
+        },
+        "api_2500": {
+          "qps_target": 2500,
+          "duration_s": 5,
+          "warmup_s": 2,
+          "requests": 12366,
+          "successes": 12366,
+          "errors": 0,
+          "statuses": {
+            "200": 12366
+          },
+          "bytes": 9189026208,
+          "bytes_per_sec": 1837805241.6,
+          "achieved_rps": 2473.2,
+          "latency_ms": {
+            "max": 5.701,
+            "mean": 0.25475238557334556,
+            "min": 0.118,
+            "p50": 0.221,
+            "p90": 0.354,
+            "p95": 0.424,
+            "p99": 0.787,
+            "p999": 2.545
+          },
+          "error_sample": [],
+          "cpu_utilization": 39.513154659454145,
+          "paths": [
+            "http://127.0.0.1:8084/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 743088
+        },
+        "api_5000": {
+          "qps_target": 5000,
+          "duration_s": 5,
+          "warmup_s": 2,
+          "requests": 24483,
+          "successes": 24483,
+          "errors": 0,
+          "statuses": {
+            "200": 24483
+          },
+          "bytes": 18193023504,
+          "bytes_per_sec": 3638604700.8,
+          "achieved_rps": 4896.6,
+          "latency_ms": {
+            "max": 3.358,
+            "mean": 0.23297586080137447,
+            "min": 0.094,
+            "p50": 0.19,
+            "p90": 0.391,
+            "p95": 0.45,
+            "p99": 0.678,
+            "p999": 1.161
+          },
+          "error_sample": [],
+          "cpu_utilization": 61.39779559118237,
+          "paths": [
+            "http://127.0.0.1:8084/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 743088
+        }
+      },
+      "compression": {
+        "curl": {
+          "home": {
+            "status": "200",
+            "bytes": 79777
+          },
+          "guide": {
+            "status": "200",
+            "bytes": 141241
+          },
+          "api": {
+            "status": "200",
+            "bytes": 743088
+          }
+        },
+        "fixed_rate_1000_no_gzip_header": {
+          "qps_target": 1000,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 3998,
+          "successes": 3998,
+          "errors": 0,
+          "statuses": {
+            "200": 3998
+          },
+          "bytes": 1285073521,
+          "bytes_per_sec": 321268380.25,
+          "achieved_rps": 999.5,
+          "latency_ms": {
+            "max": 0.879,
+            "mean": 0.22618234117058508,
+            "min": 0.123,
+            "p50": 0.201,
+            "p90": 0.356,
+            "p95": 0.407,
+            "p99": 0.477,
+            "p999": 0.721
+          },
+          "error_sample": [],
+          "cpu_utilization": 10.114305507447174,
+          "paths": [
+            "http://127.0.0.1:8084/openai-agents-python/",
+            "http://127.0.0.1:8084/openai-agents-python/agents/",
+            "http://127.0.0.1:8084/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 321429.0947973987
+        },
+        "fixed_rate_1000_gzip": {
+          "qps_target": 1000,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 3996,
+          "successes": 3996,
+          "errors": 0,
+          "statuses": {
+            "200": 3996
+          },
+          "bytes": 178067088,
+          "bytes_per_sec": 44516772,
+          "achieved_rps": 999,
+          "latency_ms": {
+            "max": 4.475,
+            "mean": 1.2096451451451415,
+            "min": 0.557,
+            "p50": 1.188,
+            "p90": 1.696,
+            "p95": 1.855,
+            "p99": 2.225,
+            "p999": 3.028
+          },
+          "error_sample": [],
+          "cpu_utilization": 42.17118997912317,
+          "paths": [
+            "http://127.0.0.1:8084/openai-agents-python/",
+            "http://127.0.0.1:8084/openai-agents-python/agents/",
+            "http://127.0.0.1:8084/openai-agents-python/ref/agent/"
+          ],
+          "gzip": true,
+          "compression_ratio_bytes_per_request": 44561.333333333336
+        }
+      },
+      "cache": {
+        "warm_500": {
+          "qps_target": 500,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 2001,
+          "successes": 2001,
+          "errors": 0,
+          "statuses": {
+            "200": 2001
+          },
+          "bytes": 885072088,
+          "bytes_per_sec": 221268022,
+          "achieved_rps": 500.25,
+          "latency_ms": {
+            "max": 2.838,
+            "mean": 0.2690449775112446,
+            "min": 0.168,
+            "p50": 0.228,
+            "p90": 0.437,
+            "p95": 0.48,
+            "p99": 0.719,
+            "p999": 1.299
+          },
+          "error_sample": [],
+          "cpu_utilization": 6.99758703895208,
+          "paths": [
+            "http://127.0.0.1:8084/openai-agents-python/ref/agent/",
+            "http://127.0.0.1:8084/openai-agents-python/agents/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 442314.88655672164
+        },
+        "cold_500": {
+          "qps_target": 500,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 2001,
+          "successes": 2001,
+          "errors": 0,
+          "statuses": {
+            "200": 2001
+          },
+          "bytes": 884470241,
+          "bytes_per_sec": 221117560.25,
+          "achieved_rps": 500.25,
+          "latency_ms": {
+            "max": 3.607,
+            "mean": 0.26920339830084966,
+            "min": 0.165,
+            "p50": 0.227,
+            "p90": 0.44,
+            "p95": 0.479,
+            "p99": 0.573,
+            "p999": 1.174
+          },
+          "error_sample": [],
+          "cpu_utilization": 8.471704506946798,
+          "paths": [
+            "http://127.0.0.1:8084/openai-agents-python/ref/agent/",
+            "http://127.0.0.1:8084/openai-agents-python/agents/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 442014.11344327836
+        }
+      }
+    },
+    "py-faithful": {
+      "label": "Python Nift faithful",
+      "base": "http://127.0.0.1:8085/openai-agents-python",
+      "urls": {
+        "home": "http://127.0.0.1:8085/openai-agents-python/",
+        "guide": "http://127.0.0.1:8085/openai-agents-python/agents/",
+        "api": "http://127.0.0.1:8085/openai-agents-python/ref/agent/"
+      },
+      "status": {
+        "home": {
+          "status": "200",
+          "bytes": 29532
+        },
+        "guide": {
+          "status": "200",
+          "bytes": 65212
+        },
+        "api": {
+          "status": "200",
+          "bytes": 68063
+        }
+      },
+      "wrk": {
+        "home": {
+          "c16": {
+            "requests_per_sec": 52455.57,
+            "transfer_per_sec_kb": 1520435.2,
+            "latency_ms": null,
+            "p50_ms": null,
+            "p99_ms": 1.71,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      1.45GB"
+          },
+          "c64": {
+            "requests_per_sec": 68563.15,
+            "transfer_per_sec_kb": 1992294.4,
+            "latency_ms": 0.96,
+            "p50_ms": null,
+            "p99_ms": 4.09,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      1.90GB"
+          },
+          "c256": {
+            "requests_per_sec": 78546.74,
+            "transfer_per_sec_kb": 2285895.68,
+            "latency_ms": 2.79,
+            "p50_ms": 2.83,
+            "p99_ms": 7.16,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      2.18GB"
+          }
+        },
+        "guide": {
+          "c16": {
+            "requests_per_sec": 44974.7,
+            "transfer_per_sec_kb": 2873098.24,
+            "latency_ms": null,
+            "p50_ms": null,
+            "p99_ms": 1.7,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      2.74GB"
+          },
+          "c64": {
+            "requests_per_sec": 52690.24,
+            "transfer_per_sec_kb": 3365928.96,
+            "latency_ms": 1.27,
+            "p50_ms": null,
+            "p99_ms": 8.23,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      3.21GB"
+          },
+          "c256": {
+            "requests_per_sec": 65220.42,
+            "transfer_per_sec_kb": 4173332.48,
+            "latency_ms": 3.14,
+            "p50_ms": 3.09,
+            "p99_ms": 7.67,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      3.98GB"
+          }
+        },
+        "api": {
+          "c16": {
+            "requests_per_sec": 38528.19,
+            "transfer_per_sec_kb": 2569011.2,
+            "latency_ms": null,
+            "p50_ms": null,
+            "p99_ms": 2.4,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      2.45GB"
+          },
+          "c64": {
+            "requests_per_sec": 49140.17,
+            "transfer_per_sec_kb": 3282042.88,
+            "latency_ms": 1.77,
+            "p50_ms": null,
+            "p99_ms": 29.53,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      3.13GB"
+          },
+          "c256": {
+            "requests_per_sec": 50911.2,
+            "transfer_per_sec_kb": 3397386.24,
+            "latency_ms": 4.25,
+            "p50_ms": 3.91,
+            "p99_ms": 25.09,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      3.24GB"
+          }
+        }
+      },
+      "fixed_rate": {
+        "mixed_100": {
+          "qps_target": 100,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 401,
+          "successes": 401,
+          "errors": 0,
+          "statuses": {
+            "200": 401
+          },
+          "bytes": 21786606,
+          "bytes_per_sec": 5446651.5,
+          "achieved_rps": 100.25,
+          "latency_ms": {
+            "max": 6.7,
+            "mean": 0.3647206982543642,
+            "min": 0.18,
+            "p50": 0.284,
+            "p90": 0.553,
+            "p95": 0.659,
+            "p99": 1.195,
+            "p999": 2.603
+          },
+          "error_sample": [],
+          "cpu_utilization": 1.2080536912751683,
+          "paths": [
+            "http://127.0.0.1:8085/openai-agents-python/",
+            "http://127.0.0.1:8085/openai-agents-python/agents/",
+            "http://127.0.0.1:8085/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 54330.68827930174
+        },
+        "mixed_500": {
+          "qps_target": 500,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 2002,
+          "successes": 2002,
+          "errors": 0,
+          "statuses": {
+            "200": 2002
+          },
+          "bytes": 108657481,
+          "bytes_per_sec": 27164370.25,
+          "achieved_rps": 500.5,
+          "latency_ms": {
+            "max": 1.257,
+            "mean": 0.24804345654345655,
+            "min": 0.158,
+            "p50": 0.218,
+            "p90": 0.395,
+            "p95": 0.432,
+            "p99": 0.515,
+            "p999": 0.676
+          },
+          "error_sample": [],
+          "cpu_utilization": 4.082332761578044,
+          "paths": [
+            "http://127.0.0.1:8085/openai-agents-python/",
+            "http://127.0.0.1:8085/openai-agents-python/agents/",
+            "http://127.0.0.1:8085/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 54274.46603396603
+        },
+        "mixed_1000": {
+          "qps_target": 1000,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 3995,
+          "successes": 3995,
+          "errors": 0,
+          "statuses": {
+            "200": 3995
+          },
+          "bytes": 216829392,
+          "bytes_per_sec": 54207348,
+          "achieved_rps": 998.75,
+          "latency_ms": {
+            "max": 3.531,
+            "mean": 0.22872515644555713,
+            "min": 0.134,
+            "p50": 0.198,
+            "p90": 0.365,
+            "p95": 0.4,
+            "p99": 0.484,
+            "p999": 1.366
+          },
+          "error_sample": [],
+          "cpu_utilization": 7.209705372616981,
+          "paths": [
+            "http://127.0.0.1:8085/openai-agents-python/",
+            "http://127.0.0.1:8085/openai-agents-python/agents/",
+            "http://127.0.0.1:8085/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 54275.191989987485
+        },
+        "mixed_2500": {
+          "qps_target": 2500,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 6225,
+          "successes": 6225,
+          "errors": 0,
+          "statuses": {
+            "200": 6225
+          },
+          "bytes": 337824525,
+          "bytes_per_sec": 84456131.25,
+          "achieved_rps": 1556.25,
+          "latency_ms": {
+            "max": 1.122,
+            "mean": 0.22988337349397575,
+            "min": 0.131,
+            "p50": 0.2,
+            "p90": 0.38,
+            "p95": 0.417,
+            "p99": 0.484,
+            "p999": 0.838
+          },
+          "error_sample": [],
+          "cpu_utilization": 9.337452797802948,
+          "paths": [
+            "http://127.0.0.1:8085/openai-agents-python/",
+            "http://127.0.0.1:8085/openai-agents-python/agents/",
+            "http://127.0.0.1:8085/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 54269
+        },
+        "mixed_5000": {
+          "qps_target": 5000,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 19018,
+          "successes": 19018,
+          "errors": 0,
+          "statuses": {
+            "200": 19018
+          },
+          "bytes": 1032098785,
+          "bytes_per_sec": 258024696.25,
+          "achieved_rps": 4754.5,
+          "latency_ms": {
+            "max": 3.506,
+            "mean": 0.2230504784940572,
+            "min": 0.111,
+            "p50": 0.194,
+            "p90": 0.373,
+            "p95": 0.412,
+            "p99": 0.506,
+            "p999": 1.178
+          },
+          "error_sample": [],
+          "cpu_utilization": 30.058436815193566,
+          "paths": [
+            "http://127.0.0.1:8085/openai-agents-python/",
+            "http://127.0.0.1:8085/openai-agents-python/agents/",
+            "http://127.0.0.1:8085/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 54269.5754022505
+        },
+        "api_100": {
+          "qps_target": 100,
+          "duration_s": 5,
+          "warmup_s": 2,
+          "requests": 501,
+          "successes": 501,
+          "errors": 0,
+          "statuses": {
+            "200": 501
+          },
+          "bytes": 34099563,
+          "bytes_per_sec": 6819912.6,
+          "achieved_rps": 100.2,
+          "latency_ms": {
+            "max": 2.093,
+            "mean": 0.29476247504990016,
+            "min": 0.166,
+            "p50": 0.25,
+            "p90": 0.457,
+            "p95": 0.525,
+            "p99": 0.647,
+            "p999": 0.981
+          },
+          "error_sample": [],
+          "cpu_utilization": 0.9839212862970959,
+          "paths": [
+            "http://127.0.0.1:8085/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 68063
+        },
+        "api_500": {
+          "qps_target": 500,
+          "duration_s": 5,
+          "warmup_s": 2,
+          "requests": 2501,
+          "successes": 2501,
+          "errors": 0,
+          "statuses": {
+            "200": 2501
+          },
+          "bytes": 170225563,
+          "bytes_per_sec": 34045112.6,
+          "achieved_rps": 500.2,
+          "latency_ms": {
+            "max": 2.901,
+            "mean": 0.2358424630147948,
+            "min": 0.143,
+            "p50": 0.202,
+            "p90": 0.384,
+            "p95": 0.417,
+            "p99": 0.528,
+            "p999": 1.909
+          },
+          "error_sample": [],
+          "cpu_utilization": 3.736479842674534,
+          "paths": [
+            "http://127.0.0.1:8085/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 68063
+        },
+        "api_1000": {
+          "qps_target": 1000,
+          "duration_s": 5,
+          "warmup_s": 2,
+          "requests": 4993,
+          "successes": 4993,
+          "errors": 0,
+          "statuses": {
+            "200": 4993
+          },
+          "bytes": 339838559,
+          "bytes_per_sec": 67967711.8,
+          "achieved_rps": 998.6,
+          "latency_ms": {
+            "max": 3.396,
+            "mean": 0.24495954336070574,
+            "min": 0.126,
+            "p50": 0.212,
+            "p90": 0.395,
+            "p95": 0.43,
+            "p99": 0.524,
+            "p999": 1.059
+          },
+          "error_sample": [],
+          "cpu_utilization": 9.39363817097415,
+          "paths": [
+            "http://127.0.0.1:8085/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 68063
+        },
+        "api_2500": {
+          "qps_target": 2500,
+          "duration_s": 5,
+          "warmup_s": 2,
+          "requests": 8210,
+          "successes": 8210,
+          "errors": 0,
+          "statuses": {
+            "200": 8210
+          },
+          "bytes": 558797230,
+          "bytes_per_sec": 111759446,
+          "achieved_rps": 1642,
+          "latency_ms": {
+            "max": 25.136,
+            "mean": 0.6648829476248473,
+            "min": 0.111,
+            "p50": 0.289,
+            "p90": 0.922,
+            "p95": 2.118,
+            "p99": 8.9,
+            "p999": 17.039
+          },
+          "error_sample": [],
+          "cpu_utilization": 22.066354932086398,
+          "paths": [
+            "http://127.0.0.1:8085/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 68063
+        },
+        "api_5000": {
+          "qps_target": 5000,
+          "duration_s": 5,
+          "warmup_s": 2,
+          "requests": 23984,
+          "successes": 23984,
+          "errors": 0,
+          "statuses": {
+            "200": 23984
+          },
+          "bytes": 1632422992,
+          "bytes_per_sec": 326484598.4,
+          "achieved_rps": 4796.8,
+          "latency_ms": {
+            "max": 3.042,
+            "mean": 0.2090368579052702,
+            "min": 0.107,
+            "p50": 0.186,
+            "p90": 0.311,
+            "p95": 0.385,
+            "p99": 0.476,
+            "p999": 1.026
+          },
+          "error_sample": [],
+          "cpu_utilization": 32.62970498474059,
+          "paths": [
+            "http://127.0.0.1:8085/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 68063
+        }
+      },
+      "compression": {
+        "curl": {
+          "home": {
+            "status": "200",
+            "bytes": 29532
+          },
+          "guide": {
+            "status": "200",
+            "bytes": 65212
+          },
+          "api": {
+            "status": "200",
+            "bytes": 68063
+          }
+        },
+        "fixed_rate_1000_no_gzip_header": {
+          "qps_target": 1000,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 3991,
+          "successes": 3991,
+          "errors": 0,
+          "statuses": {
+            "200": 3991
+          },
+          "bytes": 216601373,
+          "bytes_per_sec": 54150343.25,
+          "achieved_rps": 997.75,
+          "latency_ms": {
+            "max": 0.989,
+            "mean": 0.2324760711601109,
+            "min": 0.137,
+            "p50": 0.209,
+            "p90": 0.36,
+            "p95": 0.402,
+            "p99": 0.469,
+            "p999": 0.903
+          },
+          "error_sample": [],
+          "cpu_utilization": 7.524271844660191,
+          "paths": [
+            "http://127.0.0.1:8085/openai-agents-python/",
+            "http://127.0.0.1:8085/openai-agents-python/agents/",
+            "http://127.0.0.1:8085/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 54272.4562766224
+        },
+        "fixed_rate_1000_gzip": {
+          "qps_target": 1000,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 3983,
+          "successes": 3983,
+          "errors": 0,
+          "statuses": {
+            "200": 3983
+          },
+          "bytes": 45087793,
+          "bytes_per_sec": 11271948.25,
+          "achieved_rps": 995.75,
+          "latency_ms": {
+            "max": 3.83,
+            "mean": 0.706577956314334,
+            "min": 0.371,
+            "p50": 0.695,
+            "p90": 0.946,
+            "p95": 1.022,
+            "p99": 1.255,
+            "p999": 2.279
+          },
+          "error_sample": [],
+          "cpu_utilization": 14.88178025034771,
+          "paths": [
+            "http://127.0.0.1:8085/openai-agents-python/",
+            "http://127.0.0.1:8085/openai-agents-python/agents/",
+            "http://127.0.0.1:8085/openai-agents-python/ref/agent/"
+          ],
+          "gzip": true,
+          "compression_ratio_bytes_per_request": 11320.058498619132
+        }
+      },
+      "cache": {
+        "warm_500": {
+          "qps_target": 500,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 2002,
+          "successes": 2002,
+          "errors": 0,
+          "statuses": {
+            "200": 2002
+          },
+          "bytes": 133408275,
+          "bytes_per_sec": 33352068.75,
+          "achieved_rps": 500.5,
+          "latency_ms": {
+            "max": 4.068,
+            "mean": 0.27038661338661313,
+            "min": 0.154,
+            "p50": 0.223,
+            "p90": 0.432,
+            "p95": 0.483,
+            "p99": 0.778,
+            "p999": 1.918
+          },
+          "error_sample": [],
+          "cpu_utilization": 6.254225828262339,
+          "paths": [
+            "http://127.0.0.1:8085/openai-agents-python/ref/agent/",
+            "http://127.0.0.1:8085/openai-agents-python/agents/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 66637.5
+        },
+        "cold_500": {
+          "qps_target": 500,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 2002,
+          "successes": 2002,
+          "errors": 0,
+          "statuses": {
+            "200": 2002
+          },
+          "bytes": 133408275,
+          "bytes_per_sec": 33352068.75,
+          "achieved_rps": 500.5,
+          "latency_ms": {
+            "max": 1.491,
+            "mean": 0.23426123876123958,
+            "min": 0.15,
+            "p50": 0.201,
+            "p90": 0.393,
+            "p95": 0.429,
+            "p99": 0.542,
+            "p999": 0.866
+          },
+          "error_sample": [],
+          "cpu_utilization": 3.914835164835162,
+          "paths": [
+            "http://127.0.0.1:8085/openai-agents-python/ref/agent/",
+            "http://127.0.0.1:8085/openai-agents-python/agents/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 66637.5
+        }
+      }
+    },
+    "py-agent": {
+      "label": "Python Nift agent",
+      "base": "http://127.0.0.1:8086/openai-agents-python",
+      "urls": {
+        "home": "http://127.0.0.1:8086/openai-agents-python/",
+        "guide": "http://127.0.0.1:8086/openai-agents-python/agents/",
+        "api": "http://127.0.0.1:8086/openai-agents-python/ref/agent/"
+      },
+      "status": {
+        "home": {
+          "status": "200",
+          "bytes": 29436
+        },
+        "guide": {
+          "status": "200",
+          "bytes": 64988
+        },
+        "api": {
+          "status": "200",
+          "bytes": 67917
+        }
+      },
+      "wrk": {
+        "home": {
+          "c16": {
+            "requests_per_sec": 52156.51,
+            "transfer_per_sec_kb": 1509949.44,
+            "latency_ms": null,
+            "p50_ms": null,
+            "p99_ms": 1.83,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      1.44GB"
+          },
+          "c64": {
+            "requests_per_sec": 67810.46,
+            "transfer_per_sec_kb": 1960837.12,
+            "latency_ms": 0.95,
+            "p50_ms": null,
+            "p99_ms": 4.1,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      1.87GB"
+          },
+          "c256": {
+            "requests_per_sec": 70802.26,
+            "transfer_per_sec_kb": 2055208.96,
+            "latency_ms": 3.06,
+            "p50_ms": 3.04,
+            "p99_ms": 8.35,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      1.96GB"
+          }
+        },
+        "guide": {
+          "c16": {
+            "requests_per_sec": 41605.76,
+            "transfer_per_sec_kb": 2652897.28,
+            "latency_ms": null,
+            "p50_ms": null,
+            "p99_ms": 1.73,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      2.53GB"
+          },
+          "c64": {
+            "requests_per_sec": 51939.5,
+            "transfer_per_sec_kb": 3313500.16,
+            "latency_ms": 1.17,
+            "p50_ms": null,
+            "p99_ms": 4.88,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      3.16GB"
+          },
+          "c256": {
+            "requests_per_sec": 62653.93,
+            "transfer_per_sec_kb": 3995074.56,
+            "latency_ms": 3.25,
+            "p50_ms": 3.22,
+            "p99_ms": 7.79,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      3.81GB"
+          }
+        },
+        "api": {
+          "c16": {
+            "requests_per_sec": 39588.18,
+            "transfer_per_sec_kb": 2631925.76,
+            "latency_ms": 0.96,
+            "p50_ms": null,
+            "p99_ms": 26.65,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      2.51GB"
+          },
+          "c64": {
+            "requests_per_sec": 46834.12,
+            "transfer_per_sec_kb": 3114270.72,
+            "latency_ms": 1.84,
+            "p50_ms": 0.87,
+            "p99_ms": 29.99,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      2.97GB"
+          },
+          "c256": {
+            "requests_per_sec": 47493.91,
+            "transfer_per_sec_kb": 3166699.52,
+            "latency_ms": 4.56,
+            "p50_ms": 4.05,
+            "p99_ms": 27.28,
+            "non_2xx_or_errors": [],
+            "raw_tail": "Transfer/sec:      3.02GB"
+          }
+        }
+      },
+      "fixed_rate": {
+        "mixed_100": {
+          "qps_target": 100,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 401,
+          "successes": 401,
+          "errors": 0,
+          "statuses": {
+            "200": 401
+          },
+          "bytes": 21724258,
+          "bytes_per_sec": 5431064.5,
+          "achieved_rps": 100.25,
+          "latency_ms": {
+            "max": 2.549,
+            "mean": 0.33792768079800517,
+            "min": 0.172,
+            "p50": 0.296,
+            "p90": 0.49,
+            "p95": 0.565,
+            "p99": 0.794,
+            "p999": 1.221
+          },
+          "error_sample": [],
+          "cpu_utilization": 1.3726146635420156,
+          "paths": [
+            "http://127.0.0.1:8086/openai-agents-python/",
+            "http://127.0.0.1:8086/openai-agents-python/agents/",
+            "http://127.0.0.1:8086/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 54175.20698254364
+        },
+        "mixed_500": {
+          "qps_target": 500,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 2001,
+          "successes": 2001,
+          "errors": 0,
+          "statuses": {
+            "200": 2001
+          },
+          "bytes": 108281447,
+          "bytes_per_sec": 27070361.75,
+          "achieved_rps": 500.25,
+          "latency_ms": {
+            "max": 2.328,
+            "mean": 0.24997701149425286,
+            "min": 0.151,
+            "p50": 0.217,
+            "p90": 0.396,
+            "p95": 0.437,
+            "p99": 0.559,
+            "p999": 1.403
+          },
+          "error_sample": [],
+          "cpu_utilization": 3.761214630779852,
+          "paths": [
+            "http://127.0.0.1:8086/openai-agents-python/",
+            "http://127.0.0.1:8086/openai-agents-python/agents/",
+            "http://127.0.0.1:8086/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 54113.666666666664
+        },
+        "mixed_1000": {
+          "qps_target": 1000,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 3995,
+          "successes": 3995,
+          "errors": 0,
+          "statuses": {
+            "200": 3995
+          },
+          "bytes": 216170295,
+          "bytes_per_sec": 54042573.75,
+          "achieved_rps": 998.75,
+          "latency_ms": {
+            "max": 2.977,
+            "mean": 0.23199574468085146,
+            "min": 0.126,
+            "p50": 0.202,
+            "p90": 0.378,
+            "p95": 0.412,
+            "p99": 0.499,
+            "p999": 0.975
+          },
+          "error_sample": [],
+          "cpu_utilization": 7.313691507798959,
+          "paths": [
+            "http://127.0.0.1:8086/openai-agents-python/",
+            "http://127.0.0.1:8086/openai-agents-python/agents/",
+            "http://127.0.0.1:8086/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 54110.21151439299
+        },
+        "mixed_2500": {
+          "qps_target": 2500,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 6249,
+          "successes": 6249,
+          "errors": 0,
+          "statuses": {
+            "200": 6249
+          },
+          "bytes": 338156303,
+          "bytes_per_sec": 84539075.75,
+          "achieved_rps": 1562.25,
+          "latency_ms": {
+            "max": 2.797,
+            "mean": 0.2408783805408858,
+            "min": 0.126,
+            "p50": 0.207,
+            "p90": 0.393,
+            "p95": 0.433,
+            "p99": 0.537,
+            "p999": 1.167
+          },
+          "error_sample": [],
+          "cpu_utilization": 9.523809523809524,
+          "paths": [
+            "http://127.0.0.1:8086/openai-agents-python/",
+            "http://127.0.0.1:8086/openai-agents-python/agents/",
+            "http://127.0.0.1:8086/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 54113.666666666664
+        },
+        "mixed_5000": {
+          "qps_target": 5000,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 18152,
+          "successes": 18152,
+          "errors": 0,
+          "statuses": {
+            "200": 18152
+          },
+          "bytes": 982257474,
+          "bytes_per_sec": 245564368.5,
+          "achieved_rps": 4538,
+          "latency_ms": {
+            "max": 19.033,
+            "mean": 0.3016880233583069,
+            "min": 0.106,
+            "p50": 0.198,
+            "p90": 0.383,
+            "p95": 0.51,
+            "p99": 2.323,
+            "p999": 10.396
+          },
+          "error_sample": [],
+          "cpu_utilization": 33.13008130081301,
+          "paths": [
+            "http://127.0.0.1:8086/openai-agents-python/",
+            "http://127.0.0.1:8086/openai-agents-python/agents/",
+            "http://127.0.0.1:8086/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 54112.90623622741
+        },
+        "api_100": {
+          "qps_target": 100,
+          "duration_s": 5,
+          "warmup_s": 2,
+          "requests": 501,
+          "successes": 501,
+          "errors": 0,
+          "statuses": {
+            "200": 501
+          },
+          "bytes": 34026417,
+          "bytes_per_sec": 6805283.4,
+          "achieved_rps": 100.2,
+          "latency_ms": {
+            "max": 1.785,
+            "mean": 0.32554291417165643,
+            "min": 0.175,
+            "p50": 0.289,
+            "p90": 0.483,
+            "p95": 0.541,
+            "p99": 0.714,
+            "p999": 0.893
+          },
+          "error_sample": [],
+          "cpu_utilization": 1.3390722142515576,
+          "paths": [
+            "http://127.0.0.1:8086/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 67917
+        },
+        "api_500": {
+          "qps_target": 500,
+          "duration_s": 5,
+          "warmup_s": 2,
+          "requests": 2502,
+          "successes": 2502,
+          "errors": 0,
+          "statuses": {
+            "200": 2502
+          },
+          "bytes": 169928334,
+          "bytes_per_sec": 33985666.8,
+          "achieved_rps": 500.4,
+          "latency_ms": {
+            "max": 1.546,
+            "mean": 0.23133493205435682,
+            "min": 0.152,
+            "p50": 0.212,
+            "p90": 0.283,
+            "p95": 0.408,
+            "p99": 0.481,
+            "p999": 1.139
+          },
+          "error_sample": [],
+          "cpu_utilization": 3.9990186457311117,
+          "paths": [
+            "http://127.0.0.1:8086/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 67917
+        },
+        "api_1000": {
+          "qps_target": 1000,
+          "duration_s": 5,
+          "warmup_s": 2,
+          "requests": 4990,
+          "successes": 4990,
+          "errors": 0,
+          "statuses": {
+            "200": 4990
+          },
+          "bytes": 338905830,
+          "bytes_per_sec": 67781166,
+          "achieved_rps": 998,
+          "latency_ms": {
+            "max": 1.25,
+            "mean": 0.239598396793589,
+            "min": 0.14,
+            "p50": 0.209,
+            "p90": 0.391,
+            "p95": 0.428,
+            "p99": 0.521,
+            "p999": 0.809
+          },
+          "error_sample": [],
+          "cpu_utilization": 8.182494421026531,
+          "paths": [
+            "http://127.0.0.1:8086/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 67917
+        },
+        "api_2500": {
+          "qps_target": 2500,
+          "duration_s": 5,
+          "warmup_s": 2,
+          "requests": 7817,
+          "successes": 7817,
+          "errors": 0,
+          "statuses": {
+            "200": 7817
+          },
+          "bytes": 530907189,
+          "bytes_per_sec": 106181437.8,
+          "achieved_rps": 1563.4,
+          "latency_ms": {
+            "max": 2.595,
+            "mean": 0.24665664577203428,
+            "min": 0.105,
+            "p50": 0.217,
+            "p90": 0.387,
+            "p95": 0.432,
+            "p99": 0.55,
+            "p999": 1.472
+          },
+          "error_sample": [],
+          "cpu_utilization": 10.209042294603787,
+          "paths": [
+            "http://127.0.0.1:8086/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 67917
+        },
+        "api_5000": {
+          "qps_target": 5000,
+          "duration_s": 5,
+          "warmup_s": 2,
+          "requests": 24041,
+          "successes": 24041,
+          "errors": 0,
+          "statuses": {
+            "200": 24041
+          },
+          "bytes": 1632792597,
+          "bytes_per_sec": 326558519.4,
+          "achieved_rps": 4808.2,
+          "latency_ms": {
+            "max": 3,
+            "mean": 0.21156661536541813,
+            "min": 0.109,
+            "p50": 0.185,
+            "p90": 0.342,
+            "p95": 0.384,
+            "p99": 0.488,
+            "p999": 1.194
+          },
+          "error_sample": [],
+          "cpu_utilization": 31.138190303344572,
+          "paths": [
+            "http://127.0.0.1:8086/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 67917
+        }
+      },
+      "compression": {
+        "curl": {
+          "home": {
+            "status": "200",
+            "bytes": 29436
+          },
+          "guide": {
+            "status": "200",
+            "bytes": 64988
+          },
+          "api": {
+            "status": "200",
+            "bytes": 67917
+          }
+        },
+        "fixed_rate_1000_no_gzip_header": {
+          "qps_target": 1000,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 3989,
+          "successes": 3989,
+          "errors": 0,
+          "statuses": {
+            "200": 3989
+          },
+          "bytes": 215845613,
+          "bytes_per_sec": 53961403.25,
+          "achieved_rps": 997.25,
+          "latency_ms": {
+            "max": 1.257,
+            "mean": 0.24591501629481097,
+            "min": 0.138,
+            "p50": 0.215,
+            "p90": 0.395,
+            "p95": 0.43,
+            "p99": 0.524,
+            "p999": 0.949
+          },
+          "error_sample": [],
+          "cpu_utilization": 7.603767003836759,
+          "paths": [
+            "http://127.0.0.1:8086/openai-agents-python/",
+            "http://127.0.0.1:8086/openai-agents-python/agents/",
+            "http://127.0.0.1:8086/openai-agents-python/ref/agent/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 54110.20631737277
+        },
+        "fixed_rate_1000_gzip": {
+          "qps_target": 1000,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 3982,
+          "successes": 3982,
+          "errors": 0,
+          "statuses": {
+            "200": 3982
+          },
+          "bytes": 44912656,
+          "bytes_per_sec": 11228164,
+          "achieved_rps": 995.5,
+          "latency_ms": {
+            "max": 4.004,
+            "mean": 0.7336132596685098,
+            "min": 0.367,
+            "p50": 0.702,
+            "p90": 1.01,
+            "p95": 1.141,
+            "p99": 1.473,
+            "p999": 2.483
+          },
+          "error_sample": [],
+          "cpu_utilization": 15.397923875432529,
+          "paths": [
+            "http://127.0.0.1:8086/openai-agents-python/",
+            "http://127.0.0.1:8086/openai-agents-python/agents/",
+            "http://127.0.0.1:8086/openai-agents-python/ref/agent/"
+          ],
+          "gzip": true,
+          "compression_ratio_bytes_per_request": 11278.919136112507
+        }
+      },
+      "cache": {
+        "warm_500": {
+          "qps_target": 500,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 2002,
+          "successes": 2002,
+          "errors": 0,
+          "statuses": {
+            "200": 2002
+          },
+          "bytes": 133037905,
+          "bytes_per_sec": 33259476.25,
+          "achieved_rps": 500.5,
+          "latency_ms": {
+            "max": 1.019,
+            "mean": 0.21298851148851253,
+            "min": 0.148,
+            "p50": 0.192,
+            "p90": 0.278,
+            "p95": 0.379,
+            "p99": 0.433,
+            "p999": 0.616
+          },
+          "error_sample": [],
+          "cpu_utilization": 3.6214554151007827,
+          "paths": [
+            "http://127.0.0.1:8086/openai-agents-python/ref/agent/",
+            "http://127.0.0.1:8086/openai-agents-python/agents/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 66452.5
+        },
+        "cold_500": {
+          "qps_target": 500,
+          "duration_s": 4,
+          "warmup_s": 1,
+          "requests": 1997,
+          "successes": 1997,
+          "errors": 0,
+          "statuses": {
+            "200": 1997
+          },
+          "bytes": 132707107,
+          "bytes_per_sec": 33176776.75,
+          "achieved_rps": 499.25,
+          "latency_ms": {
+            "max": 8.725,
+            "mean": 0.2928738107160738,
+            "min": 0.145,
+            "p50": 0.24,
+            "p90": 0.397,
+            "p95": 0.445,
+            "p99": 1.279,
+            "p999": 5.617
+          },
+          "error_sample": [],
+          "cpu_utilization": 6.47868412218865,
+          "paths": [
+            "http://127.0.0.1:8086/openai-agents-python/ref/agent/",
+            "http://127.0.0.1:8086/openai-agents-python/agents/"
+          ],
+          "gzip": false,
+          "compression_ratio_bytes_per_request": 66453.23335002504
+        }
+      }
+    }
+  },
+  "dropped_caches_supported": true
+}

@@ -1,0 +1,30 @@
+{
+  "generated": "2026-12-24T13:54:55Z",
+  "provider": "Linode API v4",
+  "instances": [
+    {
+      "label": "nift-openai-docs-cert",
+      "id": 114663895,
+      "type": "g6-standard-6",
+      "region": "ap-southeast",
+      "created_utc": "2026-12-24T08:44:02Z",
+      "deleted_utc": "2026-12-24T13:54:46Z",
+      "billable_hours": 5.179,
+      "role": "primary publication benchmarks, semantics, differential, agent-task coordination"
+    },
+    {
+      "label": "nift-openai-docs-serve",
+      "id": 114673378,
+      "type": "g6-standard-6",
+      "region": "ap-southeast",
+      "created_utc": "2026-12-24T11:17:05Z",
+      "deleted_utc": "2026-12-24T13:54:55Z",
+      "billable_hours": 2.631,
+      "role": "isolated serving, browser/axe, Lighthouse, search, portability, upstream optimisation, task suites"
+    }
+  ],
+  "deletion_verified": "GET https://api.linode.com/v4/linode/instances returned data=[] after deletions",
+  "estimated_list_cost_usd": 1.12,
+  "cost_basis": "g6-standard-6 list rate $0.144/hour used for campaign estimate (as recorded in provisioning notes); actual Linode invoice is authoritative; estimate excludes any tax/credits and rounds to billing policy.",
+  "residual_resources": "No probe instances or volumes were created beyond these two hosts; /root/ported and temp directories existed only inside deleted hosts. Local evidence is retained in openai-cert-work/evidence/cert and repositories."
+}

@@ -1,0 +1,59 @@
+{
+  "ts": {
+    "details": "Astro Starlight build stage logs and timed runs separate required SDK compilation (pnpm build:ci ~41 s) from docs publication (~230 s warm). TypeDoc plugin regenerates API markdown on each docs build; a cached-TypeDoc variant would still require Astro/MDX rendering of 5,153 pages and upstream supported configuration exposes no compatible build-cache switch. We therefore classify cached-TypeDoc as a limited/extraction-only opportunity, not a production-equivalent optimisation of the whole publication path."
+  },
+  "py": {
+    "dirty_nochange": {
+      "label": "py-mkdocs-dirty-nochange",
+      "cmd": [
+        "/tmp/opt-py/.venv/bin/mkdocs",
+        "build",
+        "--dirty",
+        "--site-dir",
+        "/tmp/opt-py-site"
+      ],
+      "cwd": "/tmp/opt-py",
+      "started": "2026-12-24T13:14:39Z",
+      "wall_seconds": 4.246,
+      "returncode": 0,
+      "tree_max_rss_kb": 66484,
+      "tree_max_rss_mib": 64.9,
+      "cgroup_baseline_bytes": 2803892224,
+      "cgroup_peak_before_bytes": 2803892224,
+      "cgroup_peak_after_bytes": 2897076224,
+      "cgroup_max_observed_bytes": 2897076224,
+      "cgroup_max_delta_mib": 88.9,
+      "cgroup_samples": 72,
+      "log": "/root/campaign/evidence/cert/py-mkdocs-dirty-nochange.log"
+    },
+    "dirty_oneedit": {
+      "label": "py-mkdocs-dirty-oneedit",
+      "cmd": [
+        "/tmp/opt-py/.venv/bin/mkdocs",
+        "build",
+        "--dirty",
+        "--site-dir",
+        "/tmp/opt-py-site"
+      ],
+      "cwd": "/tmp/opt-py",
+      "started": "2026-12-24T13:14:43Z",
+      "wall_seconds": 3.021,
+      "returncode": 0,
+      "tree_max_rss_kb": 67784,
+      "tree_max_rss_mib": 66.2,
+      "cgroup_baseline_bytes": 2837278720,
+      "cgroup_peak_before_bytes": 2897076224,
+      "cgroup_peak_after_bytes": 2897076224,
+      "cgroup_max_observed_bytes": 2891329536,
+      "cgroup_max_delta_mib": 51.5,
+      "cgroup_samples": 52,
+      "log": "/root/campaign/evidence/cert/py-mkdocs-dirty-oneedit.log"
+    },
+    "site_files_before": 1232,
+    "site_files_after_nochange": 1232,
+    "site_files_after_edit": 1232,
+    "html_pages": 1173,
+    "edited_page_updated": true,
+    "details": "MkDocs Material --dirty builds were tested in an isolated copy against the prebuilt site. Dirty mode is an upstream incremental mechanism; it must be classified as development/incomplete unless full route/output parity is proven and all required plugins/checks still run. Full translation/ref generation checks were not skipped in the baseline comparison unless documented."
+  }
+}

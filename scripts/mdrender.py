@@ -40,7 +40,7 @@ def slugify(text: str) -> str:
         elif ch == "-" or ch == "_" or cat[0] in ("L", "N") or cat in ("Mn", "Mc"):
             out.append(ch)
     s = "".join(out)
-    s = re.sub(r"-+", "-", s).strip("-")
+    s = s.strip("-")
     return s or "section"
 
 
@@ -101,9 +101,39 @@ _MD = markdown.Markdown(
 )
 
 
+LIST_ITEM_RE = re.compile(r"^ {0,3}(?:[-+*]|\d+[.)])\s+")
+ORDERED_LIST_RE = re.compile(r"^ {0,3}(\d+)[.)]\s+")
+FENCE_START_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
+
+
+def commonmark_list_interrupts(text: str) -> str:
+    """Insert blank lines so lists immediately after paragraphs parse like CommonMark."""
+    lines = text.splitlines(True)
+    out = []
+    fence = None
+    for line in lines:
+        m = FENCE_START_RE.match(line)
+        if m:
+            marker = m.group(1)[0]
+            if fence is None:
+                fence = marker
+            elif fence == marker:
+                fence = None
+            out.append(line)
+            continue
+        if fence is None and LIST_ITEM_RE.match(line):
+            prev = out[-1] if out else ""
+            if prev.strip() and not LIST_ITEM_RE.match(prev):
+                om = ORDERED_LIST_RE.match(line)
+                if not om or om.group(1) == "1":
+                    out.append("\n")
+        out.append(line)
+    return "".join(out)
+
+
 def markdown_to_html(text: str) -> str:
     _MD.reset()
-    return _MD.convert(text)
+    return _MD.convert(commonmark_list_interrupts(text))
 
 
 def highlight_code(code: str, lang: str, title: str | None = None, meta: str | None = None) -> str:
@@ -144,7 +174,11 @@ def parse_attrs(attr_text: str) -> dict[str, str | bool]:
     for m in re.finditer(r"([A-Za-z_:][-A-Za-z0-9_:.]*)\s*=\s*(\"(?:[^\"\\]|\\.)*\"|'(?:[^'\\]|\\.)*'|\{[^}]*\})", attr_text, re.S):
         name, raw = m.group(1), m.group(2)
         if raw[:1] in ("'", '"'):
-            val = bytes(raw[1:-1], "utf-8").decode("unicode_escape")
+            try:
+                import ast
+                val = ast.literal_eval(raw)
+            except Exception:
+                val = raw[1:-1].replace('\\"', '"').replace("\\'", "'").replace("\\\\", "\\")
         else:
             val = raw[1:-1].strip()
         attrs[name] = val
@@ -231,6 +265,10 @@ class MDXRenderer:
         if spec.startswith("."):
             base = self.source_path.parent if self.source_path else self.upstream_root
             p = (base / spec.split("?")[0]).resolve()
+            try:
+                p.relative_to(self.upstream_root.resolve())
+            except ValueError:
+                return None
             if p.exists():
                 return str(p)
         return None

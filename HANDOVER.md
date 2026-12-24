@@ -323,3 +323,8 @@ Prefer documented Nift behaviour and the existing project structure over guessin
 - Recommended config: `hash` mode; recovery via `nift build --repair`. `scripts/dev.py` provides watch + SSE full-page reload (not HMR).
 - Remaining limitations/divergences: `investigation/KNOWN-DIVERGENCES.md`. Independent experiment; no OpenAI contact, issues or PRs.
 
+
+
+## Certification campaign — 2026-12-24
+
+Final certification complete. See `investigation/CERTIFICATION.md`, `investigation/STATUS.md`, `evidence/certification/`, README measured results, and `scripts/verify_semantics.py` / `scripts/differential_build.py` / `scripts/agent_tasks.py`. Nift v4.20.0 final warm median 5.68 s (10 repeats), cold 45.83 s, verification 0 issues; `scripts/build.py --verify-outputs/--repair-outputs` validate/repair output; `investigation/CI-PILOT.md` and `examples/github-actions/nift-parallel-docs.yml` provide the non-authoritative pilot workflow.

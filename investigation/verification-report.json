@@ -29,7 +29,8 @@
     },
     "translations": {
       "translated_pages_checked": 3861,
-      "heading_id_mismatches": 1
+      "heading_id_mismatches": 0,
+      "heading_mismatch_pages": []
     },
     "api_reference": {
       "pages": 5012,
@@ -43,7 +44,7 @@
         "passed": 4,
         "total": 4
       },
-      "thin_pages": 472
+      "thin_pages": 633
     },
     "search": {
       "counts": {
@@ -74,24 +75,137 @@
     "exports": {
       "sitemap.xml": 665562,
       "llms.txt": 167946,
-      "llms-full.txt": 2929940,
+      "llms-full.txt": 2874539,
       "sitemap_urls": 5152
+    },
+    "url_contract": {
+      "canonical_checked": 5153,
+      "canonical_mismatches": [],
+      "hreflang_tags_checked": 15456,
+      "hreflang_missing": 0,
+      "hreflang_wrong_url": 0,
+      "hreflang_target_missing": 0,
+      "hreflang_nonexpected_locale": 0,
+      "hreflang_nonreciprocal": 0,
+      "sitemap_expected": 5152,
+      "sitemap_actual": 5152,
+      "sitemap_missing": 0,
+      "sitemap_extra": 0,
+      "sitemap_duplicate": 0,
+      "not_found_present": true,
+      "not_found_locale_variants": 0
     },
     "links": {
       "pages_checked": 5153,
-      "links_checked": 54649,
+      "link_occurrences_total": 175960,
+      "href_occurrences": 170791,
+      "src_occurrences": 5169,
+      "local_internal_occurrences_checked": 60905,
+      "same_origin_absolute_occurrences_checked": 20609,
+      "fragment_only_occurrences_checked": 88541,
+      "external_occurrences_inventoried": 5905,
+      "external_unique_hosts": 26,
+      "non_navigational_ignored": 0,
+      "links_checked": 170055,
+      "unique_local_paths_inspected": 5157,
+      "unique_local_destinations_inspected": 7901,
+      "anchor_occurrences_checked": 93809,
+      "unique_anchor_targets_inspected": 62987,
       "missing_targets": 0,
       "missing_anchors": 0,
+      "base_path_violations": 0,
       "missing_target_sample": [],
-      "missing_anchor_sample": []
+      "missing_anchor_sample": [],
+      "base_path_violation_sample": [],
+      "external_hosts_top": [
+        [
+          "github.com",
+          5365
+        ],
+        [
+          "developers.openai.com",
+          216
+        ],
+        [
+          "dom.spec.whatwg.org",
+          56
+        ],
+        [
+          "modelcontextprotocol.io",
+          52
+        ],
+        [
+          "developer.mozilla.org",
+          40
+        ],
+        [
+          "a2a-protocol.org",
+          36
+        ],
+        [
+          "platform.openai.com",
+          32
+        ],
+        [
+          "cdn.openai.com",
+          16
+        ],
+        [
+          "www.twilio.com",
+          12
+        ],
+        [
+          "ai-sdk.dev",
+          8
+        ],
+        [
+          "learn.microsoft.com",
+          8
+        ],
+        [
+          "openai.github.io",
+          8
+        ],
+        [
+          "127.0.0.1:8765",
+          4
+        ],
+        [
+          "sdk.vercel.ai",
+          4
+        ],
+        [
+          "ngrok.io",
+          4
+        ],
+        [
+          "developers.cloudflare.com",
+          4
+        ],
+        [
+          "www.npmjs.com",
+          4
+        ],
+        [
+          "www.promptfoo.dev",
+          4
+        ],
+        [
+          "nodejs.org",
+          4
+        ],
+        [
+          "docs.agentops.ai",
+          4
+        ]
+      ]
     }
   },
   "html_pages": 5153,
   "issues": [],
   "warnings": [
-    "canonical heading id mismatches in 1 translated pages",
-    "472 API pages have short text; first: ['/ja/openai/agents/functions/resetcurrentspan/', '/ja/openai/agents/interfaces/mcpcalltooloptions/', '/ja/openai/agents/openai/namespaces/protocol/variables/assistantcontent/', '/ja/openai/agents/openai/namespaces/protocol/variables/audiocontent/', '/ja/openai/agents/openai/namespaces/protocol/variables/compactionitem/']"
+    "633 API pages have short text; first: ['/ja/openai/agents/functions/getdefaultmodel/', '/ja/openai/agents/functions/getglobaltraceprovider/', '/ja/openai/agents/functions/resetcurrentspan/', '/ja/openai/agents/functions/starttraceexportloop/', '/ja/openai/agents/interfaces/mcpcalltooloptions/']"
   ],
-  "seconds": 10.84,
+  "seconds": 24.346,
   "passed": true
 }

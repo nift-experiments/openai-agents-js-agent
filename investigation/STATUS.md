@@ -1,25 +1,11 @@
-# STATUS.md — openai-agents-js-agent
+# Migration status
 
-## Phases
+Status: **certification campaign complete** (2026-12-24). Repository `openai-agents-js-agent` builds cleanly, verifies with 0 issues, and has final certification evidence under `evidence/certification/`.
 
-| Phase | Status | Evidence |
-|---|---|---|
-| 1 Baseline frozen | done | `investigation/BASELINE.md`, `baseline/routes.txt`, `evidence/baseline/` |
-| 2 Parity contract + verification | done | `investigation/PARITY-CONTRACT.md`, `scripts/verify.py`, `investigation/verification-report.json` |
-| 3 Nift structure + compatibility | done | `scripts/prepare.py`, `scripts/build.py`, `.nift/config.json` |
-| 4 Shared shells/templates/assets | done | `templates/page.html`, `public/assets/`, `assets-src/` (agents) |
-| 5 Authored content preserved | done | `upstream/`; no source rewrites |
-| 6 Functional/source parity | done | component adapter/TypeDoc (TS) or Griffe/Markdown/Mermaid/annotations/source links (Python) |
-| 7 Route/content/structure/browser verification | done | `scripts/verify.py` (0 issues), Playwright/axe/Lighthouse evidence |
-| 8 Incremental correctness + repeats | done | `scripts/benchmark.py`, `evidence/benchmarks/nift-v420.json` |
-| 9 Optimisation/parity campaign | done | `investigation/OPTIMISATION.md`, `evidence/benchmarks/round2-suite.json` |
-| 10 Reports/publication | done | README, lab report, investigation documents, evidence, committed |
-
-## Current state — round two
-
-- Exact routes: 5,153 HTML pages; verification passed with 0 issues, 0 axe-core violations on sampled browser pages, 0 console errors/overflow.
-- Cold clean: 41.15 s / 2082.8 MiB max RSS; warm full median 3.56 s / 34.2 MiB; no-change median 0.76 s (three repeats each). Upstream warm median 211.97 s / 3140 MiB.
-- Incremental medians: guide 1.53 s, translation 1.46 s, template 3.18 s, CSS 3.45 s, navigation 1.74 s, API docstring 5.94 s, signature 5.67 s, add public export 7.93 s.
-- Dev loop: `scripts/dev.py` starts 1.07 s, edit-to-DOM 2.08 s median (full-page live reload, not HMR). nginx wrk home 55607 req/s vs upstream 10499; Lighthouse home/guide 100/97/100/100/100/100/100/100.
-- Relocated cross-machine no-op: 1.41 s, 0 changed HTML; res recommended mode `hash` committed.
-- Known divergences and limitations: `investigation/KNOWN-DIVERGENCES.md`.
+- Final commit: recorded by campaign.
+- Warm full median (10): 5.68 s / warm RSS 48.5 MiB; cold 45.83 s; no-change 1.40 s; guide edit 3.16 s; translation edit 2.97 s.
+- Verification: 0 issues; routes 5,153; link occurrences 175,960 (local internal 60,905; missing targets 0, missing anchors 0).
+- Semantics: see `investigation/CERTIFICATION.md`; Python object-level missing/extra symbols 0 and semantic differences 0 after documented normalization; TS page-level differences are reviewed/classified; residual anchor exceptions and presentation differences are disclosed in `KNOWN-DIVERGENCES.md`.
+- Differential/recovery: True; agent task suite: True.
+- Documentation and reports: README, CERTIFICATION.md, KNOWN-DIVERGENCES.md, CI-PILOT.md, MAINTENANCE-SECURITY.md, lab report.
+- No OpenAI contact/issues/PRs. Temporary certification Linodes deleted.

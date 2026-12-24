@@ -1,0 +1,134 @@
+{
+  "auditReportVersion": 2,
+  "vulnerabilities": {
+    "minimatch": {
+      "name": "minimatch",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1244623,
+          "name": "minimatch",
+          "dependency": "minimatch",
+          "title": "minimatch has potential denial of service via globparts amplification",
+          "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-405"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=7.0.0 <11.0.1"
+        },
+        {
+          "source": 1251034,
+          "name": "minimatch",
+          "dependency": "minimatch",
+          "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+          "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-116"
+          ],
+          "cvss": {
+            "score": 5.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+          },
+          "range": ">=7.4.0 <=11.0.7"
+        }
+      ],
+      "effects": [
+        "typedoc"
+      ],
+      "range": "7.0.0 - 11.0.7",
+      "nodes": [
+        "node_modules/minimatch"
+      ],
+      "fixAvailable": {
+        "name": "typedoc",
+        "version": "0.23.25",
+        "isSemVerMajor": true
+      }
+    },
+    "typedoc": {
+      "name": "typedoc",
+      "severity": "moderate",
+      "isDirect": true,
+      "via": [
+        "minimatch"
+      ],
+      "effects": [
+        "typedoc-plugin-frontmatter",
+        "typedoc-plugin-markdown"
+      ],
+      "range": "0.23.26 - 0.28.20",
+      "nodes": [
+        "node_modules/typedoc"
+      ],
+      "fixAvailable": {
+        "name": "typedoc",
+        "version": "0.23.25",
+        "isSemVerMajor": true
+      }
+    },
+    "typedoc-plugin-frontmatter": {
+      "name": "typedoc-plugin-frontmatter",
+      "severity": "moderate",
+      "isDirect": true,
+      "via": [
+        "typedoc",
+        "typedoc-plugin-markdown"
+      ],
+      "effects": [],
+      "range": ">=0.0.3-next.0",
+      "nodes": [
+        "node_modules/typedoc-plugin-frontmatter"
+      ],
+      "fixAvailable": {
+        "name": "typedoc-plugin-frontmatter",
+        "version": "1.3.1",
+        "isSemVerMajor": true
+      }
+    },
+    "typedoc-plugin-markdown": {
+      "name": "typedoc-plugin-markdown",
+      "severity": "moderate",
+      "isDirect": true,
+      "via": [
+        "typedoc"
+      ],
+      "effects": [
+        "typedoc-plugin-frontmatter"
+      ],
+      "range": ">=3.15.1",
+      "nodes": [
+        "node_modules/typedoc-plugin-markdown"
+      ],
+      "fixAvailable": {
+        "name": "typedoc-plugin-markdown",
+        "version": "3.15.0",
+        "isSemVerMajor": true
+      }
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 4,
+      "high": 0,
+      "critical": 0,
+      "total": 4
+    },
+    "dependencies": {
+      "prod": 38,
+      "dev": 0,
+      "optional": 0,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 37
+    }
+  }
+}

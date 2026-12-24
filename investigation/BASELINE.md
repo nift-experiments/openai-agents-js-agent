@@ -37,7 +37,7 @@
 
 - Semantic deterministic across runs; generated HTML contains timestamps/ids/order that are not byte-identical between upstream builds (Astro/Pagefind and MkDocs warnings/ordering), while route inventory, authored text, examples, API symbol set and heading identifiers are stable. Nift outputs are deterministic for a fixed input snapshot and renderer version.
 
-## Baseline measurements (same Linode host, sequential)
+## Baseline measurements (historical round-one/two baseline; superseded by the final 10-run certification in README/CERTIFICATION)
 
 | Upstream baseline metric | Measured value |
 |---|---:|
@@ -58,6 +58,6 @@ Upstream baseline commands and full logs are retained; the published upstream do
 - TypeScript: `upstream/packages/<group>` + dependent re-export packages are hashed per API group; changed groups emit declarations and rerun TypeDoc into `generated/typedoc/`, comparing output hashes to update only affected API pages and remove stale ones. Authored MDX files hash source + local imported snippet/image files; canonical heading IDs are derived from English source headings plus `canonicalHeadingIds` metadata.
 - Python: `upstream/src/agents/**/*.py` and `upstream/docs/ref/**/*.md` are hashed. Griffe loads the pinned package, builds the cross-reference map including aliases/inheritance, and tracks each reference page's source-file dependencies; only pages whose stub/dependency/cross-reference mapping changed are re-rendered. Guide pages track the cross-reference symbols they use.
 
-## Measured migration results
+## Measured migration results (historical baseline; final certification is in README/CERTIFICATION)
 
 See `README.md`, `evidence/benchmarks/nift-v420.json`, `evidence/benchmarks/logs/`, and `investigation/verification-report.json`.

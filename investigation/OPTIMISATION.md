@@ -1,5 +1,7 @@
 # Optimisation campaign — round two
 
+_Round-two measurements are historical and use an earlier 3-run sample set; the final 2026-12-24 certification is below and in README/CERTIFICATION._
+
 Baseline functionality was established first: exact route inventory, content/API extraction from pinned sources, per-locale search, exports and verification. Round two focused on cold/warm/incremental speed, memory clarity, functional parity and a stronger benchmark suite.
 
 ## Pipeline optimisation
@@ -32,11 +34,6 @@ Baseline functionality was established first: exact route inventory, content/API
 ## Residual limits
 
 TypeScript/TypeDoc remains the dominant cold/API cost and keeps the TypeScript toolchain necessary. Sampled aggregate memory and single-process max RSS are distinct metrics. The agent variant targets payload/maintenance compactness rather than faster render. No Nift core changes were made; all experiments are independent of OpenAI.
-
-
-## Certification results (10-repetition campaign, 2026-12-24)
-
-Warm full median 5.68 s (5.41–6.53); no-change 1.40 s; guide edit 3.16 s; translation 2.97 s; SDK docstring/signature 8.26/8.28 s. Added output-stat/hash marker recovery, `--verify-outputs`/`--repair-outputs`, list-parsing/table-renderer/docstring/overload/alias fixes, semantic verification, differential and agent-task harnesses. Raw data: `evidence/benchmarks/certification.json` and `evidence/certification/`.
 
 ## Editorial certification results (2026-12-24)
 

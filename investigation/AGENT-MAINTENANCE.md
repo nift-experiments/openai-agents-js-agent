@@ -1,5 +1,7 @@
 # Agent maintenance experience — round two
 
+_Round-two historical table retained for provenance; it is not the final certification task suite (see below)._
+
 Controlled tasks were executed by opencode / deepseek-v4.1-flash in one session using repository scripts on the same Linode host. Each task edited pinned source/template/asset, ran the complete `scripts/build.py` pipeline and verified marker/route persistence and restoration. Raw data: `evidence/benchmarks/nift-v420.json`, `evidence/benchmarks/round2-suite.json`.
 
 | Maintenance task | Complete feedback time | Validation | Rebuilt pages |

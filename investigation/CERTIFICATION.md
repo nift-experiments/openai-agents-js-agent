@@ -4,7 +4,7 @@ Date: 24 December 2026. Independent Nift Labs certification campaign. Not an Ope
 
 ## Pinned baseline
 
-- Repository variant: `agent` at commit `d35b15088f24f11ab39b4ad9cf343b5c494be9dd` recorded by the campaign.
+- Repository variant: `agent` at commit `3e8380ed6f4a05b511f8d9a3ef06b7c3746e9bf3` recorded by the campaign.
 - Nift v4.20.0 binary SHA-256: `5ad21fd3eb4346be7e91ab160e75ee284c76de317036e3c7f96da50ee91a0d31`.
 - Upstream pin: `openai/openai-agents-js@61d98448a633532b1f3b70665a189895bec49e0c` (MIT).
 - Upstream lockfile hashes: `{"pnpm-lock.yaml": "5f097ba9ff1fbb2002c3e97311d3a929933a53977d31aa717c12e2228a68f39a", "package.json": "5e7efc51a8de62fcb1768003f7b2d66bd6d46305119a75c8e5f55815df4bdb0c"}`.

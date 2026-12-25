@@ -1,6 +1,6 @@
 {
   "schema": "nift-lab-report-browser-check-v1",
-  "date": "2026-12-25T07:09:24.517Z",
+  "date": "2026-12-25T07:29:34.750Z",
   "pages": [
     {
       "slug": "openai-agents-js",
@@ -9,7 +9,7 @@
         "width": 1440,
         "height": 900
       },
-      "url": "https://lab.nift.dev/sites/openai-agents-js/?browser=1798182566953",
+      "url": "https://lab.nift.dev/sites/openai-agents-js/?browser=1798183777188",
       "status": 200,
       "consoleErrors": [],
       "pageErrors": [],
@@ -23,8 +23,9 @@
         "has_layer1": true,
         "has_layer2": true,
         "has_layer3": true,
-        "has_reflection": true,
-        "has_qa": true,
+        "has_rendered_evidence": true,
+        "no_marketing_guidance": true,
+        "no_ts_in_py": true,
         "unexpanded_template": false,
         "nav_links": [
           {
@@ -50,16 +51,8 @@
         ],
         "duplicate_ids": [],
         "overflow": false,
-        "scrollWidth": 1440,
-        "innerWidth": 1440,
-        "tableCount": 4,
-        "textLength": 16649,
-        "repo_links": [
-          "https://github.com/nift-experiments/openai-agents-js",
-          "https://github.com/nift-experiments/openai-agents-js-agent",
-          "https://github.com/nift-experiments/openai-agents-js",
-          "https://github.com/nift-experiments/openai-agents-js-agent"
-        ]
+        "tableCount": 5,
+        "textLength": 17387
       },
       "ok": true
     },
@@ -70,7 +63,7 @@
         "width": 390,
         "height": 844
       },
-      "url": "https://lab.nift.dev/sites/openai-agents-js/?browser=1798182568521",
+      "url": "https://lab.nift.dev/sites/openai-agents-js/?browser=1798183778641",
       "status": 200,
       "consoleErrors": [],
       "pageErrors": [],
@@ -84,8 +77,9 @@
         "has_layer1": true,
         "has_layer2": true,
         "has_layer3": true,
-        "has_reflection": true,
-        "has_qa": true,
+        "has_rendered_evidence": true,
+        "no_marketing_guidance": true,
+        "no_ts_in_py": true,
         "unexpanded_template": false,
         "nav_links": [
           {
@@ -111,16 +105,8 @@
         ],
         "duplicate_ids": [],
         "overflow": false,
-        "scrollWidth": 390,
-        "innerWidth": 390,
-        "tableCount": 4,
-        "textLength": 16613,
-        "repo_links": [
-          "https://github.com/nift-experiments/openai-agents-js",
-          "https://github.com/nift-experiments/openai-agents-js-agent",
-          "https://github.com/nift-experiments/openai-agents-js",
-          "https://github.com/nift-experiments/openai-agents-js-agent"
-        ]
+        "tableCount": 5,
+        "textLength": 17351
       },
       "ok": true
     },
@@ -131,7 +117,7 @@
         "width": 1440,
         "height": 900
       },
-      "url": "https://lab.nift.dev/sites/openai-agents-python/?browser=1798182569208",
+      "url": "https://lab.nift.dev/sites/openai-agents-python/?browser=1798183779366",
       "status": 200,
       "consoleErrors": [],
       "pageErrors": [],
@@ -145,8 +131,9 @@
         "has_layer1": true,
         "has_layer2": true,
         "has_layer3": true,
-        "has_reflection": true,
-        "has_qa": true,
+        "has_rendered_evidence": true,
+        "no_marketing_guidance": true,
+        "no_ts_in_py": true,
         "unexpanded_template": false,
         "nav_links": [
           {
@@ -172,14 +159,8 @@
         ],
         "duplicate_ids": [],
         "overflow": false,
-        "scrollWidth": 1440,
-        "innerWidth": 1440,
-        "tableCount": 4,
-        "textLength": 14600,
-        "repo_links": [
-          "https://github.com/nift-experiments/openai-agents-python",
-          "https://github.com/nift-experiments/openai-agents-python-agent"
-        ]
+        "tableCount": 5,
+        "textLength": 15367
       },
       "ok": true
     },
@@ -190,7 +171,7 @@
         "width": 390,
         "height": 844
       },
-      "url": "https://lab.nift.dev/sites/openai-agents-python/?browser=1798182570485",
+      "url": "https://lab.nift.dev/sites/openai-agents-python/?browser=1798183780637",
       "status": 200,
       "consoleErrors": [],
       "pageErrors": [],
@@ -204,8 +185,9 @@
         "has_layer1": true,
         "has_layer2": true,
         "has_layer3": true,
-        "has_reflection": true,
-        "has_qa": true,
+        "has_rendered_evidence": true,
+        "no_marketing_guidance": true,
+        "no_ts_in_py": true,
         "unexpanded_template": false,
         "nav_links": [
           {
@@ -231,14 +213,8 @@
         ],
         "duplicate_ids": [],
         "overflow": false,
-        "scrollWidth": 390,
-        "innerWidth": 390,
-        "tableCount": 4,
-        "textLength": 14564,
-        "repo_links": [
-          "https://github.com/nift-experiments/openai-agents-python",
-          "https://github.com/nift-experiments/openai-agents-python-agent"
-        ]
+        "tableCount": 5,
+        "textLength": 15331
       },
       "ok": true
     }

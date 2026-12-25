@@ -1,6 +1,6 @@
 {
   "schema": "nift-lab-report-browser-check-v1",
-  "date": "2026-12-25T07:29:34.750Z",
+  "date": "2026-12-25T08:22:54.047Z",
   "pages": [
     {
       "slug": "openai-agents-js",
@@ -9,7 +9,7 @@
         "width": 1440,
         "height": 900
       },
-      "url": "https://lab.nift.dev/sites/openai-agents-js/?browser=1798183777188",
+      "url": "https://lab.nift.dev/sites/openai-agents-js/?browser=1798186976475",
       "status": 200,
       "consoleErrors": [],
       "pageErrors": [],
@@ -24,9 +24,9 @@
         "has_layer2": true,
         "has_layer3": true,
         "has_rendered_evidence": true,
-        "no_marketing_guidance": true,
-        "no_ts_in_py": true,
+        "no_marketing": true,
         "unexpanded_template": false,
+        "py_axe_zero": true,
         "nav_links": [
           {
             "href": "#brief",
@@ -63,7 +63,7 @@
         "width": 390,
         "height": 844
       },
-      "url": "https://lab.nift.dev/sites/openai-agents-js/?browser=1798183778641",
+      "url": "https://lab.nift.dev/sites/openai-agents-js/?browser=1798186977228",
       "status": 200,
       "consoleErrors": [],
       "pageErrors": [],
@@ -78,9 +78,9 @@
         "has_layer2": true,
         "has_layer3": true,
         "has_rendered_evidence": true,
-        "no_marketing_guidance": true,
-        "no_ts_in_py": true,
+        "no_marketing": true,
         "unexpanded_template": false,
+        "py_axe_zero": true,
         "nav_links": [
           {
             "href": "#brief",
@@ -117,7 +117,7 @@
         "width": 1440,
         "height": 900
       },
-      "url": "https://lab.nift.dev/sites/openai-agents-python/?browser=1798183779366",
+      "url": "https://lab.nift.dev/sites/openai-agents-python/?browser=1798186977903",
       "status": 200,
       "consoleErrors": [],
       "pageErrors": [],
@@ -132,9 +132,9 @@
         "has_layer2": true,
         "has_layer3": true,
         "has_rendered_evidence": true,
-        "no_marketing_guidance": true,
-        "no_ts_in_py": true,
+        "no_marketing": true,
         "unexpanded_template": false,
+        "py_axe_zero": true,
         "nav_links": [
           {
             "href": "#brief",
@@ -160,7 +160,7 @@
         "duplicate_ids": [],
         "overflow": false,
         "tableCount": 5,
-        "textLength": 15367
+        "textLength": 15368
       },
       "ok": true
     },
@@ -171,7 +171,7 @@
         "width": 390,
         "height": 844
       },
-      "url": "https://lab.nift.dev/sites/openai-agents-python/?browser=1798183780637",
+      "url": "https://lab.nift.dev/sites/openai-agents-python/?browser=1798186979088",
       "status": 200,
       "consoleErrors": [],
       "pageErrors": [],
@@ -186,9 +186,9 @@
         "has_layer2": true,
         "has_layer3": true,
         "has_rendered_evidence": true,
-        "no_marketing_guidance": true,
-        "no_ts_in_py": true,
+        "no_marketing": true,
         "unexpanded_template": false,
+        "py_axe_zero": true,
         "nav_links": [
           {
             "href": "#brief",
@@ -214,7 +214,7 @@
         "duplicate_ids": [],
         "overflow": false,
         "tableCount": 5,
-        "textLength": 15331
+        "textLength": 15332
       },
       "ok": true
     }

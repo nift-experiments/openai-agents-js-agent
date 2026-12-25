@@ -227,6 +227,18 @@
       ],
       "status": "HOLD findings resolved; publish as reversible read-only pilot candidate with stated caveats after push/deploy verification"
     },
-    "outreach_sent": false
+    "outreach_sent": false,
+    "resolved_commits": {
+      "openai-agents-js": "76856f0070c3b9240079581eb6461d312d67be9e",
+      "openai-agents-js-agent": "62a85bc65bd1a82a481a67895b8caa2286c40173",
+      "openai-agents-python": "bd9ce9b0ac10fe963bf0bd8fd0f791b23f0d5fa6",
+      "openai-agents-python-agent": "1cbd31c726b6e99d6c800d783af52c5bb90d621d"
+    },
+    "publication_check": {
+      "working_trees_clean": true,
+      "lab_live_verified": true,
+      "lab_report_browser_check": "openai-cert-work/evidence/cert/lab-report-browser-check.json",
+      "verified_at": "2026-12-25T06:34:51+00:00"
+    }
   }
 }

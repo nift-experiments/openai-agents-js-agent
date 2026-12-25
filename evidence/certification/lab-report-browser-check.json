@@ -1,0 +1,223 @@
+{
+  "schema": "nift-lab-report-browser-check-v1",
+  "date": "2026-12-25T06:33:57.988Z",
+  "pages": [
+    {
+      "slug": "openai-agents-js",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "url": "https://lab.nift.dev/sites/openai-agents-js/?browser=1798180438631",
+      "status": 200,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "checks": {
+        "title": "OpenAI Agents SDK (TypeScript): Starlight to Nift | Nift Labs",
+        "h1": [
+          "5,153 docs routes.Source-driven, measured, bounded."
+        ],
+        "section_count": 9,
+        "has_layer1": true,
+        "has_layer2": true,
+        "has_layer3": true,
+        "has_reflection": true,
+        "has_qa": true,
+        "nav_links": [
+          {
+            "href": "#brief",
+            "ok": true
+          },
+          {
+            "href": "#architecture",
+            "ok": true
+          },
+          {
+            "href": "#qa",
+            "ok": true
+          },
+          {
+            "href": "#review",
+            "ok": true
+          },
+          {
+            "href": "#evidence",
+            "ok": true
+          }
+        ],
+        "duplicate_ids": [],
+        "overflow": false,
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "tableCount": 4,
+        "textLength": 18130
+      },
+      "ok": true
+    },
+    {
+      "slug": "openai-agents-js",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "url": "https://lab.nift.dev/sites/openai-agents-js/?browser=1798180440621",
+      "status": 200,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "checks": {
+        "title": "OpenAI Agents SDK (TypeScript): Starlight to Nift | Nift Labs",
+        "h1": [
+          "5,153 docs routes.Source-driven, measured, bounded."
+        ],
+        "section_count": 9,
+        "has_layer1": true,
+        "has_layer2": true,
+        "has_layer3": true,
+        "has_reflection": true,
+        "has_qa": true,
+        "nav_links": [
+          {
+            "href": "#brief",
+            "ok": true
+          },
+          {
+            "href": "#architecture",
+            "ok": true
+          },
+          {
+            "href": "#qa",
+            "ok": true
+          },
+          {
+            "href": "#review",
+            "ok": true
+          },
+          {
+            "href": "#evidence",
+            "ok": true
+          }
+        ],
+        "duplicate_ids": [],
+        "overflow": false,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "tableCount": 4,
+        "textLength": 18094
+      },
+      "ok": true
+    },
+    {
+      "slug": "openai-agents-python",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "url": "https://lab.nift.dev/sites/openai-agents-python/?browser=1798180441344",
+      "status": 200,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "checks": {
+        "title": "OpenAI Agents SDK (Python): MkDocs to Nift | Nift Labs",
+        "h1": [
+          "1,173 pages,source-driven and verified."
+        ],
+        "section_count": 9,
+        "has_layer1": true,
+        "has_layer2": true,
+        "has_layer3": true,
+        "has_reflection": true,
+        "has_qa": true,
+        "nav_links": [
+          {
+            "href": "#brief",
+            "ok": true
+          },
+          {
+            "href": "#architecture",
+            "ok": true
+          },
+          {
+            "href": "#qa",
+            "ok": true
+          },
+          {
+            "href": "#review",
+            "ok": true
+          },
+          {
+            "href": "#evidence",
+            "ok": true
+          }
+        ],
+        "duplicate_ids": [],
+        "overflow": false,
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "tableCount": 4,
+        "textLength": 16222
+      },
+      "ok": true
+    },
+    {
+      "slug": "openai-agents-python",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "url": "https://lab.nift.dev/sites/openai-agents-python/?browser=1798180442594",
+      "status": 200,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "checks": {
+        "title": "OpenAI Agents SDK (Python): MkDocs to Nift | Nift Labs",
+        "h1": [
+          "1,173 pages,source-driven and verified."
+        ],
+        "section_count": 9,
+        "has_layer1": true,
+        "has_layer2": true,
+        "has_layer3": true,
+        "has_reflection": true,
+        "has_qa": true,
+        "nav_links": [
+          {
+            "href": "#brief",
+            "ok": true
+          },
+          {
+            "href": "#architecture",
+            "ok": true
+          },
+          {
+            "href": "#qa",
+            "ok": true
+          },
+          {
+            "href": "#review",
+            "ok": true
+          },
+          {
+            "href": "#evidence",
+            "ok": true
+          }
+        ],
+        "duplicate_ids": [],
+        "overflow": false,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "tableCount": 4,
+        "textLength": 16186
+      },
+      "ok": true
+    }
+  ],
+  "all_ok": true
+}

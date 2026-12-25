@@ -1,0 +1,97 @@
+{
+  "schema": "nift-python-mermaid-accessibility-recheck-v1",
+  "date": "2026-12-25T08:20:17.800Z",
+  "route": "/sandbox/guide/",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "rule_policy": "axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}}) matching the certified browser harness",
+  "before": {
+    "openai-agents-python": {
+      "rule": "svg-img-alt",
+      "impact": "serious",
+      "nodes": 2,
+      "passes": 31,
+      "incomplete": 1
+    },
+    "openai-agents-python-agent": {
+      "rule": "svg-img-alt",
+      "impact": "serious",
+      "nodes": 2,
+      "passes": 31,
+      "incomplete": 1
+    }
+  },
+  "after": {
+    "openai-agents-python": {
+      "violations": [],
+      "incomplete": 1,
+      "passes": 32
+    },
+    "openai-agents-python-agent": {
+      "violations": [],
+      "incomplete": 1,
+      "passes": 32
+    }
+  },
+  "pages": [
+    {
+      "slug": "openai-agents-python",
+      "dom": {
+        "svgs": [
+          {
+            "class": "mermaid mermaid-flowchart",
+            "role": "img",
+            "ariaLabel": "Mermaid flowchart: How the pieces fit together",
+            "ariaRoleDescription": "flowchart"
+          },
+          {
+            "class": "mermaid mermaid-sequence",
+            "role": "img",
+            "ariaLabel": "Mermaid sequence: Sandbox lifecycle (2)",
+            "ariaRoleDescription": "sequence"
+          }
+        ],
+        "copyButtonsInMermaid": 0,
+        "mermaidError": 0,
+        "overflow": false
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": 1,
+        "passes": 32
+      },
+      "ok": true
+    },
+    {
+      "slug": "openai-agents-python-agent",
+      "dom": {
+        "svgs": [
+          {
+            "class": "mermaid mermaid-flowchart",
+            "role": "img",
+            "ariaLabel": "Mermaid flowchart: How the pieces fit together",
+            "ariaRoleDescription": "flowchart"
+          },
+          {
+            "class": "mermaid mermaid-sequence",
+            "role": "img",
+            "ariaLabel": "Mermaid sequence: Sandbox lifecycle (2)",
+            "ariaRoleDescription": "sequence"
+          }
+        ],
+        "copyButtonsInMermaid": 0,
+        "mermaidError": 0,
+        "overflow": false
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": 1,
+        "passes": 32
+      },
+      "ok": true
+    }
+  ],
+  "all_ok": true
+}

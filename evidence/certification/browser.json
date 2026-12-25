@@ -3693,16 +3693,9 @@
               "pageErrors": [],
               "failedRequests": [],
               "axe": {
-                "violations": [
-                  {
-                    "id": "svg-img-alt",
-                    "impact": "serious",
-                    "nodes": 2,
-                    "help": "<svg> elements with an img or image role must have alternative text"
-                  }
-                ],
+                "violations": [],
                 "incomplete": 1,
-                "passes": 31
+                "passes": 32
               },
               "interactions": {
                 "mermaid": {
@@ -4516,16 +4509,9 @@
               "pageErrors": [],
               "failedRequests": [],
               "axe": {
-                "violations": [
-                  {
-                    "id": "svg-img-alt",
-                    "impact": "serious",
-                    "nodes": 2,
-                    "help": "<svg> elements with an img or image role must have alternative text"
-                  }
-                ],
+                "violations": [],
                 "incomplete": 1,
-                "passes": 31
+                "passes": 32
               },
               "interactions": {
                 "mermaid": {
@@ -5115,5 +5101,11 @@
         }
       }
     }
+  },
+  "mermaid_accessibility_fix": {
+    "route": "/sandbox/guide/",
+    "rule": "svg-img-alt",
+    "evidence": "py-mermaid-accessibility-recheck.json",
+    "updated": "2026-12-25T08:20:41+00:00"
   }
 }

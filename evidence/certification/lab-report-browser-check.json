@@ -1,6 +1,6 @@
 {
   "schema": "nift-lab-report-browser-check-v1",
-  "date": "2026-12-25T06:33:57.988Z",
+  "date": "2026-12-25T07:09:24.517Z",
   "pages": [
     {
       "slug": "openai-agents-js",
@@ -9,7 +9,7 @@
         "width": 1440,
         "height": 900
       },
-      "url": "https://lab.nift.dev/sites/openai-agents-js/?browser=1798180438631",
+      "url": "https://lab.nift.dev/sites/openai-agents-js/?browser=1798182566953",
       "status": 200,
       "consoleErrors": [],
       "pageErrors": [],
@@ -25,6 +25,7 @@
         "has_layer3": true,
         "has_reflection": true,
         "has_qa": true,
+        "unexpanded_template": false,
         "nav_links": [
           {
             "href": "#brief",
@@ -52,7 +53,13 @@
         "scrollWidth": 1440,
         "innerWidth": 1440,
         "tableCount": 4,
-        "textLength": 18130
+        "textLength": 16649,
+        "repo_links": [
+          "https://github.com/nift-experiments/openai-agents-js",
+          "https://github.com/nift-experiments/openai-agents-js-agent",
+          "https://github.com/nift-experiments/openai-agents-js",
+          "https://github.com/nift-experiments/openai-agents-js-agent"
+        ]
       },
       "ok": true
     },
@@ -63,7 +70,7 @@
         "width": 390,
         "height": 844
       },
-      "url": "https://lab.nift.dev/sites/openai-agents-js/?browser=1798180440621",
+      "url": "https://lab.nift.dev/sites/openai-agents-js/?browser=1798182568521",
       "status": 200,
       "consoleErrors": [],
       "pageErrors": [],
@@ -79,6 +86,7 @@
         "has_layer3": true,
         "has_reflection": true,
         "has_qa": true,
+        "unexpanded_template": false,
         "nav_links": [
           {
             "href": "#brief",
@@ -106,7 +114,13 @@
         "scrollWidth": 390,
         "innerWidth": 390,
         "tableCount": 4,
-        "textLength": 18094
+        "textLength": 16613,
+        "repo_links": [
+          "https://github.com/nift-experiments/openai-agents-js",
+          "https://github.com/nift-experiments/openai-agents-js-agent",
+          "https://github.com/nift-experiments/openai-agents-js",
+          "https://github.com/nift-experiments/openai-agents-js-agent"
+        ]
       },
       "ok": true
     },
@@ -117,7 +131,7 @@
         "width": 1440,
         "height": 900
       },
-      "url": "https://lab.nift.dev/sites/openai-agents-python/?browser=1798180441344",
+      "url": "https://lab.nift.dev/sites/openai-agents-python/?browser=1798182569208",
       "status": 200,
       "consoleErrors": [],
       "pageErrors": [],
@@ -133,6 +147,7 @@
         "has_layer3": true,
         "has_reflection": true,
         "has_qa": true,
+        "unexpanded_template": false,
         "nav_links": [
           {
             "href": "#brief",
@@ -160,7 +175,11 @@
         "scrollWidth": 1440,
         "innerWidth": 1440,
         "tableCount": 4,
-        "textLength": 16222
+        "textLength": 14600,
+        "repo_links": [
+          "https://github.com/nift-experiments/openai-agents-python",
+          "https://github.com/nift-experiments/openai-agents-python-agent"
+        ]
       },
       "ok": true
     },
@@ -171,7 +190,7 @@
         "width": 390,
         "height": 844
       },
-      "url": "https://lab.nift.dev/sites/openai-agents-python/?browser=1798180442594",
+      "url": "https://lab.nift.dev/sites/openai-agents-python/?browser=1798182570485",
       "status": 200,
       "consoleErrors": [],
       "pageErrors": [],
@@ -187,6 +206,7 @@
         "has_layer3": true,
         "has_reflection": true,
         "has_qa": true,
+        "unexpanded_template": false,
         "nav_links": [
           {
             "href": "#brief",
@@ -214,7 +234,11 @@
         "scrollWidth": 390,
         "innerWidth": 390,
         "tableCount": 4,
-        "textLength": 16186
+        "textLength": 14564,
+        "repo_links": [
+          "https://github.com/nift-experiments/openai-agents-python",
+          "https://github.com/nift-experiments/openai-agents-python-agent"
+        ]
       },
       "ok": true
     }

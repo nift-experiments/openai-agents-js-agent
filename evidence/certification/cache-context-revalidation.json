@@ -1,0 +1,32 @@
+{
+  "schema": "nift-cache-context-revalidation-v1",
+  "generated": "2026-12-25T06:23:28+00:00",
+  "tested_variants": [
+    "openai-agents-js (faithful)",
+    "openai-agents-python (faithful)"
+  ],
+  "not_tested_variants_note": "Agent variants share prepare.py cache validation code but were not each corruption-harness-tested.",
+  "results": {
+    "ts_faithful_corrupt_context": {
+      "rc": 0,
+      "rebuilt": 1,
+      "digest_valid": true
+    },
+    "py_faithful_same_shape_tamper_context": {
+      "rc": 0,
+      "rebuilt": 1,
+      "digest_valid": true,
+      "body_restored": true
+    },
+    "py_corrupt_api_index_fail_closed": {
+      "rc": 1,
+      "stderr_tail": "generated/state/api-current.json is corrupt or incomplete; re-run scripts/build.py or scripts/extract_api.py\n"
+    },
+    "py_faithful_stale_manifest_identity": {
+      "rc": 0,
+      "rebuilt": 1,
+      "manifest_restored": true,
+      "context_valid": true
+    }
+  }
+}

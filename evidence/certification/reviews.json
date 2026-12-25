@@ -9,7 +9,7 @@
     {
       "finding": "Reports claimed three upstream warm repeats while round-two JSON contained one cold + two warm.",
       "investigation": "Round-two raw JSON/logs show cold first builds (JS 271.348 s, Python 257.749 s) plus two warm observations; the cold run was mislabelled.",
-      "result": "Final campaign ran 10 fresh warm observations per upstream: JS median 231.53 s (227.81–237.97), Python median 261.61 s (252.77–270.51); cold values in reports are labelled historical round-two references.",
+      "result": "Final campaign ran 10 fresh warm observations per upstream: JS median 231.53 s (227.81\u2013237.97), Python median 261.61 s (252.77\u2013270.51); cold values in reports are labelled historical round-two references.",
       "action": "Retain all raw observations in upstream-warm-cert.json; collector fails if either upstream does not have 10 successful warm rows.",
       "evidence": "evidence/certification/upstream-warm-cert.json; lab report benchmark table"
     },
@@ -72,7 +72,7 @@
     {
       "finding": "Editorial audit found inconsistent standard-median use, mixed memory metrics, missing cold-memory cells, a stale Python edit headline, TS API em-dash placeholders/cross-language references, a 16-unresolved authored-content contradiction, ambiguous differential count, and historical anchor exceptions conflated with internal link checks.",
       "investigation": "Recomputed every report/repo headline from canonical benchmark and semantic evidence; inspected raw 10-run observations, memory fields, authored difference classifications and anchor ledgers; reviewed reports at 1440/900/390px widths and the Nift Labs homepage.",
-      "result": "All report figures, READMEs and CERTIFICATION documents now use standard 10-observation medians (TS warm 5.75 s / 40.3×; Python warm 2.52 s / 103.8×; Python guide edit 1.26 s). Equivalent process-tree RSS and cgroup delta replace the mixed GNU/tree comparison (48.5 MiB GNU-time is Nift-only and labelled). TS API shows 1,026 identical / 224 presentation-only / 3 upstream; TS authored was 28 presentation / 1 intentional home / 2 disclosed defects (Twilio, Tracing), both fixed in the subsequent TS correctness follow-up to 30 presentation / 4 identical / 1 intentional home / 0 unresolved defects. Differential is 14/14; internal anchors remain 0 missing while historical 44 TS / 1 Python IDs are enumerated separately.",
+      "result": "All report figures, READMEs and CERTIFICATION documents now use standard 10-observation medians (TS warm 5.75 s / 40.3\u00d7; Python warm 2.52 s / 103.8\u00d7; Python guide edit 1.26 s). Equivalent process-tree RSS and cgroup delta replace the mixed GNU/tree comparison (48.5 MiB GNU-time is Nift-only and labelled). TS API shows 1,026 identical / 224 presentation-only / 3 upstream; TS authored was 28 presentation / 1 intentional home / 2 disclosed defects (Twilio, Tracing), both fixed in the subsequent TS correctness follow-up to 30 presentation / 4 identical / 1 intentional home / 0 unresolved defects. Differential is 14/14; internal anchors remain 0 missing while historical 44 TS / 1 Python IDs are enumerated separately.",
       "action": "Created evidence/certification/editorial-corrections.json and regenerated lab reports, repository README/CERTIFICATION/KNOWN-DIVERGENCES/STATUS documents, source/public lab deployments and homepage metadata. No benchmark was re-run and no Nift v4.21 relabelling occurred.",
       "evidence": "evidence/cert/editorial-corrections.json; final-summary.json; repo evidence/certification/; lab.nift.dev live verification"
     },
@@ -96,5 +96,137 @@
     "fix": "Restricted, non-evaluating raw-import expression parser in scripts/mdrender.py; tests in tests/test_mdrender_raw_imports.py and tests/test_cache_dependencies.py; scripts/audit_mdx.py.",
     "result": "Both TS repos clean-built and incrementally rebuilt; incremental vs clean full-tree hashes identical; 0 verification issues; 0 unresolved authored-content defects; 16 corrected pages browser-checked in Chromium with no errors.",
     "benchmark_policy": "Existing historical 10-run benchmarks retained unchanged with original provenance; no material workload change, so benchmark campaign not rerun."
+  },
+  "followup_review": {
+    "schema": "nift-followup-independent-reviews-v1",
+    "date": "2026-12-25",
+    "sequence": [
+      "Reviewer A (code/maintenance/security)",
+      "Reviewer B (methodology/evidence)"
+    ],
+    "reviewer_a": {
+      "scope": "Code/maintenance/security review of TS reflection verifier, negative controls, TS/Python cache-context hardening, workflows, evidence notes.",
+      "must_fix_findings": [
+        {
+          "id": "F1",
+          "finding": "TS workflow clean venv lacked requirements-verify dependencies for reflection tests.",
+          "resolution": "TS workflow installs requirements.txt and requirements-verify.txt; tests smoke-exercised."
+        },
+        {
+          "id": "F2",
+          "finding": "Corrupt/partial generated/state/api-current.json could be treated as empty valid state.",
+          "resolution": "api_index_valid shape/non-empty validation added; phase_api rebuilds on corruption; phase_content fails closed; TS/Python tests added."
+        },
+        {
+          "id": "F3",
+          "finding": "Same-shape context tamper could be reused without content digest.",
+          "resolution": "context_content_digest stored/validated for contexts including body/headings/toc; same-shape tamper tests and rebuilt evidence added."
+        },
+        {
+          "id": "F4",
+          "finding": "Extra member headings were unchecked for memberless symbols.",
+          "resolution": "Heading counts checked unconditionally; source-derived nested type declaration headings accounted for; memberless extra-heading control and unit test added."
+        },
+        {
+          "id": "F5",
+          "finding": "Non-const variable kind check was tautological.",
+          "resolution": "Explicit const vs let/var expectation; unit test and altered-variable-kind control added."
+        },
+        {
+          "id": "F6",
+          "finding": "Missing Type Parameters section/rows and dead typealias loop.",
+          "resolution": "type_parameter_section_missing/table_missing/row_missing checks enforced; dead loop removed; control/unit test added."
+        },
+        {
+          "id": "F7",
+          "finding": "Negative controls did not assert clean baselines or allowed check sets and had narrow coverage.",
+          "resolution": "Baseline-clean and allowed-check assertions added; 16 controls now cover memberless extras, variable kind, function return, type-parameter section; both TS variants pass 16/16."
+        },
+        {
+          "id": "F8",
+          "finding": "Incremental cache restored .nift/ including config/tracked with broad restore-keys.",
+          "resolution": "Workflows cache generated/ only, exact keys, no broad prefix restore; CI-PILOT and validation evidence updated."
+        },
+        {
+          "id": "F9",
+          "finding": "Workflow PR path filters missed migration-repo upstream/* layout.",
+          "resolution": "Migration repo paths added for TS/Python docs/SDK triggers."
+        },
+        {
+          "id": "F10",
+          "finding": "docs_source_hash parsed raw imports without masking fenced code.",
+          "resolution": "Dependency extraction uses mdrender._mask_fences before parse_imports; fenced-import regression test added."
+        }
+      ],
+      "advisory": [
+        {
+          "id": "A1",
+          "resolution": "Faithful Python now defines minify_html_light (variant guard no-op)."
+        },
+        {
+          "id": "A2",
+          "resolution": "Explicit known-upstream exception only (no automatic inheritance classification); filter scope clarified; typedoc_version resolved from repo root with fallback; verifier command/script hashes recorded."
+        },
+        {
+          "id": "A3",
+          "resolution": "CI-PILOT discloses mutable action tags/pip non-hash-locked installation as residual hardening for official adoption."
+        },
+        {
+          "id": "A4",
+          "resolution": "Reports/marketing state bounded verification scope; controls are not completeness or security certification."
+        }
+      ],
+      "status": "must-fix findings resolved before publication; advisories addressed/disclosed"
+    },
+    "reviewer_b": {
+      "scope": "Methodology/evidence review of regenerated concise reports, current finished-output evidence, cross-report consistency, overclaim boundaries, marketing/maintainer notes.",
+      "initial_verdict": "HOLD",
+      "must_fix_findings": [
+        {
+          "id": "M1",
+          "finding": "Follow-up code/evidence uncommitted/unsynced in public repositories.",
+          "resolution": "Follow-up scripts/tests/workflows/docs/evidence committed and pushed in all four repositories; evidence synced to each evidence/certification/."
+        },
+        {
+          "id": "M2",
+          "finding": "TS historical anchor residual wording double-counted 44 + 4.",
+          "resolution": "Updated consistently to 44 total missing historical IDs across 4 routes: 40 UI/tab + 4 _top heading IDs (11 per locale), 5,193 additive."
+        },
+        {
+          "id": "M3",
+          "finding": "TS report claimed 23 passing tests; suite has 28.",
+          "resolution": "Test results recorded in evidence/cert/test-results.json; report derives 28 TS / 4 Python tests from JSON."
+        },
+        {
+          "id": "M4",
+          "finding": "Follow-up review ledger missing/old review statement.",
+          "resolution": "This follow-up review recorded in evidence/cert/followup-reviews.json and merged into reviews.json; reports updated."
+        }
+      ],
+      "advisory": [
+        {
+          "id": "A1",
+          "resolution": "Key report counts derive from final-summary/evidence JSON; fixed/hardcoded numerical Q&A text corrected for anchors/test counts. Remaining static descriptive numbers are checked against cited evidence."
+        },
+        {
+          "id": "A2",
+          "resolution": "final-summary generated timestamp uses current UTC collection time."
+        },
+        {
+          "id": "A3",
+          "resolution": "revalidation evidence records tested variants (faithful TS/Python), timestamp/schema and explicit non-test note for agent variants; report wording narrowed."
+        },
+        {
+          "id": "A4",
+          "resolution": "CI validation records local YAML/checksum/test/build validation basis and unexecuted GitHub Actions limitation; CI-PILOT references local commands."
+        },
+        {
+          "id": "A5",
+          "resolution": "Typo eliminated by full audit summary without mid-word truncation; reports clarify page-level upstream exceptions are separate from zero reflection unresolved differences."
+        }
+      ],
+      "status": "HOLD findings resolved; publish as reversible read-only pilot candidate with stated caveats after push/deploy verification"
+    },
+    "outreach_sent": false
   }
 }

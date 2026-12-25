@@ -206,6 +206,6 @@
   "warnings": [
     "633 API pages have short text; first: ['/ja/openai/agents/functions/getdefaultmodel/', '/ja/openai/agents/functions/getglobaltraceprovider/', '/ja/openai/agents/functions/resetcurrentspan/', '/ja/openai/agents/functions/starttraceexportloop/', '/ja/openai/agents/interfaces/mcpcalltooloptions/']"
   ],
-  "seconds": 12.226,
+  "seconds": 10.237,
   "passed": true
 }

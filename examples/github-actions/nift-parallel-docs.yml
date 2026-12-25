@@ -4,11 +4,27 @@ name: Nift documentation parallel pilot (non-authoritative)
 
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: Build mode (cold is clean/reproducible; incremental uses cached intermediate state)
+        type: choice
+        options: [cold, incremental]
+        default: cold
   pull_request:
     paths:
       - 'docs/src/content/docs/**'
+      - 'upstream/docs/src/content/docs/**'
+      - 'upstream/packages/**'
+      - 'examples/**'
       - 'packages/**'
-      - 'scripts/nift/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'templates/**'
+      - 'requirements*.txt'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.nift/config.json'
+      - 'examples/github-actions/nift-parallel-docs.yml'
 
 permissions:
   contents: read
@@ -21,6 +37,10 @@ jobs:
   nift-parallel-docs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    env:
+      NIFT_VERSION: v4.20.0
+      NIFT_TARBALL_SHA256: 8e553fcd559757a136ee124a912a464640cffc7d1957c2b208d8cd253b888f0e
+      BUILD_MODE: ${{ inputs.mode || 'cold' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,48 +48,63 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+          cache: npm
+          cache-dependency-path: package-lock.json
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.14'
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-verify.txt
       - name: Install pinned Nift v4.20.0
         run: |
           curl -fsSL -o /tmp/nift-4.20.0-linux-x86_64.tar.gz \
             https://github.com/nift-dev/nift/releases/download/v4.20.0/nift-4.20.0-linux-x86_64.tar.gz
-          echo '8e553fcd559757a136ee124a912a464640cffc7d1957c2b208d8cd253b888f0e  /tmp/nift-4.20.0-linux-x86_64.tar.gz' | sha256sum -c -
+          echo "$NIFT_TARBALL_SHA256  /tmp/nift-4.20.0-linux-x86_64.tar.gz" | sha256sum -c -
           tar -xzf /tmp/nift-4.20.0-linux-x86_64.tar.gz -C /tmp
           install -m 0755 /tmp/nift-4.20.0-linux-x86_64/nift /usr/local/bin/nift
           nift --version
-      - name: Restore Nift dependency and extraction caches
-        uses: actions/cache@v4
-        with:
-          path: |
-            .nift-cache/node_modules
-            .nift-cache/typedoc
-            .nift-cache/tsbuildinfo
-          key: nift-pilot-${{ runner.os }}-node24-${{ hashFiles('package.json', 'upstream/pnpm-lock.yaml', 'scripts/*.py', 'scripts/*.mjs', 'templates/page.html', '.nift/config.json') }}
-          restore-keys: nift-pilot-${{ runner.os }}-node24-
-      - name: Install pinned Nift dependencies
+      - name: Install pinned JS and Python dependencies
         run: |
-          mkdir -p node_modules
-          if [ -d .nift-cache/node_modules ]; then cp -a .nift-cache/node_modules/. node_modules/; fi
           npm ci --ignore-scripts --no-audit --no-fund
           mkdir -p node_modules/@openai
           for p in agents agents-core agents-openai agents-realtime agents-extensions; do
-            ln -sfn ../../upstream/packages/$p node_modules/@openai/$p
+            ln -sfn "../../upstream/packages/$p" "node_modules/@openai/$p"
           done
           python3 -m venv .venv
-          .venv/bin/pip install -r requirements.txt
-      - name: Build parallel Nift publication
+          .venv/bin/pip install --disable-pip-version-check -r requirements.txt -r requirements-verify.txt
+      - name: Run targeted regression tests
+        run: .venv/bin/python -m unittest discover -s tests -p 'test_*.py'
+      - name: Restore incremental pilot cache
+        if: env.BUILD_MODE == 'incremental'
+        uses: actions/cache@v4
+        with:
+          path: |
+            generated/
+          key: nift-pilot-${{ runner.os }}-node24-py314-${{ hashFiles('package.json', 'package-lock.json', 'requirements.txt', 'requirements-verify.txt', 'upstream/pnpm-lock.yaml', 'scripts/*.py', 'scripts/*.mjs', 'templates/page.html', '.nift/config.json', 'upstream/docs/src/content/docs/**', 'upstream/packages/**/src/**') }}
+      - name: Build parallel Nift publication (cold)
+        if: env.BUILD_MODE != 'incremental'
         run: .venv/bin/python scripts/build.py --cold
-      - name: Verify routes, links, anchors, search and metadata
-        run: .venv/bin/python scripts/verify.py
-      - name: Save reproducible caches (never output)
+      - name: Build parallel Nift publication (incremental)
+        if: env.BUILD_MODE == 'incremental'
+        run: .venv/bin/python scripts/build.py
+      - name: Audit raw imports and verify published output
+        run: |
+          .venv/bin/python scripts/audit_mdx.py
+          .venv/bin/python scripts/verify.py
+      - name: Write workflow summary
         if: always()
         run: |
-          mkdir -p .nift-cache
-          rm -rf .nift-cache/node_modules && cp -a node_modules .nift-cache/node_modules
-          rm -rf .nift-cache/typedoc && cp -a generated/typedoc .nift-cache/typedoc || true
-          mkdir -p .nift-cache/tsbuildinfo && cp generated/state/tsbuildinfo-*.json .nift-cache/tsbuildinfo/ || true
+          {
+            echo '### Nift parallel pilot summary'
+            echo "- Build mode: $BUILD_MODE"
+            echo "- Nift: $NIFT_VERSION"
+            echo "- Nift tarball SHA-256: $NIFT_TARBALL_SHA256"
+            [ -f generated/build-report.json ] && echo '- Build report: generated/build-report.json'
+            [ -f investigation/verification-report.json ] && echo '- Verification report: investigation/verification-report.json'
+            echo '- This workflow is non-authoritative: it publishes preview artifacts here and never updates official documentation.'
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Upload non-authoritative preview artifacts
         uses: actions/upload-artifact@v4
         with:

@@ -1,0 +1,757 @@
+{
+  "mode": "py",
+  "scope": "authored",
+  "locales": [
+    "en"
+  ],
+  "upstream_root": "/tmp/upstream-python-site",
+  "nift_root": "nift-experiments/openai-agents-python-agent/public",
+  "routes_compared": 41,
+  "classification_counts": {
+    "identical": 35,
+    "presentation_only": 6
+  },
+  "page_results": [
+    {
+      "route": "a2a/client/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "Calling remote agents with A2A",
+      "nift_title": "Calling remote agents with A2A",
+      "upstream_blocks": 40,
+      "nift_blocks": 40,
+      "differences": [],
+      "links": {
+        "upstream_links": 111,
+        "nift_links": 25,
+        "upstream_unique_hrefs": 111,
+        "nift_unique_hrefs": 25
+      }
+    },
+    {
+      "route": "a2a/executor/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "Serving agents with A2A",
+      "nift_title": "Serving agents with A2A",
+      "upstream_blocks": 47,
+      "nift_blocks": 47,
+      "differences": [],
+      "links": {
+        "upstream_links": 101,
+        "nift_links": 37,
+        "upstream_unique_hrefs": 100,
+        "nift_unique_hrefs": 36
+      }
+    },
+    {
+      "route": "a2a/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "Agent2Agent (A2A)",
+      "nift_title": "Agent2Agent (A2A)",
+      "upstream_blocks": 19,
+      "nift_blocks": 19,
+      "differences": [],
+      "links": {
+        "upstream_links": 27,
+        "nift_links": 18,
+        "upstream_unique_hrefs": 27,
+        "nift_unique_hrefs": 18
+      }
+    },
+    {
+      "route": "agents/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "Agents",
+      "nift_title": "Agents",
+      "upstream_blocks": 72,
+      "nift_blocks": 72,
+      "differences": [],
+      "links": {
+        "upstream_links": 257,
+        "nift_links": 45,
+        "upstream_unique_hrefs": 247,
+        "nift_unique_hrefs": 35
+      }
+    },
+    {
+      "route": "config/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "Configuration",
+      "nift_title": "Configuration",
+      "upstream_blocks": 63,
+      "nift_blocks": 63,
+      "differences": [],
+      "links": {
+        "upstream_links": 122,
+        "nift_links": 21,
+        "upstream_unique_hrefs": 120,
+        "nift_unique_hrefs": 19
+      }
+    },
+    {
+      "route": "context/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "Context management",
+      "nift_title": "Context management",
+      "upstream_blocks": 33,
+      "nift_blocks": 33,
+      "differences": [],
+      "links": {
+        "upstream_links": 96,
+        "nift_links": 25,
+        "upstream_unique_hrefs": 92,
+        "nift_unique_hrefs": 21
+      }
+    },
+    {
+      "route": "examples/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "Examples",
+      "nift_title": "Examples",
+      "upstream_blocks": 1,
+      "nift_blocks": 1,
+      "differences": [],
+      "links": {
+        "upstream_links": 1,
+        "nift_links": 1,
+        "upstream_unique_hrefs": 1,
+        "nift_unique_hrefs": 1
+      }
+    },
+    {
+      "route": "guardrails/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "Guardrails",
+      "nift_title": "Guardrails",
+      "upstream_blocks": 50,
+      "nift_blocks": 50,
+      "differences": [],
+      "links": {
+        "upstream_links": 178,
+        "nift_links": 25,
+        "upstream_unique_hrefs": 174,
+        "nift_unique_hrefs": 21
+      }
+    },
+    {
+      "route": "handoffs/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "presentation_only",
+      "title_equal": true,
+      "upstream_title": "Handoffs",
+      "nift_title": "Handoffs",
+      "upstream_blocks": 48,
+      "nift_blocks": 48,
+      "differences": [],
+      "links": {
+        "upstream_links": 94,
+        "nift_links": 32,
+        "upstream_unique_hrefs": 81,
+        "nift_unique_hrefs": 19
+      }
+    },
+    {
+      "route": "human_in_the_loop/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "Human-in-the-loop",
+      "nift_title": "Human-in-the-loop",
+      "upstream_blocks": 63,
+      "nift_blocks": 63,
+      "differences": [],
+      "links": {
+        "upstream_links": 133,
+        "nift_links": 34,
+        "upstream_unique_hrefs": 124,
+        "nift_unique_hrefs": 25
+      }
+    },
+    {
+      "route": "index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "OpenAI Agents SDK",
+      "nift_title": "OpenAI Agents SDK",
+      "upstream_blocks": 26,
+      "nift_blocks": 26,
+      "differences": [],
+      "links": {
+        "upstream_links": 33,
+        "nift_links": 21,
+        "upstream_unique_hrefs": 28,
+        "nift_unique_hrefs": 16
+      }
+    },
+    {
+      "route": "mcp/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "Model context protocol (MCP)",
+      "nift_title": "Model context protocol (MCP)",
+      "upstream_blocks": 127,
+      "nift_blocks": 127,
+      "differences": [],
+      "links": {
+        "upstream_links": 322,
+        "nift_links": 33,
+        "upstream_unique_hrefs": 313,
+        "nift_unique_hrefs": 24
+      }
+    },
+    {
+      "route": "models/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "Models",
+      "nift_title": "Models",
+      "upstream_blocks": 204,
+      "nift_blocks": 204,
+      "differences": [],
+      "links": {
+        "upstream_links": 390,
+        "nift_links": 101,
+        "upstream_unique_hrefs": 365,
+        "nift_unique_hrefs": 76
+      }
+    },
+    {
+      "route": "models/litellm/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "LiteLLM",
+      "nift_title": "LiteLLM",
+      "upstream_blocks": 2,
+      "nift_blocks": 2,
+      "differences": [],
+      "links": {
+        "upstream_links": 1,
+        "nift_links": 1,
+        "upstream_unique_hrefs": 1,
+        "nift_unique_hrefs": 1
+      }
+    },
+    {
+      "route": "multi_agent/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "Agent orchestration",
+      "nift_title": "Agent orchestration",
+      "upstream_blocks": 21,
+      "nift_blocks": 21,
+      "differences": [],
+      "links": {
+        "upstream_links": 15,
+        "nift_links": 15,
+        "upstream_unique_hrefs": 13,
+        "nift_unique_hrefs": 13
+      }
+    },
+    {
+      "route": "quickstart/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "Quickstart",
+      "nift_title": "Quickstart",
+      "upstream_blocks": 54,
+      "nift_blocks": 54,
+      "differences": [],
+      "links": {
+        "upstream_links": 113,
+        "nift_links": 21,
+        "upstream_unique_hrefs": 109,
+        "nift_unique_hrefs": 17
+      }
+    },
+    {
+      "route": "realtime/guide/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "Realtime agents guide",
+      "nift_title": "Realtime agents guide",
+      "upstream_blocks": 108,
+      "nift_blocks": 108,
+      "differences": [],
+      "links": {
+        "upstream_links": 189,
+        "nift_links": 30,
+        "upstream_unique_hrefs": 185,
+        "nift_unique_hrefs": 26
+      }
+    },
+    {
+      "route": "realtime/quickstart/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "Quickstart",
+      "nift_title": "Quickstart",
+      "upstream_blocks": 39,
+      "nift_blocks": 39,
+      "differences": [],
+      "links": {
+        "upstream_links": 65,
+        "nift_links": 12,
+        "upstream_unique_hrefs": 62,
+        "nift_unique_hrefs": 9
+      }
+    },
+    {
+      "route": "realtime/transport/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "Realtime transport",
+      "nift_title": "Realtime transport",
+      "upstream_blocks": 37,
+      "nift_blocks": 37,
+      "differences": [],
+      "links": {
+        "upstream_links": 30,
+        "nift_links": 14,
+        "upstream_unique_hrefs": 27,
+        "nift_unique_hrefs": 11
+      }
+    },
+    {
+      "route": "release/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "presentation_only",
+      "title_equal": true,
+      "upstream_title": "Release process/changelog",
+      "nift_title": "Release process/changelog",
+      "upstream_blocks": 84,
+      "nift_blocks": 85,
+      "differences": [],
+      "links": {
+        "upstream_links": 58,
+        "nift_links": 30,
+        "upstream_unique_hrefs": 54,
+        "nift_unique_hrefs": 26
+      }
+    },
+    {
+      "route": "repl/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "REPL utility",
+      "nift_title": "REPL utility",
+      "upstream_blocks": 4,
+      "nift_blocks": 4,
+      "differences": [],
+      "links": {
+        "upstream_links": 11,
+        "nift_links": 0,
+        "upstream_unique_hrefs": 11,
+        "nift_unique_hrefs": 0
+      }
+    },
+    {
+      "route": "results/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "Results",
+      "nift_title": "Results",
+      "upstream_blocks": 90,
+      "nift_blocks": 90,
+      "differences": [],
+      "links": {
+        "upstream_links": 161,
+        "nift_links": 86,
+        "upstream_unique_hrefs": 139,
+        "nift_unique_hrefs": 64
+      }
+    },
+    {
+      "route": "running_agents/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "presentation_only",
+      "title_equal": true,
+      "upstream_title": "Running agents",
+      "nift_title": "Running agents",
+      "upstream_blocks": 156,
+      "nift_blocks": 156,
+      "differences": [],
+      "links": {
+        "upstream_links": 405,
+        "nift_links": 92,
+        "upstream_unique_hrefs": 394,
+        "nift_unique_hrefs": 81
+      }
+    },
+    {
+      "route": "sandbox/clients/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "Sandbox clients",
+      "nift_title": "Sandbox clients",
+      "upstream_blocks": 67,
+      "nift_blocks": 67,
+      "differences": [],
+      "links": {
+        "upstream_links": 69,
+        "nift_links": 26,
+        "upstream_unique_hrefs": 66,
+        "nift_unique_hrefs": 23
+      }
+    },
+    {
+      "route": "sandbox/custom-providers/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "Build a sandbox provider",
+      "nift_title": "Build a sandbox provider",
+      "upstream_blocks": 35,
+      "nift_blocks": 35,
+      "differences": [],
+      "links": {
+        "upstream_links": 34,
+        "nift_links": 4,
+        "upstream_unique_hrefs": 34,
+        "nift_unique_hrefs": 4
+      }
+    },
+    {
+      "route": "sandbox/guide/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "presentation_only",
+      "title_equal": true,
+      "upstream_title": "Concepts",
+      "nift_title": "Concepts",
+      "upstream_blocks": 180,
+      "nift_blocks": 180,
+      "differences": [],
+      "links": {
+        "upstream_links": 411,
+        "nift_links": 46,
+        "upstream_unique_hrefs": 397,
+        "nift_unique_hrefs": 32
+      }
+    },
+    {
+      "route": "sandbox/memory/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "Agent memory",
+      "nift_title": "Agent memory",
+      "upstream_blocks": 35,
+      "nift_blocks": 35,
+      "differences": [],
+      "links": {
+        "upstream_links": 102,
+        "nift_links": 3,
+        "upstream_unique_hrefs": 102,
+        "nift_unique_hrefs": 3
+      }
+    },
+    {
+      "route": "sandbox_agents/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "Quickstart",
+      "nift_title": "Quickstart",
+      "upstream_blocks": 21,
+      "nift_blocks": 21,
+      "differences": [],
+      "links": {
+        "upstream_links": 64,
+        "nift_links": 6,
+        "upstream_unique_hrefs": 64,
+        "nift_unique_hrefs": 6
+      }
+    },
+    {
+      "route": "sessions/advanced_sqlite_session/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "Advanced SQLite sessions",
+      "nift_title": "Advanced SQLite sessions",
+      "upstream_blocks": 44,
+      "nift_blocks": 44,
+      "differences": [],
+      "links": {
+        "upstream_links": 180,
+        "nift_links": 3,
+        "upstream_unique_hrefs": 180,
+        "nift_unique_hrefs": 3
+      }
+    },
+    {
+      "route": "sessions/encrypted_session/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "Encrypted sessions",
+      "nift_title": "Encrypted sessions",
+      "upstream_blocks": 44,
+      "nift_blocks": 44,
+      "differences": [],
+      "links": {
+        "upstream_links": 100,
+        "nift_links": 7,
+        "upstream_unique_hrefs": 100,
+        "nift_unique_hrefs": 7
+      }
+    },
+    {
+      "route": "sessions/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "Sessions",
+      "nift_title": "Sessions",
+      "upstream_blocks": 138,
+      "nift_blocks": 138,
+      "differences": [],
+      "links": {
+        "upstream_links": 416,
+        "nift_links": 34,
+        "upstream_unique_hrefs": 413,
+        "nift_unique_hrefs": 31
+      }
+    },
+    {
+      "route": "sessions/sqlalchemy_session/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "SQLAlchemy sessions",
+      "nift_title": "SQLAlchemy sessions",
+      "upstream_blocks": 21,
+      "nift_blocks": 21,
+      "differences": [],
+      "links": {
+        "upstream_links": 51,
+        "nift_links": 2,
+        "upstream_unique_hrefs": 51,
+        "nift_unique_hrefs": 2
+      }
+    },
+    {
+      "route": "streaming/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "Streaming",
+      "nift_title": "Streaming",
+      "upstream_blocks": 43,
+      "nift_blocks": 43,
+      "differences": [],
+      "links": {
+        "upstream_links": 125,
+        "nift_links": 24,
+        "upstream_unique_hrefs": 124,
+        "nift_unique_hrefs": 23
+      }
+    },
+    {
+      "route": "testing/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "Testing",
+      "nift_title": "Testing",
+      "upstream_blocks": 107,
+      "nift_blocks": 107,
+      "differences": [],
+      "links": {
+        "upstream_links": 354,
+        "nift_links": 20,
+        "upstream_unique_hrefs": 354,
+        "nift_unique_hrefs": 20
+      }
+    },
+    {
+      "route": "tools/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "presentation_only",
+      "title_equal": true,
+      "upstream_title": "Tools",
+      "nift_title": "Tools",
+      "upstream_blocks": 169,
+      "nift_blocks": 169,
+      "differences": [],
+      "links": {
+        "upstream_links": 692,
+        "nift_links": 85,
+        "upstream_unique_hrefs": 680,
+        "nift_unique_hrefs": 73
+      }
+    },
+    {
+      "route": "tracing/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "presentation_only",
+      "title_equal": true,
+      "upstream_title": "Tracing",
+      "nift_title": "Tracing",
+      "upstream_blocks": 66,
+      "nift_blocks": 66,
+      "differences": [],
+      "links": {
+        "upstream_links": 140,
+        "nift_links": 58,
+        "upstream_unique_hrefs": 136,
+        "nift_unique_hrefs": 54
+      }
+    },
+    {
+      "route": "usage/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "Usage",
+      "nift_title": "Usage",
+      "upstream_blocks": 39,
+      "nift_blocks": 39,
+      "differences": [],
+      "links": {
+        "upstream_links": 56,
+        "nift_links": 15,
+        "upstream_unique_hrefs": 52,
+        "nift_unique_hrefs": 11
+      }
+    },
+    {
+      "route": "visualization/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "Agent visualization",
+      "nift_title": "Agent visualization",
+      "upstream_blocks": 27,
+      "nift_blocks": 27,
+      "differences": [],
+      "links": {
+        "upstream_links": 42,
+        "nift_links": 1,
+        "upstream_unique_hrefs": 42,
+        "nift_unique_hrefs": 1
+      }
+    },
+    {
+      "route": "voice/pipeline/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "Pipelines and workflows",
+      "nift_title": "Pipelines and workflows",
+      "upstream_blocks": 38,
+      "nift_blocks": 38,
+      "differences": [],
+      "links": {
+        "upstream_links": 119,
+        "nift_links": 32,
+        "upstream_unique_hrefs": 113,
+        "nift_unique_hrefs": 26
+      }
+    },
+    {
+      "route": "voice/quickstart/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "Quickstart",
+      "nift_title": "Quickstart",
+      "upstream_blocks": 20,
+      "nift_blocks": 20,
+      "differences": [],
+      "links": {
+        "upstream_links": 125,
+        "nift_links": 5,
+        "upstream_unique_hrefs": 125,
+        "nift_unique_hrefs": 5
+      }
+    },
+    {
+      "route": "voice/tracing/index.html",
+      "locale": "en",
+      "api": false,
+      "classification": "identical",
+      "title_equal": true,
+      "upstream_title": "Tracing",
+      "nift_title": "Tracing",
+      "upstream_blocks": 4,
+      "nift_blocks": 4,
+      "differences": [],
+      "links": {
+        "upstream_links": 8,
+        "nift_links": 8,
+        "upstream_unique_hrefs": 8,
+        "nift_unique_hrefs": 8
+      }
+    }
+  ],
+  "api_object_summary": null,
+  "unresolved_differences": [],
+  "unresolved_count": 0
+}

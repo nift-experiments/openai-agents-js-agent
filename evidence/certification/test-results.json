@@ -1,0 +1,29 @@
+{
+  "generated": "2026-12-25T06:23:09+00:00",
+  "results": {
+    "openai-agents-js": {
+      "returncode": 0,
+      "tests_run": 28,
+      "passed": true,
+      "command": ".venv/bin/python -m unittest discover -s tests -p test_*.py -v"
+    },
+    "openai-agents-js-agent": {
+      "returncode": 0,
+      "tests_run": 28,
+      "passed": true,
+      "command": ".venv/bin/python -m unittest discover -s tests -p test_*.py -v"
+    },
+    "openai-agents-python": {
+      "returncode": 0,
+      "tests_run": 4,
+      "passed": true,
+      "command": "python -m unittest discover -s tests -p test_*.py -v"
+    },
+    "openai-agents-python-agent": {
+      "returncode": 0,
+      "tests_run": 4,
+      "passed": true,
+      "command": "python -m unittest discover -s tests -p test_*.py -v"
+    }
+  }
+}

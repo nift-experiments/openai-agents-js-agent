@@ -1,0 +1,272 @@
+{
+  "schema": "nift-ts-symbol-verification-v1",
+  "reflection": {
+    "tool": "TypeDoc JSON reflection",
+    "files": [
+      {
+        "prefix": "openai/agents/realtime",
+        "bytes": 997583,
+        "sha256": "69c3552d5bba13681c46e567052d5f94e89d7e713d395438b9a66117a5803736"
+      },
+      {
+        "prefix": "openai/agents",
+        "bytes": 13377967,
+        "sha256": "602403dea26566443e683b52ef4f8a6e55502443b9ee7d1b8c7328d5bfe8cdd1"
+      },
+      {
+        "prefix": "openai/agents-core",
+        "bytes": 14144596,
+        "sha256": "31a83883ebf6c5423def82251f426990d7cda1910dda18a788db9da3cf88e733"
+      },
+      {
+        "prefix": "openai/agents-extensions/a2a",
+        "bytes": 105972,
+        "sha256": "f6135283e3241d57f5bd0cf994cceed3fe12e81294c740d882288abdf3ea6f21"
+      },
+      {
+        "prefix": "openai/agents-extensions",
+        "bytes": 173404,
+        "sha256": "1204f0726ef2b15d79716e408e3ec326eb55ec083de5935a703ac6bb6ffa53d2"
+      },
+      {
+        "prefix": "openai/agents-openai",
+        "bytes": 197446,
+        "sha256": "6d56e75131ba27dc0187f3ddf2f0403a1bb1f0235cc5db2aa0ed80a90ee1ceea"
+      },
+      {
+        "prefix": "openai/agents-realtime",
+        "bytes": 998008,
+        "sha256": "244c3b00e50af4a1632dfcadc44d024b8808e2f586cc9a7df419a4517495ef33"
+      }
+    ],
+    "typedoc_version": "0.28.20",
+    "declarations": 1246,
+    "namespace_export_references": 76,
+    "api_readmes": 7,
+    "published_api_pages": 1253,
+    "nift_api_pages": 1253,
+    "upstream_api_pages": 1253
+  },
+  "route_coverage": {
+    "expected_api_pages": 1253,
+    "nift_api_pages": 1253,
+    "upstream_api_pages": 1253,
+    "symbol_pages": 1246,
+    "readme_pages": [
+      "openai/agents/readme/index.html",
+      "openai/agents-core/readme/index.html",
+      "openai/agents-extensions/readme/index.html",
+      "openai/agents-extensions/a2a/readme/index.html",
+      "openai/agents-openai/readme/index.html",
+      "openai/agents-realtime/readme/index.html",
+      "openai/agents/realtime/readme/index.html"
+    ],
+    "missing_or_unexpected": []
+  },
+  "exceptions": {
+    "namespace_export_references": {
+      "count": 76,
+      "handling": "TypeDoc namespace export references have no independent published page; targets resolved to declaration symbols/pages and both sites checked."
+    },
+    "readme_pages": {
+      "count": 7,
+      "handling": "Root API README routes are not reflection declarations; existence checked separately and page-level semantic evidence covers content."
+    },
+    "duplicate_declarations": {
+      "count": 65,
+      "handling": "Deterministic TypeDoc slug occurrence suffix (-1, ...) assigned from reflection order; pages listed in inventory duplicate_declaration_pages.",
+      "pages": [
+        "openai/agents/type-aliases/applypatchcallitem-1/index.html",
+        "openai/agents/type-aliases/applypatchcallresultitem-1/index.html",
+        "openai/agents/type-aliases/applypatchoperation-1/index.html",
+        "openai/agents/type-aliases/assistantmessageitem-1/index.html",
+        "openai/agents/type-aliases/computercallresultitem-1/index.html",
+        "openai/agents/type-aliases/computerusecallitem-1/index.html",
+        "openai/agents/type-aliases/functioncallitem-1/index.html",
+        "openai/agents/type-aliases/functioncallresultitem-1/index.html",
+        "openai/agents/type-aliases/hostedtoolcallitem-1/index.html",
+        "openai/agents/type-aliases/programcallitem-1/index.html",
+        "openai/agents/type-aliases/programcallresultitem-1/index.html",
+        "openai/agents/type-aliases/reasoningitem-1/index.html",
+        "openai/agents/type-aliases/shellcallitem-1/index.html",
+        "openai/agents/type-aliases/shellcallresultitem-1/index.html",
+        "openai/agents/type-aliases/streamevent-1/index.html",
+        "openai/agents/type-aliases/streameventgenericitem-1/index.html",
+        "openai/agents/type-aliases/streameventresponsecompleted-1/index.html",
+        "openai/agents/type-aliases/streameventresponsestarted-1/index.html",
+        "openai/agents/type-aliases/streameventtextstream-1/index.html",
+        "openai/agents/type-aliases/tokendetails-1/index.html",
+        "openai/agents/type-aliases/toolcaller-1/index.html",
+        "openai/agents/type-aliases/toolcalloutputcontent-1/index.html",
+        "openai/agents/type-aliases/toolcallstructuredoutput-1/index.html",
+        "openai/agents/type-aliases/tooloutputfilecontent-1/index.html",
+        "openai/agents/type-aliases/tooloutputimage-1/index.html",
+        "openai/agents/type-aliases/tooloutputtext-1/index.html",
+        "openai/agents/type-aliases/toolreference-1/index.html",
+        "openai/agents/type-aliases/toolsearchcallarguments-1/index.html",
+        "openai/agents/type-aliases/toolsearchcallitem-1/index.html",
+        "openai/agents/type-aliases/toolsearchoutputitem-1/index.html",
+        "openai/agents/type-aliases/toolsearchoutputtool-1/index.html",
+        "openai/agents/type-aliases/unknownitem-1/index.html",
+        "openai/agents/type-aliases/usermessageitem-1/index.html",
+        "openai/agents-core/type-aliases/applypatchcallitem-1/index.html",
+        "openai/agents-core/type-aliases/applypatchcallresultitem-1/index.html",
+        "openai/agents-core/type-aliases/assistantmessageitem-1/index.html",
+        "openai/agents-core/type-aliases/computercallresultitem-1/index.html",
+        "openai/agents-core/type-aliases/computerusecallitem-1/index.html",
+        "openai/agents-core/type-aliases/functioncallitem-1/index.html",
+        "openai/agents-core/type-aliases/functioncallresultitem-1/index.html",
+        "openai/agents-core/type-aliases/hostedtoolcallitem-1/index.html",
+        "openai/agents-core/type-aliases/programcallitem-1/index.html",
+        "openai/agents-core/type-aliases/programcallresultitem-1/index.html",
+        "openai/agents-core/type-aliases/reasoningitem-1/index.html",
+        "openai/agents-core/type-aliases/shellcallitem-1/index.html",
+        "openai/agents-core/type-aliases/shellcallresultitem-1/index.html",
+        "openai/agents-core/type-aliases/streamevent-1/index.html",
+        "openai/agents-core/type-aliases/streameventgenericitem-1/index.html",
+        "openai/agents-core/type-aliases/streameventresponsecompleted-1/index.html",
+        "openai/agents-core/type-aliases/streameventresponsestarted-1/index.html",
+        "openai/agents-core/type-aliases/streameventtextstream-1/index.html",
+        "openai/agents-core/type-aliases/tokendetails-1/index.html",
+        "openai/agents-core/type-aliases/toolcaller-1/index.html",
+        "openai/agents-core/type-aliases/toolcalloutputcontent-1/index.html",
+        "openai/agents-core/type-aliases/toolcallstructuredoutput-1/index.html",
+        "openai/agents-core/type-aliases/tooloutputfilecontent-1/index.html",
+        "openai/agents-core/type-aliases/tooloutputimage-1/index.html",
+        "openai/agents-core/type-aliases/tooloutputtext-1/index.html",
+        "openai/agents-core/type-aliases/toolreference-1/index.html",
+        "openai/agents-core/type-aliases/toolsearchcallarguments-1/index.html",
+        "openai/agents-core/type-aliases/toolsearchcallitem-1/index.html",
+        "openai/agents-core/type-aliases/toolsearchoutputitem-1/index.html",
+        "openai/agents-core/type-aliases/toolsearchoutputtool-1/index.html",
+        "openai/agents-core/type-aliases/unknownitem-1/index.html",
+        "openai/agents-core/type-aliases/usermessageitem-1/index.html"
+      ]
+    },
+    "unrendered_inline_member_docs": {
+      "handling": "Comments on anonymous inline object literals nested in unions/arrays are not rendered by the upstream TypeDoc Markdown theme; direct documentation checks cover rendered declaration/member/signature/parameter/type-parameter docs. Upstream/Nift page-level semantic evidence verifies identical public rendering."
+    }
+  },
+  "counts": {
+    "symbols_checked": 1246,
+    "members_checked": 3730,
+    "signatures_checked": 1942,
+    "by_kind": {
+      "Class": 152,
+      "Interface": 109,
+      "TypeAlias": 672,
+      "Variable": 104,
+      "Function": 209
+    },
+    "verified": 1246,
+    "upstream_differences": 0,
+    "unresolved": 0
+  },
+  "classifications": {
+    "verified": "reflection model checks pass against both upstream and Nift pages",
+    "upstream_difference": "known upstream TypeDoc page difference; Nift passes reflection checks",
+    "nift_difference": "Nift page fails reflection checks",
+    "upstream_unresolved": "upstream page fails reflection checks and is not in known exception ledger"
+  },
+  "unresolved": {
+    "symbols": [],
+    "namespace_exports": [],
+    "routes": []
+  },
+  "duplicate_declaration_pages": [
+    "openai/agents/type-aliases/applypatchcallitem-1/index.html",
+    "openai/agents/type-aliases/applypatchcallresultitem-1/index.html",
+    "openai/agents/type-aliases/applypatchoperation-1/index.html",
+    "openai/agents/type-aliases/assistantmessageitem-1/index.html",
+    "openai/agents/type-aliases/computercallresultitem-1/index.html",
+    "openai/agents/type-aliases/computerusecallitem-1/index.html",
+    "openai/agents/type-aliases/functioncallitem-1/index.html",
+    "openai/agents/type-aliases/functioncallresultitem-1/index.html",
+    "openai/agents/type-aliases/hostedtoolcallitem-1/index.html",
+    "openai/agents/type-aliases/programcallitem-1/index.html",
+    "openai/agents/type-aliases/programcallresultitem-1/index.html",
+    "openai/agents/type-aliases/reasoningitem-1/index.html",
+    "openai/agents/type-aliases/shellcallitem-1/index.html",
+    "openai/agents/type-aliases/shellcallresultitem-1/index.html",
+    "openai/agents/type-aliases/streamevent-1/index.html",
+    "openai/agents/type-aliases/streameventgenericitem-1/index.html",
+    "openai/agents/type-aliases/streameventresponsecompleted-1/index.html",
+    "openai/agents/type-aliases/streameventresponsestarted-1/index.html",
+    "openai/agents/type-aliases/streameventtextstream-1/index.html",
+    "openai/agents/type-aliases/tokendetails-1/index.html",
+    "openai/agents/type-aliases/toolcaller-1/index.html",
+    "openai/agents/type-aliases/toolcalloutputcontent-1/index.html",
+    "openai/agents/type-aliases/toolcallstructuredoutput-1/index.html",
+    "openai/agents/type-aliases/tooloutputfilecontent-1/index.html",
+    "openai/agents/type-aliases/tooloutputimage-1/index.html",
+    "openai/agents/type-aliases/tooloutputtext-1/index.html",
+    "openai/agents/type-aliases/toolreference-1/index.html",
+    "openai/agents/type-aliases/toolsearchcallarguments-1/index.html",
+    "openai/agents/type-aliases/toolsearchcallitem-1/index.html",
+    "openai/agents/type-aliases/toolsearchoutputitem-1/index.html",
+    "openai/agents/type-aliases/toolsearchoutputtool-1/index.html",
+    "openai/agents/type-aliases/unknownitem-1/index.html",
+    "openai/agents/type-aliases/usermessageitem-1/index.html",
+    "openai/agents-core/type-aliases/applypatchcallitem-1/index.html",
+    "openai/agents-core/type-aliases/applypatchcallresultitem-1/index.html",
+    "openai/agents-core/type-aliases/assistantmessageitem-1/index.html",
+    "openai/agents-core/type-aliases/computercallresultitem-1/index.html",
+    "openai/agents-core/type-aliases/computerusecallitem-1/index.html",
+    "openai/agents-core/type-aliases/functioncallitem-1/index.html",
+    "openai/agents-core/type-aliases/functioncallresultitem-1/index.html",
+    "openai/agents-core/type-aliases/hostedtoolcallitem-1/index.html",
+    "openai/agents-core/type-aliases/programcallitem-1/index.html",
+    "openai/agents-core/type-aliases/programcallresultitem-1/index.html",
+    "openai/agents-core/type-aliases/reasoningitem-1/index.html",
+    "openai/agents-core/type-aliases/shellcallitem-1/index.html",
+    "openai/agents-core/type-aliases/shellcallresultitem-1/index.html",
+    "openai/agents-core/type-aliases/streamevent-1/index.html",
+    "openai/agents-core/type-aliases/streameventgenericitem-1/index.html",
+    "openai/agents-core/type-aliases/streameventresponsecompleted-1/index.html",
+    "openai/agents-core/type-aliases/streameventresponsestarted-1/index.html",
+    "openai/agents-core/type-aliases/streameventtextstream-1/index.html",
+    "openai/agents-core/type-aliases/tokendetails-1/index.html",
+    "openai/agents-core/type-aliases/toolcaller-1/index.html",
+    "openai/agents-core/type-aliases/toolcalloutputcontent-1/index.html",
+    "openai/agents-core/type-aliases/toolcallstructuredoutput-1/index.html",
+    "openai/agents-core/type-aliases/tooloutputfilecontent-1/index.html",
+    "openai/agents-core/type-aliases/tooloutputimage-1/index.html",
+    "openai/agents-core/type-aliases/tooloutputtext-1/index.html",
+    "openai/agents-core/type-aliases/toolreference-1/index.html",
+    "openai/agents-core/type-aliases/toolsearchcallarguments-1/index.html",
+    "openai/agents-core/type-aliases/toolsearchcallitem-1/index.html",
+    "openai/agents-core/type-aliases/toolsearchoutputitem-1/index.html",
+    "openai/agents-core/type-aliases/toolsearchoutputtool-1/index.html",
+    "openai/agents-core/type-aliases/unknownitem-1/index.html",
+    "openai/agents-core/type-aliases/usermessageitem-1/index.html"
+  ],
+  "normalization": {
+    "html": "TypeDoc Markdown/HTML blocks; headings stripped of anchor hash; table cells normalized whitespace",
+    "type_tokens": "identifiers, literals (quote-style normalized), numbers, punctuation; whitespace ignored; exact Counter equality for type expressions",
+    "docs": "lowercase word tokens required to be present in the corresponding section/table",
+    "routes": "TypeDoc deterministic slug + occurrence suffix for duplicate declarations; namespace README pages omitted as upstream does; root API readme pages verified separately"
+  },
+  "known_exceptions": {
+    "openai/agents-extensions/classes/cloudflarerealtimetransportlayer/index.html": "upstream TypeDoc attributes inherited status to sibling TwilioRealtimeTransportLayer; Nift matches source",
+    "openai/agents-realtime/classes/openairealtimewebrtc/index.html": "upstream TypeDoc attributes inherited members to OpenAIRealtimeWebSocket; source defines them on OpenAIRealtimeBase",
+    "openai/agents-realtime/readme/index.html": "upstream generated frontmatter title @openai/agents for the realtime package; Nift uses @openai/agents/realtime"
+  },
+  "readme_pages": [
+    "openai/agents/readme/index.html",
+    "openai/agents-core/readme/index.html",
+    "openai/agents-extensions/readme/index.html",
+    "openai/agents-extensions/a2a/readme/index.html",
+    "openai/agents-openai/readme/index.html",
+    "openai/agents-realtime/readme/index.html",
+    "openai/agents/realtime/readme/index.html"
+  ],
+  "filter": null,
+  "filter_note": null,
+  "verifier": {
+    "script_sha256": "7c19d99a8158060d9af7e6eaf51d6e29adc1239330049b7ddde0570973b7e7aa",
+    "extract_script_sha256": "0c3fd20850bc9ee6f8c7684c131de8c26abc5e873f5df3268157fe0c3c9b0d6d",
+    "command": "/home/nick/Repositories/nift/nift-experiments/openai-agents-js-agent/.venv/bin/python scripts/verify_ts_symbols.py --reflection-root /tmp/ts-reflection --nift-root public --upstream-root ../openai-agents-js/upstream/docs/dist --out /home/nick/Repositories/nift/openai-cert-work/evidence/cert/ts-symbol-verification-agent.json --inventory-out /home/nick/Repositories/nift/openai-cert-work/evidence/cert/ts-symbol-inventory-agent.json.gz",
+    "cwd": "/home/nick/Repositories/nift/nift-experiments/openai-agents-js-agent"
+  },
+  "symbol_differences": []
+}

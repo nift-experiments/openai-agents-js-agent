@@ -1,0 +1,91 @@
+{
+  "accessed": "2026-12-25",
+  "method": "Public GitHub API, repository CODEOWNERS/CONTRIBUTING/SECURITY files, npm/PyPI registry metadata, official Smithsonian pages via public search results; no private APIs, authenticated team membership, or outreach.",
+  "repos": {
+    "openai/openai-agents-js": {
+      "url": "https://github.com/openai/openai-agents-js",
+      "codeowners": "* @openai/sdks-team",
+      "has_discussions": false,
+      "license": "MIT",
+      "recent_commit_authors": {
+        "seratch": 77,
+        "markstuart-oai": 11,
+        "dependabot[bot]": 9,
+        "marcuswood-oai": 1,
+        "openai-sdks[bot]": 1,
+        "jbeckwith-oai": 1
+      }
+    },
+    "openai/openai-agents-python": {
+      "url": "https://github.com/openai/openai-agents-python",
+      "codeowners": "* @seratch @rm-openai @openai/sdks-team",
+      "has_discussions": false,
+      "license": "MIT",
+      "recent_commit_authors": {
+        "seratch": 67,
+        "markstuart-oai": 22,
+        "dependabot[bot]": 8,
+        "openai-sdks[bot]": 2,
+        "marcuswood-oai": 1
+      }
+    }
+  },
+  "public_profiles": {
+    "seratch": {
+      "name": "Kazuhiro Sera",
+      "company": "OpenAI",
+      "bio": "Developer Experience at OpenAI",
+      "url": "https://github.com/seratch"
+    },
+    "rm-openai": {
+      "name": "Rohan Mehta",
+      "company": "@openai",
+      "url": "https://github.com/rm-openai"
+    },
+    "markstuart-oai": {
+      "name": "Mark Stuart",
+      "company": "OpenAI",
+      "url": "https://github.com/markstuart-oai"
+    },
+    "marcuswood-oai": {
+      "name": "Marcus Wood",
+      "url": "https://github.com/marcuswood-oai"
+    },
+    "jbeckwith-oai": {
+      "name": "Justin Beckwith",
+      "company": "OpenAI",
+      "url": "https://github.com/jbeckwith-oai"
+    }
+  },
+  "package_metadata": {
+    "npm:@openai/agents": {
+      "author": "OpenAI <support@openai.com>",
+      "version": "0.25.0",
+      "maintainer_count": 18,
+      "maintainer_examples": [
+        "openai-publisher",
+        "seratch-openai",
+        "jbeckwith-oai"
+      ],
+      "repository": "https://github.com/openai/openai-agents-js"
+    },
+    "pypi:openai-agents": {
+      "author_email": "OpenAI <support@openai.com>",
+      "version": "0.30.0",
+      "repository": "https://github.com/openai/openai-agents-python"
+    }
+  },
+  "smithsonian": {
+    "legal_status": "independent federal trust instrumentality established by Congress in 1846; 501(c)(3) tax-exempt educational organization",
+    "governance": "Board of Regents (17 members: Chief Justice, Vice President, 3 Senators, 3 House members, 9 citizen Regents); Secretary appointed by Board",
+    "ownership_note": "Smithsonian Institution, Smithsonian Enterprises and constituent museums/units are one legal entity; museums/units have no separate independent legal status.",
+    "sources": [
+      "https://www.si.edu/ogc/legalhistory",
+      "https://www.si.edu/about/organization",
+      "https://uscode.house.gov/us/usc/t20/chapter3-subchapterI.html",
+      "https://www.congress.gov/crs-product/IF12718"
+    ],
+    "access_note": "si.edu direct automated requests returned HTTP 403; content verified via public search snippets and cited official URLs."
+  },
+  "outreach_sent": false
+}

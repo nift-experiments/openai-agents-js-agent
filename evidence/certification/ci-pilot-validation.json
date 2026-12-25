@@ -1,0 +1,69 @@
+{
+  "schema": "nift-ci-pilot-validation-v1",
+  "executed_on_github_actions": false,
+  "checks": [
+    {
+      "repo": "openai-agents-js",
+      "yaml_valid": true,
+      "steps": 12,
+      "permissions": {
+        "contents": "read"
+      },
+      "triggers": [
+        "workflow_dispatch",
+        "pull_request"
+      ],
+      "cache_contains_nift_control": false,
+      "cache_paths": "generated/"
+    },
+    {
+      "repo": "openai-agents-js-agent",
+      "yaml_valid": true,
+      "steps": 12,
+      "permissions": {
+        "contents": "read"
+      },
+      "triggers": [
+        "workflow_dispatch",
+        "pull_request"
+      ],
+      "cache_contains_nift_control": false,
+      "cache_paths": "generated/"
+    },
+    {
+      "repo": "openai-agents-python",
+      "yaml_valid": true,
+      "steps": 11,
+      "permissions": {
+        "contents": "read"
+      },
+      "triggers": [
+        "workflow_dispatch",
+        "pull_request"
+      ],
+      "cache_contains_nift_control": false,
+      "cache_paths": "generated/"
+    },
+    {
+      "repo": "openai-agents-python-agent",
+      "yaml_valid": true,
+      "steps": 11,
+      "permissions": {
+        "contents": "read"
+      },
+      "triggers": [
+        "workflow_dispatch",
+        "pull_request"
+      ],
+      "cache_contains_nift_control": false,
+      "cache_paths": "generated/"
+    }
+  ],
+  "nift_tarball_sha256": "8e553fcd559757a136ee124a912a464640cffc7d1957c2b208d8cd253b888f0e",
+  "local_nift_tarball_match": true,
+  "limitations": [
+    "Workflow YAML and shell step text were locally validated; no GitHub-hosted runner execution, hosted timing, cache transfer size or official CI cost was measured.",
+    "Actions use maintained major tags and pip requirements are version-pinned without hash-lock enforcement; maintainers should pin actions/commit SHAs and add hash-locked installs for official adoption.",
+    "Incremental cache contains generated/ only (no .nift/config.json or tracked.json) and uses exact keys without broad restore fallbacks."
+  ]
+}

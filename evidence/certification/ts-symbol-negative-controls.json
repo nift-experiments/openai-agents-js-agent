@@ -1,0 +1,524 @@
+{
+  "schema": "nift-ts-symbol-negative-controls-v1",
+  "controls_total": 16,
+  "controls_detected": 16,
+  "controls_failed": [],
+  "controls": [
+    {
+      "control": "missing_page",
+      "page": "openai/agents/classes/agent/index.html",
+      "stable_id": "openai.agents.Agent#Class",
+      "mutation": "pass no page model for the symbol",
+      "baseline_clean": true,
+      "expected_check": "page_missing",
+      "allowed_checks": [
+        "page_missing"
+      ],
+      "detected": true,
+      "detected_checks": [
+        "page_missing"
+      ],
+      "unexpected_checks": [],
+      "details": [
+        {
+          "check": "page_missing",
+          "detail": {
+            "path": "public/openai/agents/classes/agent/index.html"
+          }
+        }
+      ]
+    },
+    {
+      "control": "missing_member",
+      "page": "openai/agents/classes/agent/index.html",
+      "stable_id": "openai.agents.Agent#Class",
+      "mutation": "remove the asTool() heading from the Agent class page",
+      "baseline_clean": true,
+      "expected_check": "member_heading_missing",
+      "allowed_checks": [
+        "member_heading_missing",
+        "missing_member_heading",
+        "unexpected_member_heading"
+      ],
+      "detected": true,
+      "detected_checks": [
+        "member_heading_missing",
+        "missing_member_heading"
+      ],
+      "unexpected_checks": [],
+      "details": [
+        {
+          "check": "member_heading_missing",
+          "detail": {
+            "member": "asTool",
+            "expected_heading": "asTool()"
+          },
+          "side": "nift",
+          "member": "asTool",
+          "member_id": "openai.agents.Agent#Class/Method:asTool"
+        },
+        {
+          "check": "missing_member_heading",
+          "detail": {
+            "heading": "asTool()",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "control": "broken_signature_parameter",
+      "page": "openai/agents/classes/agent/index.html",
+      "stable_id": "openai.agents.Agent#Class",
+      "mutation": "rename constructor parameter config to cfg in the signature code block",
+      "baseline_clean": true,
+      "expected_check": "signature_parameters_mismatch",
+      "allowed_checks": [
+        "signature_parameters_mismatch"
+      ],
+      "detected": true,
+      "detected_checks": [
+        "signature_parameters_mismatch"
+      ],
+      "unexpected_checks": [],
+      "details": [
+        {
+          "check": "signature_parameters_mismatch",
+          "detail": {
+            "member": "Agent",
+            "index": 0,
+            "expected": [
+              {
+                "name": "config",
+                "optional": false,
+                "rest": false
+              }
+            ],
+            "actual": [
+              {
+                "name": "cfg",
+                "optional": false,
+                "rest": false
+              }
+            ],
+            "code": "new Agent<TContext, TOutput>(cfg): Agent<TContext, TOutput>;"
+          },
+          "side": "nift",
+          "member": "constructor",
+          "member_id": "openai.agents.Agent#Class/Constructor:constructor"
+        }
+      ]
+    },
+    {
+      "control": "broken_signature_return",
+      "page": "openai/agents/classes/agent/index.html",
+      "stable_id": "openai.agents.Agent#Class",
+      "mutation": "change constructor return type to Agent<TContext, TOutput> | null",
+      "baseline_clean": true,
+      "expected_check": "signature_return_type_mismatch",
+      "allowed_checks": [
+        "signature_return_type_mismatch"
+      ],
+      "detected": true,
+      "detected_checks": [
+        "signature_return_type_mismatch"
+      ],
+      "unexpected_checks": [],
+      "details": [
+        {
+          "check": "signature_return_type_mismatch",
+          "detail": {
+            "member": "Agent",
+            "index": 0,
+            "expected": "Agent<TContext, TOutput>",
+            "actual": "Agent<TContext, TOutput> | null",
+            "diff": {
+              "missing": {},
+              "extra": {
+                "|": 1,
+                "null": 1
+              }
+            }
+          },
+          "side": "nift",
+          "member": "constructor",
+          "member_id": "openai.agents.Agent#Class/Constructor:constructor"
+        }
+      ]
+    },
+    {
+      "control": "broken_property_type",
+      "page": "openai/agents/classes/agent/index.html",
+      "stable_id": "openai.agents.Agent#Class",
+      "mutation": "change mcpConfig property type object to string",
+      "baseline_clean": true,
+      "expected_check": "property_type_mismatch",
+      "allowed_checks": [
+        "property_type_mismatch"
+      ],
+      "detected": true,
+      "detected_checks": [
+        "property_type_mismatch"
+      ],
+      "unexpected_checks": [],
+      "details": [
+        {
+          "check": "property_type_mismatch",
+          "detail": {
+            "member": "mcpConfig",
+            "expected": "object",
+            "actual": "string",
+            "diff": {
+              "missing": {
+                "object": 1
+              },
+              "extra": {
+                "string": 1
+              }
+            }
+          },
+          "side": "nift",
+          "member": "mcpConfig",
+          "member_id": "openai.agents.Agent#Class/Property:mcpConfig"
+        }
+      ]
+    },
+    {
+      "control": "broken_parameter_type",
+      "page": "openai/agents-core/functions/applydiff/index.html",
+      "stable_id": "openai.agents-core.applyDiff#Function",
+      "mutation": "change applyDiff input parameter table type string to number",
+      "baseline_clean": true,
+      "expected_check": "parameter_type_mismatch",
+      "allowed_checks": [
+        "parameter_type_mismatch"
+      ],
+      "detected": true,
+      "detected_checks": [
+        "parameter_type_mismatch"
+      ],
+      "unexpected_checks": [],
+      "details": [
+        {
+          "check": "parameter_type_mismatch",
+          "detail": {
+            "name": "input",
+            "expected": "string",
+            "actual": "number",
+            "diff": {
+              "missing": {
+                "string": 1
+              },
+              "extra": {
+                "number": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "control": "altered_optional_metadata",
+      "page": "openai/agents/classes/agent/index.html",
+      "stable_id": "openai.agents.Agent#Class",
+      "mutation": "remove the optional ? from the prompt? member heading",
+      "baseline_clean": true,
+      "expected_check": "member_heading_missing",
+      "allowed_checks": [
+        "member_heading_missing",
+        "missing_member_heading",
+        "unexpected_member_heading"
+      ],
+      "detected": true,
+      "detected_checks": [
+        "member_heading_missing",
+        "missing_member_heading",
+        "unexpected_member_heading"
+      ],
+      "unexpected_checks": [],
+      "details": [
+        {
+          "check": "member_heading_missing",
+          "detail": {
+            "member": "prompt",
+            "expected_heading": "prompt?"
+          },
+          "side": "nift",
+          "member": "prompt",
+          "member_id": "openai.agents.Agent#Class/Property:prompt"
+        },
+        {
+          "check": "unexpected_member_heading",
+          "detail": {
+            "heading": "prompt",
+            "count": 1
+          }
+        },
+        {
+          "check": "missing_member_heading",
+          "detail": {
+            "heading": "prompt?",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "control": "altered_readonly_modifier",
+      "page": "openai/agents/classes/runtimeeventemitter/index.html",
+      "stable_id": "openai.agents.RuntimeEventEmitter#Class",
+      "mutation": "remove readonly modifier from captureRejectionSymbol",
+      "baseline_clean": true,
+      "expected_check": "property_modifiers_mismatch",
+      "allowed_checks": [
+        "property_modifiers_mismatch"
+      ],
+      "detected": true,
+      "detected_checks": [
+        "property_modifiers_mismatch"
+      ],
+      "unexpected_checks": [],
+      "details": [
+        {
+          "check": "property_modifiers_mismatch",
+          "detail": {
+            "member": "captureRejectionSymbol",
+            "expected": [
+              "readonly",
+              "static"
+            ],
+            "actual": [
+              "static"
+            ]
+          },
+          "side": "nift",
+          "member": "captureRejectionSymbol",
+          "member_id": "openai.agents.RuntimeEventEmitter#Class/Property:captureRejectionSymbol"
+        }
+      ]
+    },
+    {
+      "control": "missing_inheritance_metadata",
+      "page": "openai/agents/classes/agent/index.html",
+      "stable_id": "openai.agents.Agent#Class",
+      "mutation": "remove Inherited from heading on inherited on() method",
+      "baseline_clean": true,
+      "expected_check": "metadata_heading_missing",
+      "allowed_checks": [
+        "metadata_heading_missing"
+      ],
+      "detected": true,
+      "detected_checks": [
+        "metadata_heading_missing"
+      ],
+      "unexpected_checks": [],
+      "details": [
+        {
+          "check": "metadata_heading_missing",
+          "detail": {
+            "label": "Inherited from",
+            "target": "AgentHooks.on"
+          },
+          "side": "nift",
+          "member": "on",
+          "member_id": "openai.agents.Agent#Class/Method:on"
+        },
+        {
+          "check": "metadata_heading_missing",
+          "detail": {
+            "label": "Inherited from",
+            "target": "AgentHooks.on"
+          },
+          "side": "nift",
+          "member": "on",
+          "member_id": "openai.agents.Agent#Class/Method:on"
+        }
+      ]
+    },
+    {
+      "control": "missing_deprecation_metadata",
+      "page": "openai/agents/classes/runtimeeventemitter/index.html",
+      "stable_id": "openai.agents.RuntimeEventEmitter#Class",
+      "mutation": "remove Deprecated heading/callout from deprecated static listenerCount()",
+      "baseline_clean": true,
+      "expected_check": "deprecation_marker_missing",
+      "allowed_checks": [
+        "deprecation_marker_missing",
+        "deprecation_text_missing"
+      ],
+      "detected": true,
+      "detected_checks": [
+        "deprecation_marker_missing"
+      ],
+      "unexpected_checks": [],
+      "details": [
+        {
+          "check": "deprecation_marker_missing",
+          "side": "nift",
+          "member": "listenerCount",
+          "member_id": "openai.agents.RuntimeEventEmitter#Class/Method:listenerCount[1]"
+        }
+      ]
+    },
+    {
+      "control": "documentation_omission",
+      "page": "openai/agents/classes/agent/index.html",
+      "stable_id": "openai.agents.Agent#Class",
+      "mutation": "remove Agent top-level documentation paragraph",
+      "baseline_clean": true,
+      "expected_check": "symbol_doc_missing",
+      "allowed_checks": [
+        "symbol_doc_missing"
+      ],
+      "detected": true,
+      "detected_checks": [
+        "symbol_doc_missing"
+      ],
+      "unexpected_checks": [],
+      "details": [
+        {
+          "check": "symbol_doc_missing",
+          "detail": {
+            "missing_tokens": {
+              "class": 1,
+              "representing": 1,
+              "ai": 1,
+              "guardrails": 1,
+              "more": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "control": "extra_member",
+      "page": "openai/agents/classes/agent/index.html",
+      "stable_id": "openai.agents.Agent#Class",
+      "mutation": "append an extra ghostMethod() member section",
+      "baseline_clean": true,
+      "expected_check": "unexpected_member_heading",
+      "allowed_checks": [
+        "unexpected_member_heading"
+      ],
+      "detected": true,
+      "detected_checks": [
+        "unexpected_member_heading"
+      ],
+      "unexpected_checks": [],
+      "details": [
+        {
+          "check": "unexpected_member_heading",
+          "detail": {
+            "heading": "ghostMethod()",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "control": "extra_member_memberless",
+      "page": "openai/agents/type-aliases/retrypolicy/index.html",
+      "stable_id": "openai.agents.RetryPolicy#TypeAlias",
+      "mutation": "append a ghost() member heading to a memberless type alias",
+      "baseline_clean": true,
+      "expected_check": "unexpected_member_heading",
+      "allowed_checks": [
+        "unexpected_member_heading"
+      ],
+      "detected": true,
+      "detected_checks": [
+        "unexpected_member_heading"
+      ],
+      "unexpected_checks": [],
+      "details": [
+        {
+          "check": "unexpected_member_heading",
+          "detail": {
+            "heading": "ghost()",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "control": "altered_variable_kind",
+      "page": "openai/agents-realtime/variables/default_openai_realtime_model/index.html",
+      "stable_id": "openai.agents-realtime.DEFAULT_OPENAI_REALTIME_MODEL#Variable",
+      "mutation": "change const declaration to let while reflection declares const",
+      "baseline_clean": true,
+      "expected_check": "variable_kind_mismatch",
+      "allowed_checks": [
+        "variable_kind_mismatch"
+      ],
+      "detected": true,
+      "detected_checks": [
+        "variable_kind_mismatch"
+      ],
+      "unexpected_checks": [],
+      "details": [
+        {
+          "check": "variable_kind_mismatch",
+          "detail": {
+            "expected": "const",
+            "actual": "let"
+          }
+        }
+      ]
+    },
+    {
+      "control": "broken_function_return",
+      "page": "openai/agents-core/functions/applydiff/index.html",
+      "stable_id": "openai.agents-core.applyDiff#Function",
+      "mutation": "change applyDiff return type string to number",
+      "baseline_clean": true,
+      "expected_check": "function_return_type_mismatch",
+      "allowed_checks": [
+        "function_return_type_mismatch"
+      ],
+      "detected": true,
+      "detected_checks": [
+        "function_return_type_mismatch"
+      ],
+      "unexpected_checks": [],
+      "details": [
+        {
+          "check": "function_return_type_mismatch",
+          "detail": {
+            "index": 0,
+            "expected": "string",
+            "actual": "number",
+            "diff": {
+              "missing": {
+                "string": 1
+              },
+              "extra": {
+                "number": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "control": "missing_type_parameter_section",
+      "page": "openai/agents/classes/agent/index.html",
+      "stable_id": "openai.agents.Agent#Class",
+      "mutation": "remove the Type Parameters section and table from Agent",
+      "baseline_clean": true,
+      "expected_check": "type_parameter_section_missing",
+      "allowed_checks": [
+        "type_parameter_section_missing"
+      ],
+      "detected": true,
+      "detected_checks": [
+        "type_parameter_section_missing"
+      ],
+      "unexpected_checks": [],
+      "details": [
+        {
+          "check": "type_parameter_section_missing"
+        }
+      ]
+    }
+  ]
+}
